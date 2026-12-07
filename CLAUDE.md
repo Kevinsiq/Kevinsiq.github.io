@@ -46,6 +46,8 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - Contenido en `src/content/<colección>/<es|en>/<slug>.md(x)`. La versión ES y la EN comparten `translationKey`.
 - Las entradas con `example: true` solo se ven en `npm run dev` (o con `PUBLIC_SHOW_EXAMPLES=1`); nunca en el sitio publicado.
 - `src/lib/`: taxonomía (madurez, dominios, etiquetas de estado), rutas por idioma y helpers de contenido.
+- `src/components/LineChart.astro` y `Flow.astro`: gráficas SVG generadas en el build (con tabla de datos y tooltip ligero) y diagramas de flujo en HTML. Colores de series en `--series-1/2` (validados para daltonismo en claro y oscuro).
+- `src/lib/synthetic.ts`: datos SINTÉTICOS con semilla fija para las gráficas de proyectos del trabajo. Nunca uses datos reales del trabajo.
 - `src/views/`: plantillas de listado y detalle compartidas por las rutas ES y EN de `src/pages/`.
 - Una sección aparece en el menú y en el sitemap solo cuando su `ready` es `true` en `src/i18n/ui.ts`; mientras tanto sus páginas llevan `noindex`.
 - `src/layouts/Base.astro`: `<head>`, hreflang, tema y estructura.
