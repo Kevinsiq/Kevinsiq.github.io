@@ -8,6 +8,7 @@ Sitio personal de Kevin Iza: Astro + MDX, estático, publicado en GitHub Pages (
 - Trabajo **por fases** (ver `ROADMAP.md`). Al terminar una fase: resumen, cómo verlo en local, qué decidir y qué datos faltan. No avances sin "aprobado".
 - Una rama por fase (`fase-N-nombre`), commits pequeños en español (Conventional Commits) y un Pull Request hacia `main`. Nunca hagas push directo a `main`, `--force` ni reescritura de historia.
 - Antes de un PR: `npm run verify` (formato, lint, tipos, build y privacidad).
+- Sin atribución de Claude: nada de `Co-Authored-By` en commits ni "Generated with Claude Code" en PRs.
 
 ## Reglas de contenido (innegociables)
 
