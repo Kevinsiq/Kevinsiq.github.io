@@ -1,0 +1,46 @@
+---
+title: A medallion data platform
+summary: A bronze, silver and gold platform with incremental ingestion from SQL Server to Parquet, so that analysis and reporting start from the same data.
+translationKey: plataforma-datos-medallion
+maturity: demostrado
+domain: ingenieria-datos
+origin: trabajo
+syntheticData: true
+role: Planning and data analyst
+period: 2025–2026
+year: 2026
+stack: [SQL Server, Parquet, ETL/ELT]
+featured: true
+tags: [data engineering, medallion, Parquet]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+A project from my current job. The company and its data are confidential: this page describes the architecture, without names or volumes.
+
+## Problem
+
+If every analysis pulls data straight from the transactional database and cleans it on its own, two reports can easily disagree about the same number. A medallion architecture defines a single layered path from raw data to analysis-ready data.
+
+## Method
+
+<Flow
+  title="The data's path"
+  steps={[
+    { title: 'SQL Server', detail: 'transactional source' },
+    { title: 'Bronze', detail: 'raw copy, incremental ingestion to Parquet' },
+    { title: 'Silver', detail: 'clean, typed data' },
+    { title: 'Gold', detail: 'tables ready for analysis and reporting' },
+  ]}
+/>
+
+The bronze layer brings only new or changed records from SQL Server (incremental ingestion) and stores them as Parquet, a compact columnar format that is fast to read. Silver cleans and standardizes; gold shapes the data for analysis and reporting.
+
+## Result
+
+The platform is running: data goes through all three layers before it reaches analysis.
+
+## Limits
+
+- A layered architecture adds steps: every change at the source has to be propagated and tested through all three layers.
+- Incremental ingestion depends on being able to detect which records changed at the source.

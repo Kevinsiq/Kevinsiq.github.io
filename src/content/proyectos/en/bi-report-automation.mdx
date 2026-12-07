@@ -1,0 +1,42 @@
+---
+title: BI and report automation
+summary: Power BI reports with DAX and Power Query that refresh on their own instead of being rebuilt by hand every time.
+translationKey: bi-automatizacion-reportes
+maturity: demostrado
+domain: bi
+origin: trabajo
+syntheticData: true
+role: Planning and data analyst
+period: 2025–2026
+year: 2026
+stack: [Power BI, DAX, Power Query]
+tags: [BI, Power BI, automation]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+A project from my current job. The company and its reports are confidential: this page describes the approach.
+
+## Problem
+
+A report rebuilt by hand every period takes time and invites copy errors. The idea is to build reports once and let them refresh on their own.
+
+## Method
+
+<Flow
+  title="From source to report"
+  steps={[
+    { title: 'Data sources' },
+    { title: 'Power Query', detail: 'extraction and transformation' },
+    { title: 'Model and DAX', detail: 'measures and calculations' },
+    { title: 'Reports', detail: 'scheduled refresh' },
+  ]}
+/>
+
+## Result
+
+Reports refresh on a schedule, with no manual work.
+
+## Limits
+
+- Automation is only as reliable as its sources: if source data arrives late or wrong, the report reflects it.

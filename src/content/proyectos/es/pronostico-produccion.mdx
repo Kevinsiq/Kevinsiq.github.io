@@ -1,0 +1,54 @@
+---
+title: Sistema de pronóstico de producción
+summary: Pronósticos de producción por línea de producto y sede para la planificación de una empresa agroindustrial, con regresión supervisada y N-BEATS.
+translationKey: pronostico-produccion
+maturity: demostrado
+domain: pronostico
+origin: trabajo
+syntheticData: true
+role: Analista de planificación y datos
+period: 2025–2026
+year: 2026
+stack: [Python, regresión supervisada, N-BEATS]
+featured: true
+tags: [series de tiempo, pronóstico, deep learning]
+---
+
+import LineChart from '../../../components/LineChart.astro';
+import { syntheticForecast } from '../../../lib/synthetic';
+export const d = syntheticForecast();
+
+Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, y la gráfica usa datos sintéticos.
+
+## Problema
+
+La planificación necesita saber cuánto se va a producir, por línea de producto y por sede, antes de que ocurra. Un pronóstico sistemático hace que esa estimación sea explícita, comparable y fácil de revisar.
+
+## Datos
+
+Historial de producción por línea y sede. Para mostrarlo aquí lo reemplacé por una serie semanal sintética con tendencia y estacionalidad, en unidades arbitrarias.
+
+<LineChart
+  lang="es"
+  title="Producción real y pronóstico (datos sintéticos)"
+  yLabel="Unidades (arbitrarias)"
+  xLabels={d.actual.map((_, i) => `S${i + 1}`)}
+  series={[
+    { name: 'Real', values: d.actual, color: '--series-1' },
+    { name: 'Pronóstico', values: d.forecast, color: '--series-2', dashed: true },
+  ]}
+  caption="Serie generada en el build con una semilla fija. No proviene de datos reales."
+/>
+
+## Método
+
+El sistema usa dos enfoques: regresión supervisada y N-BEATS, una red neuronal diseñada para series de tiempo. Los modelos se evalúan con métricas de error de pronóstico (WAPE) y de sesgo, que dice si el modelo tiende a quedarse corto o a pasarse.
+
+## Resultado
+
+El sistema está en funcionamiento y entrega pronósticos por línea y sede. Las cifras de precisión son de la empresa y no se publican.
+
+## Límites
+
+- Un pronóstico de producción depende de supuestos operativos (capacidad, insumos, calendario). Cuando esos supuestos cambian, el modelo necesita reentrenarse.
+- Una métrica agregada puede esconder líneas o sedes donde el modelo funciona peor; por eso conviene revisarla desagregada.

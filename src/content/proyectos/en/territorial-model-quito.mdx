@@ -1,0 +1,67 @@
+---
+title: A territorial model to prioritize public investment in Quito
+summary: A need index built from 16 census and geospatial indicators that ranks the city's sectors into three priority levels.
+translationKey: modelo-territorial-quito
+maturity: demostrado
+domain: geoespacial
+origin: academico
+role: Author (master's thesis)
+period: 2025–2026
+year: 2026
+stack: [PCA, K-means, bootstrap, Moran's I]
+featured: true
+metrics:
+  - { label: Variance explained by 3 factors (PCA), value: '61.3%' }
+  - {
+      label: 'Correlation with the official UBN index (Spearman ρ)',
+      value: '0.760',
+      note: '95% CI: 0.747–0.771',
+    }
+  - { label: 'Cluster stability (ARI, bootstrap)', value: '0.950' }
+  - { label: "Spatial autocorrelation (Moran's I)", value: '0.875' }
+  - { label: Cluster separation (silhouette), value: '0.383' }
+  - { label: High-priority sectors, value: '314', note: '61,864 people' }
+tags: [geospatial, public policy, clustering, thesis]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+Master's thesis in Data Science and Machine Learning. The results are complete; the thesis is awaiting defense.
+
+## Problem
+
+Public investment has to be split across many city sectors with different needs. The project's question: can the territory be ranked by level of need using public data, in a way that is reproducible and comparable with the official measure?
+
+## Data
+
+Sixteen census and geospatial indicators per sector. The sector is the unit of analysis, so results translate directly into a map and a list of concrete places.
+
+## Method
+
+<Flow
+  title="From data to priority level"
+  steps={[
+    { title: '16 indicators', detail: 'census and geospatial' },
+    { title: 'PCA', detail: '3 factors, 61.3% of variance' },
+    { title: 'K-means', detail: '3 priority levels' },
+    { title: 'Validation', detail: "official UBN, bootstrap, Moran's I" },
+  ]}
+/>
+
+Principal component analysis summarizes the indicators into three factors. On those factors, K-means groups sectors into three priority levels. Three independent checks follow:
+
+- **External validity:** Spearman correlation between the index and the official Unsatisfied Basic Needs (UBN) indicator.
+- **Stability:** bootstrap resampling, comparing clusters with the adjusted Rand index (ARI).
+- **Spatial structure:** Moran's I, to measure whether similar sectors sit next to each other on the map.
+
+## Result
+
+The model identifies **314 high-priority sectors**, home to **61,864 people**.
+
+The index aligns with the official measure (ρ = 0.760, 95% CI: 0.747–0.771) without being identical to it: they agree on the essentials but do not measure exactly the same thing. Clusters are very stable across resamples (ARI = 0.950), and need is strongly clustered in space (Moran's I = 0.875), which suggests planning interventions by area rather than sector by sector.
+
+## Limits
+
+- A silhouette of 0.383 means fuzzy boundaries between levels: the index ranks well, but the cuts between "high", "medium" and "low" priority are not sharp. Sectors near a cut deserve case-by-case review.
+- The thesis has not been defended yet; the committee may request changes.
+- The model describes need, not the cost or feasibility of an investment: it is an input to a decision, not the decision.

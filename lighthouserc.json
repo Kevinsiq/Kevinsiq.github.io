@@ -2,7 +2,16 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/en/", "/sobre-mi/", "/cv/", "/en/cv/", "/contacto/"],
+      "url": [
+        "/",
+        "/en/",
+        "/sobre-mi/",
+        "/cv/",
+        "/contacto/",
+        "/proyectos/",
+        "/proyectos/pronostico-produccion/",
+        "/proyectos/modelo-territorial-quito/"
+      ],
       "numberOfRuns": 3
     },
     "assert": {

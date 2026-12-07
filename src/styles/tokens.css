@@ -36,6 +36,10 @@
   --rule: #dcdad4;
   --accent: #a1452a; /* terracota oscuro: único acento */
   --accent-soft: #f4e4dd;
+  /* Series de gráficas (validadas: banda de luminosidad, croma, daltonismo y contraste) */
+  --series-1: #2f6db0;
+  --series-2: #b4532e;
+  --grid: #e7e5e0;
   color-scheme: light;
 }
 
@@ -47,5 +51,8 @@
   --rule: #2f2f2d;
   --accent: #e08a6b;
   --accent-soft: #3a2219;
+  --series-1: #5b9be0;
+  --series-2: #d9785a;
+  --grid: #262624;
   color-scheme: dark;
 }

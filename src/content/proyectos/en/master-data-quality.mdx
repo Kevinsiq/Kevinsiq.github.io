@@ -1,0 +1,41 @@
+---
+title: Data quality and master data
+summary: Record auditing, consolidation of duplicate entities through canonical matching, and product classification.
+translationKey: calidad-datos-maestros
+maturity: demostrado
+domain: calidad-datos
+origin: trabajo
+syntheticData: true
+role: Planning and data analyst
+period: 2025–2026
+year: 2026
+tags: [data quality, master data]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+A project from my current job. The company and its data are confidential: this page describes the approach, without figures.
+
+## Problem
+
+When the same entity is recorded in several ways (different names or codes), counts and joins between tables fail silently.
+
+## Method
+
+<Flow
+  title="From messy records to master data"
+  steps={[
+    { title: 'Audit', detail: 'find inconsistent records' },
+    { title: 'Canonical matching', detail: 'link variants of the same entity' },
+    { title: 'Consolidation', detail: 'one version per entity' },
+    { title: 'Classification', detail: 'products into categories' },
+  ]}
+/>
+
+## Result
+
+Records audited, entities consolidated into a canonical version and products classified.
+
+## Limits
+
+- Entity matching always leaves ambiguous cases that need human review.

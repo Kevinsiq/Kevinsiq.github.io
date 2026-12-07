@@ -25,11 +25,14 @@ const exampleIsLabeled = (d: { example: boolean; title: string }) =>
 const exampleMessage =
   'Una entrada con example: true debe empezar su título con "EJEMPLO" o "EXAMPLE".';
 
-const metric = z.object({
-  label: z.string(),
-  value: z.string(),
-  note: z.string().optional(),
-});
+/** strict(): una coma sin comillas en YAML crea claves sueltas; así el build lo detecta. */
+const metric = z
+  .object({
+    label: z.string(),
+    value: z.string(),
+    note: z.string().optional(),
+  })
+  .strict();
 
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/proyectos' }),
