@@ -1,0 +1,50 @@
+---
+import Nav from './Nav.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { localizePath, type Lang } from '../i18n/ui';
+import { person } from '../i18n/site';
+interface Props {
+  lang: Lang;
+  alternate?: string | undefined;
+}
+const { lang, alternate } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="name" href={localizePath('/', lang)}>
+      {person.name}
+    </a>
+    <Nav lang={lang} />
+    <div class="tools">
+      <LanguageSwitch lang={lang} alternate={alternate} />
+      <ThemeToggle lang={lang} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--border);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-8);
+    padding-block: var(--space-4);
+  }
+  .name {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+</style>

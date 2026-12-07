@@ -1,0 +1,42 @@
+---
+/** Etiqueta de madurez honesta (regla R2). La forma del marcador no depende solo del color. */
+import type { Lang } from '../i18n/ui';
+export type MaturityLevel = 'demostrado' | 'en-desarrollo' | 'concepto';
+interface Props {
+  level: MaturityLevel;
+  lang: Lang;
+}
+const labels = {
+  es: { demostrado: 'Demostrado', 'en-desarrollo': 'En desarrollo', concepto: 'Concepto' },
+  en: { demostrado: 'Demonstrated', 'en-desarrollo': 'In progress', concepto: 'Concept' },
+} as const;
+const { level, lang } = Astro.props;
+---
+
+<span class={`maturity ${level}`}>
+  <span class="dot" aria-hidden="true"></span>
+  {labels[lang][level]}
+</span>
+
+<style>
+  .maturity {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+  }
+  .demostrado .dot {
+    background: var(--accent);
+  }
+  .en-desarrollo .dot {
+    background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  }
+</style>

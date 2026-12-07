@@ -1,0 +1,65 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { person } from '../i18n/site';
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container row small">
+    <p>
+      © {year} {person.fullName}
+    </p>
+    <ul>
+      <li>
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+      </li>
+      <li>
+        <a href={person.linkedin} rel="me">
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={person.github} rel="me">
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a href={person.repo}>{t('footer.source')}</a>
+      </li>
+    </ul>
+    <p class="muted">{t('footer.built')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--border);
+    margin-top: var(--space-24);
+    padding-block: var(--space-8);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-8);
+    align-items: baseline;
+  }
+  .row p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import { localizePath, otherLang, useTranslations, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  /** Ruta equivalente en el otro idioma. Si no existe, se va a la portada con aviso. */
+  alternate?: string | undefined;
+}
+const { lang, alternate } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+const href = alternate ?? localizePath('/', target);
+---
+
+<a class="lang" href={href} hreflang={target} lang={target}>
+  {t('lang.switch')}
+</a>
+{!alternate && (
+  <span class="visually-hidden" id="lang-note">
+    {t('lang.untranslated')}
+  </span>
+)}
+
+<style>
+  .lang {
+    font-size: var(--step--1);
+    color: var(--text);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-1);
+    white-space: nowrap;
+  }
+  .lang:hover {
+    text-decoration: underline;
+  }
+</style>
