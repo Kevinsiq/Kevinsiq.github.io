@@ -13,6 +13,8 @@ const hiddenPrefixes = sections
 export default defineConfig({
   site: 'https://kevinsiq.github.io',
   trailingSlash: 'always',
+  // CSS dentro del HTML: la página se pinta sin esperar un archivo aparte.
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],

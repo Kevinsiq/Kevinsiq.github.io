@@ -37,6 +37,14 @@ jobs:
           PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
       - name: Lighthouse CI (metas 95+)
         run: npm run lhci
+      - name: Guardar reportes de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Subir sitio para Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
