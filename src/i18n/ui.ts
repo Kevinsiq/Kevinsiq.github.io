@@ -78,12 +78,12 @@ export const otherLang = (lang: Lang): Lang => (lang === 'es' ? 'en' : 'es');
  * `slug` es la ruta por idioma (cada página tiene su equivalente).
  */
 export const sections = [
-  { key: 'nav.about', slug: { es: '/sobre-mi/', en: '/about/' }, ready: false },
-  { key: 'nav.cv', slug: { es: '/cv/', en: '/cv/' }, ready: false },
+  { key: 'nav.about', slug: { es: '/sobre-mi/', en: '/about/' }, ready: true },
+  { key: 'nav.cv', slug: { es: '/cv/', en: '/cv/' }, ready: true },
   { key: 'nav.projects', slug: { es: '/proyectos/', en: '/projects/' }, ready: false },
   { key: 'nav.research', slug: { es: '/investigacion/', en: '/research/' }, ready: false },
   { key: 'nav.lab', slug: { es: '/lab/', en: '/lab/' }, ready: false },
   { key: 'nav.blog', slug: { es: '/blog/', en: '/blog/' }, ready: false },
   { key: 'nav.now', slug: { es: '/now/', en: '/now/' }, ready: false },
-  { key: 'nav.contact', slug: { es: '/contacto/', en: '/contact/' }, ready: false },
+  { key: 'nav.contact', slug: { es: '/contacto/', en: '/contact/' }, ready: true },
 ] as const satisfies readonly { key: UiKey; slug: Record<Lang, string>; ready: boolean }[];
