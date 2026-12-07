@@ -1,0 +1,76 @@
+---
+/** Página Now: la entrada más reciente completa y el historial de versiones anteriores. */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ExampleNotice from '../components/ExampleNotice.astro';
+import { cui } from '../i18n/content-ui';
+import { otherLang, type Lang } from '../i18n/ui';
+import { byDateDesc, formatDate, getEntries } from '../lib/content';
+import { routes } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = cui[lang];
+const entries = (await getEntries('now', lang)).sort(byDateDesc);
+const [latest, ...older] = entries;
+const rendered = latest ? await render(latest) : undefined;
+const Content = rendered?.Content;
+---
+
+<Base
+  lang={lang}
+  title={t.now.title}
+  description={t.now.intro}
+  alternate={routes.now[otherLang(lang)]}
+>
+  <article class="prose now">
+    <h1>{t.now.title}</h1>
+    {latest && Content ? (
+      <>
+        {latest.data.example && <ExampleNotice lang={lang} />}
+        <p class="eyebrow">
+          {t.now.updated}{' '}
+          <time datetime={latest.data.date.toISOString().slice(0, 10)}>
+            {formatDate(latest.data.date, lang, 'long')}
+          </time>
+        </p>
+        <div class="prose-body">
+          <Content />
+        </div>
+      </>
+    ) : (
+      <>
+        <p class="lead">{t.now.intro}</p>
+        <p class="muted">{t.empty}</p>
+      </>
+    )}
+
+    {older.length > 0 && (
+      <section class="archive">
+        <h2>{t.now.archive}</h2>
+        <ul class="small">
+          {older.map((e) => (
+            <li>
+              <time datetime={e.data.date.toISOString().slice(0, 10)}>
+                {formatDate(e.data.date, lang, 'long')}
+              </time>
+              : {e.data.summary}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .now {
+    padding-top: var(--space-16);
+  }
+  .archive h2 {
+    font-size: var(--step-1);
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/** Listado de Investigación, Lab o Blog. */
+import Base from '../layouts/Base.astro';
+import EntryList, { type Row } from '../components/EntryList.astro';
+import { cui } from '../i18n/content-ui';
+import { otherLang, type Lang } from '../i18n/ui';
+import { byDateDesc, entrySlug, formatDate, getEntries, readingTime } from '../lib/content';
+import { entryPath, routes } from '../lib/routes';
+import { labels } from '../lib/taxonomy';
+
+interface Props {
+  lang: Lang;
+  section: 'investigacion' | 'lab' | 'blog';
+}
+
+const { lang, section } = Astro.props;
+const t = cui[lang];
+const l = labels[lang];
+let rows: Row[];
+let heading: { title: string; intro: string };
+
+if (section === 'blog') {
+  heading = t.blog;
+  const posts = (await getEntries('blog', lang)).sort(byDateDesc);
+  rows = posts.map((p) => ({
+    href: entryPath('blog', lang, entrySlug(p)),
+    title: p.data.title,
+    when: formatDate(p.data.date, lang),
+    datetime: p.data.date.toISOString().slice(0, 10),
+    summary: p.data.summary,
+    meta: t.readingTime(readingTime(p.body)),
+    example: p.data.example,
+  }));
+} else if (section === 'lab') {
+  heading = t.lab;
+  const items = (await getEntries('lab', lang)).sort(byDateDesc);
+  rows = items.map((p) => ({
+    href: entryPath('lab', lang, entrySlug(p)),
+    title: p.data.title,
+    when: formatDate(p.data.date, lang),
+    datetime: p.data.date.toISOString().slice(0, 10),
+    summary: p.data.summary,
+    meta: l.labStatus[p.data.status],
+    maturity: p.data.maturity,
+    example: p.data.example,
+  }));
+} else {
+  heading = t.research;
+  const order = { tesis: 0, trabajo: 1, linea: 2 } as const;
+  const items = (await getEntries('investigacion', lang)).sort(
+    (a, b) => order[a.data.kind] - order[b.data.kind],
+  );
+  rows = items.map((p) => ({
+    href: entryPath('investigacion', lang, entrySlug(p)),
+    title: p.data.title,
+    when: p.data.period ?? '',
+    summary: p.data.summary,
+    meta: `${l.researchKind[p.data.kind]} · ${l.researchStatus[p.data.status]}`,
+    example: p.data.example,
+  }));
+}
+
+const alternate = routes[section][otherLang(lang)];
+---
+
+<Base lang={lang} title={heading.title} description={heading.intro} alternate={alternate}>
+  <header class="page-head prose">
+    <h1>{heading.title}</h1>
+    <p class="lead">{heading.intro}</p>
+  </header>
+  <EntryList rows={rows} lang={lang} emptyText={t.empty} />
+</Base>

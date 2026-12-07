@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import TagView from '../../../views/TagView.astro';
+import { getTagMap } from '../../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const map = await getTagMap('en');
+  return [...map].map(([slug, { tag, entries }]) => ({
+    params: { tag: slug },
+    props: { tag, entries },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, entries } = Astro.props;
+---
+
+<TagView lang="en" tag={tag} entries={entries} />
