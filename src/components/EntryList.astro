@@ -1,0 +1,102 @@
+---
+/**
+ * Listado editorial: una fila por entrada con fecha (o año) en columna fija,
+ * título, línea de metadatos y, opcionalmente, la etiqueta de madurez.
+ */
+import Maturity from './Maturity.astro';
+import type { Lang } from '../i18n/ui';
+import type { Maturity as MaturityLevel } from '../lib/taxonomy';
+
+export interface Row {
+  href: string;
+  title: string;
+  when?: string | undefined;
+  datetime?: string | undefined;
+  meta?: string | undefined;
+  summary?: string | undefined;
+  maturity?: MaturityLevel | undefined;
+  example?: boolean | undefined;
+}
+
+interface Props {
+  rows: Row[];
+  lang: Lang;
+  emptyText: string;
+}
+
+const { rows, lang, emptyText } = Astro.props;
+---
+
+{rows.length === 0 ? (
+  <p class="empty muted">{emptyText}</p>
+) : (
+  <ol class="entries" role="list">
+    {rows.map((r) => (
+      <li class:list={{ example: r.example }}>
+        <span class="when small muted num">
+          {r.datetime ? <time datetime={r.datetime}>{r.when}</time> : (r.when ?? '')}
+        </span>
+        <span class="what">
+          <a href={r.href}>{r.title}</a>
+          {r.summary && <span class="summary">{r.summary}</span>}
+          {r.meta && <span class="small muted">{r.meta}</span>}
+        </span>
+        {r.maturity && (
+          <span class="mat">
+            <Maturity level={r.maturity} lang={lang} />
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  .entries {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: var(--border);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    gap: var(--space-1) var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: var(--border);
+  }
+  .what {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: var(--measure);
+  }
+  a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  .summary {
+    color: var(--text);
+  }
+  .example {
+    background: repeating-linear-gradient(135deg, transparent 0 12px, var(--surface) 12px 14px);
+  }
+  .empty {
+    padding-block: var(--space-8);
+    border-top: var(--border);
+  }
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+    .mat {
+      order: -1;
+    }
+  }
+</style>

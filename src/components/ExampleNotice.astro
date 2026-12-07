@@ -1,0 +1,22 @@
+---
+import { cui } from '../i18n/content-ui';
+import type { Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+---
+
+<p class="example-notice small" role="note">
+  {cui[Astro.props.lang].example}
+</p>
+
+<style>
+  .example-notice {
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    padding: var(--space-3) var(--space-4);
+    margin-block: 0 var(--space-6);
+    max-width: var(--measure);
+  }
+</style>
