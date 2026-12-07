@@ -1,0 +1,104 @@
+---
+/** Sobre mí: bio (colección paginas) y línea de tiempo sobria. */
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { education, experience } from '../data/cv';
+import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
+import { entryLang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = (await getCollection('paginas')).find(
+  (p) => p.data.translationKey === 'sobre-mi' && entryLang(p) === lang,
+);
+if (!page) throw new Error(`Falta la página sobre-mi en ${lang}`);
+const { Content } = await render(page);
+
+const timeline = [
+  ...experience.map((e) => ({
+    start: e.start,
+    when: e.period[lang],
+    title: e.role[lang],
+    where: e.org[lang],
+  })),
+  ...education.map((e) => ({
+    start: Number(e.period.slice(0, 4)),
+    when: e.period,
+    title: e.degree[lang],
+    where: e.status ? `${e.school}. ${e.status[lang]}` : e.school,
+  })),
+].sort((a, b) => b.start - a.start);
+
+const about = sections.find((s) => s.key === 'nav.about')!;
+const cv = sections.find((s) => s.key === 'nav.cv')!;
+const labels = {
+  es: { timeline: 'Trayectoria', cv: 'Ver el CV completo' },
+  en: { timeline: 'Timeline', cv: 'See the full CV' },
+}[lang];
+---
+
+<Base
+  lang={lang}
+  title={page.data.title}
+  description={page.data.summary}
+  alternate={localizePath(about.slug[otherLang(lang)], otherLang(lang))}
+>
+  <article class="prose about">
+    <h1>{page.data.title}</h1>
+    <div class="prose-body">
+      <Content />
+    </div>
+
+    <section aria-labelledby="timeline-title">
+      <h2 id="timeline-title">{labels.timeline}</h2>
+      <ol class="timeline">
+        {timeline.map((item) => (
+          <li>
+            <span class="when small muted num">{item.when}</span>
+            <span>
+              <strong>{item.title}</strong>
+              <br />
+              <span class="small muted">{item.where}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p>
+        <a href={localizePath(cv.slug[lang], lang)}>{labels.cv} →</a>
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .about {
+    padding-top: var(--space-16);
+  }
+  .about h2 {
+    font-size: var(--step-2);
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-top: var(--border);
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: var(--border);
+  }
+  .timeline strong {
+    font-weight: 600;
+  }
+  @media (max-width: 36rem) {
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>
