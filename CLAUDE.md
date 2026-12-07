@@ -41,6 +41,12 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 
 - `src/i18n/ui.ts`: textos de interfaz, helpers de idioma y lista de secciones (`ready` controla qué aparece en el menú).
 - `src/i18n/site.ts`: datos públicos de contacto.
+- `src/content.config.ts`: colecciones (proyectos, investigacion, lab, blog, now, paginas) con esquemas Zod. El build falla si se rompen las reglas: proyecto del trabajo sin `syntheticData: true`, cifras del trabajo sin `metricsApproved: true`, concepto con métricas o ejemplo cuyo título no empieza por EJEMPLO/EXAMPLE.
+- Contenido en `src/content/<colección>/<es|en>/<slug>.md(x)`. La versión ES y la EN comparten `translationKey`.
+- Las entradas con `example: true` solo se ven en `npm run dev` (o con `PUBLIC_SHOW_EXAMPLES=1`); nunca en el sitio publicado.
+- `src/lib/`: taxonomía (madurez, dominios, etiquetas de estado), rutas por idioma y helpers de contenido.
+- `src/views/`: plantillas de listado y detalle compartidas por las rutas ES y EN de `src/pages/`.
+- Una sección aparece en el menú y en el sitemap solo cuando su `ready` es `true` en `src/i18n/ui.ts`; mientras tanto sus páginas llevan `noindex`.
 - `src/layouts/Base.astro`: `<head>`, hreflang, tema y estructura.
 - `src/components/`: Header, Nav, Footer, ThemeToggle, LanguageSwitch, Maturity.
 - `scripts/check-privacy.mjs` + `scripts/privacy.config.mjs`: chequeo de privacidad.

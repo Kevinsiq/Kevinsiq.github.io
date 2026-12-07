@@ -1,18 +1,18 @@
 # Roadmap
 
-| Fase                               | Contenido                                                                                                                                                | Estado      |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 2 · Cimientos                      | Astro, i18n, sistema de diseño, componentes base, inicio provisional, `/design`, chequeo de privacidad, workflow de Pages                                | En revisión |
-| 3 · Modelo de contenido            | Colecciones (proyectos, investigación, lab, blog, now, páginas), esquemas Zod, madurez e idioma, plantillas de listado y detalle, tags, datos de EJEMPLO | Pendiente   |
-| 4 · Páginas centrales              | Inicio, Sobre mí, CV (versión pública) y Contacto, en ES y EN                                                                                            | Pendiente   |
-| 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | Pendiente   |
-| 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | Pendiente   |
-| 7 · Pulido y lanzamiento           | Auditoría de accesibilidad y Lighthouse, enlaces rotos, revisión de privacidad, README y guía para publicar artículos. Luego: dominio propio y analítica | Pendiente   |
+| Fase                               | Contenido                                                                                                                                                | Estado    |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 2 · Cimientos                      | Astro, i18n, sistema de diseño, componentes base, inicio provisional, `/design`, chequeo de privacidad, workflow de Pages                                | Hecha     |
+| 3 · Modelo de contenido            | Colecciones (proyectos, investigación, lab, blog, now, páginas), esquemas Zod, madurez e idioma, plantillas de listado y detalle, tags, datos de EJEMPLO | Pendiente |
+| 4 · Páginas centrales              | Inicio, Sobre mí, CV (versión pública) y Contacto, en ES y EN                                                                                            | Pendiente |
+| 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | Pendiente |
+| 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | Pendiente |
+| 7 · Pulido y lanzamiento           | Auditoría de accesibilidad y Lighthouse, enlaces rotos, revisión de privacidad, README y guía para publicar artículos. Luego: dominio propio y analítica | Pendiente |
 
 ## Pendientes de Kevin
 
-- [ ] Fase 2: activar GitHub Pages (Settings → Pages → Source: GitHub Actions).
-- [ ] Fase 2: crear el secret `PRIVACY_TERMS` (Settings → Secrets and variables → Actions).
+- [x] Fase 2: activar GitHub Pages (Settings → Pages → Source: GitHub Actions).
+- [x] Fase 2: crear el secret `PRIVACY_TERMS` (Settings → Secrets and variables → Actions).
 - [ ] Fase 2: subir el material fuente al repo privado `Kevinsiq/plataforma-privado`.
 - [ ] Fase 4: versión pública del CV, bio corta, foto (opcional) y decisión sobre el nombre de la entidad municipal.
 - [ ] Fase 5: detalle real de los proyectos conceptuales y qué cifras del trabajo se publican.
