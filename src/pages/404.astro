@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="es" title="Página no encontrada" alternate="/en/" noindex>
+  <section class="prose" style="padding-block: var(--space-16)">
+    <p class="eyebrow">Error 404</p>
+    <h1>Página no encontrada</h1>
+    <p>La dirección no existe o cambió de lugar.</p>
+    <p lang="en" class="muted">
+      This address does not exist or has moved.
+    </p>
+    <p>
+      <a href="/">Volver al inicio</a> ·{' '}
+      <a href="/en/" lang="en">
+        Back to home
+      </a>
+    </p>
+  </section>
+</Base>
