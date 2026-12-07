@@ -1,0 +1,91 @@
+---
+/** Contacto: correo, LinkedIn y GitHub. Sin formulario ni teléfono (regla R5). */
+import Base from '../layouts/Base.astro';
+import { person } from '../i18n/site';
+import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = {
+  es: {
+    title: 'Contacto',
+    description: 'Cómo escribirle a Kevin Iza: correo, LinkedIn y GitHub.',
+    lead: 'La forma más directa de hablar conmigo es por correo. Respondo en español o en inglés.',
+    topics:
+      'Me interesan conversaciones sobre roles de datos, machine learning e investigación aplicada, y proyectos con datos públicos.',
+    email: 'Correo',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  en: {
+    title: 'Contact',
+    description: 'How to reach Kevin Iza: email, LinkedIn and GitHub.',
+    lead: 'Email is the most direct way to reach me. I reply in Spanish or English.',
+    topics:
+      'I am interested in conversations about data, machine learning and applied research roles, and in projects with public data.',
+    email: 'Email',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+}[lang];
+const contact = sections.find((s) => s.key === 'nav.contact')!;
+const channels = [
+  { label: t.email, href: `mailto:${person.email}`, text: person.email },
+  {
+    label: t.linkedin,
+    href: person.linkedin,
+    text: 'linkedin.com/in/kevin-santiago-iza-quillupangui',
+  },
+  { label: t.github, href: person.github, text: 'github.com/Kevinsiq' },
+];
+---
+
+<Base
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternate={localizePath(contact.slug[otherLang(lang)], otherLang(lang))}
+>
+  <article class="prose contact">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <dl class="channels">
+      {channels.map((c) => (
+        <div>
+          <dt class="small muted">{c.label}</dt>
+          <dd>
+            <a href={c.href} rel={c.label === t.email ? undefined : 'me'}>
+              {c.text}
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p>{t.topics}</p>
+  </article>
+</Base>
+
+<style>
+  .contact {
+    padding-top: var(--space-16);
+  }
+  .channels {
+    border-top: var(--border);
+    margin-block: var(--space-8);
+  }
+  .channels div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-bottom: var(--border);
+  }
+  .channels dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>
