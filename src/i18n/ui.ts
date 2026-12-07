@@ -80,8 +80,8 @@ export const otherLang = (lang: Lang): Lang => (lang === 'es' ? 'en' : 'es');
 export const sections = [
   { key: 'nav.about', slug: { es: '/sobre-mi/', en: '/about/' }, ready: true },
   { key: 'nav.cv', slug: { es: '/cv/', en: '/cv/' }, ready: true },
-  { key: 'nav.projects', slug: { es: '/proyectos/', en: '/projects/' }, ready: false },
-  { key: 'nav.research', slug: { es: '/investigacion/', en: '/research/' }, ready: false },
+  { key: 'nav.projects', slug: { es: '/proyectos/', en: '/projects/' }, ready: true },
+  { key: 'nav.research', slug: { es: '/investigacion/', en: '/research/' }, ready: true },
   { key: 'nav.lab', slug: { es: '/lab/', en: '/lab/' }, ready: false },
   { key: 'nav.blog', slug: { es: '/blog/', en: '/blog/' }, ready: false },
   { key: 'nav.now', slug: { es: '/now/', en: '/now/' }, ready: false },
