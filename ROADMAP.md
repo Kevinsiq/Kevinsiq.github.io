@@ -3,7 +3,7 @@
 | Fase                               | Contenido                                                                                                                                                | Estado      |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 2 · Cimientos                      | Astro, i18n, sistema de diseño, componentes base, inicio provisional, `/design`, chequeo de privacidad, workflow de Pages                                | Hecha       |
-| 3 · Modelo de contenido            | Colecciones (proyectos, investigación, lab, blog, now, páginas), esquemas Zod, madurez e idioma, plantillas de listado y detalle, tags, datos de EJEMPLO | Pendiente   |
+| 3 · Modelo de contenido            | Colecciones (proyectos, investigación, lab, blog, now, páginas), esquemas Zod, madurez e idioma, plantillas de listado y detalle, tags, datos de EJEMPLO | Hecha       |
 | 4 · Páginas centrales              | Inicio, Sobre mí, CV (versión pública) y Contacto, en ES y EN                                                                                            | En revisión |
 | 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | Pendiente   |
 | 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | Pendiente   |
