@@ -1,0 +1,291 @@
+---
+/**
+ * Gráfica de líneas generada en el build (SVG, sin librerías).
+ * Accesible: leyenda + etiquetas directas, descripción, tabla con los datos
+ * y un tooltip ligero al pasar el cursor (mejora progresiva).
+ */
+import type { Lang } from '../i18n/ui';
+
+interface Series {
+  name: string;
+  values: number[];
+  /** Variable CSS del color: --series-1, --series-2 */
+  color: '--series-1' | '--series-2';
+  dashed?: boolean;
+}
+
+interface Props {
+  title: string;
+  caption: string;
+  xLabels: string[];
+  series: Series[];
+  yLabel: string;
+  lang: Lang;
+}
+
+const { title, caption, xLabels, series, yLabel, lang } = Astro.props;
+const id = `chart-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+const W = 640;
+const H = 300;
+const pad = { top: 16, right: 96, bottom: 36, left: 44 };
+const iw = W - pad.left - pad.right;
+const ih = H - pad.top - pad.bottom;
+
+const all = series.flatMap((s) => s.values);
+const step = 20;
+const yMin = Math.floor(Math.min(...all) / step) * step;
+const yMax = Math.ceil(Math.max(...all) / step) * step;
+const n = xLabels.length;
+const x = (i: number) => pad.left + (i * iw) / (n - 1);
+const y = (v: number) => pad.top + ih - ((v - yMin) * ih) / (yMax - yMin);
+const ticks: number[] = [];
+for (let v = yMin; v <= yMax; v += step) ticks.push(v);
+// Una etiqueta cada 4 puntos; la última solo si no queda pegada a la anterior.
+const xTicks = xLabels
+  .map((l, i) => ({ l, i }))
+  .filter(({ i }) => i % 4 === 0 || (i === n - 1 && (n - 1) % 4 >= 2));
+
+const path = (values: number[]) =>
+  values.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+// Etiquetas directas al final de cada línea, separadas si chocan.
+const ends = series.map((s) => ({ s, y: y(s.values[n - 1]!) })).sort((a, b) => a.y - b.y);
+for (let i = 1; i < ends.length; i++) {
+  if (ends[i]!.y - ends[i - 1]!.y < 16) ends[i]!.y = ends[i - 1]!.y + 16;
+}
+
+const t = {
+  es: { table: 'Ver los datos en tabla', week: 'Semana', legend: 'Series' },
+  en: { table: 'Show the data as a table', week: 'Week', legend: 'Series' },
+}[lang];
+const desc = `${series.map((s) => s.name).join(' / ')}. ${xLabels[0]}–${xLabels[n - 1]}.`;
+const data = JSON.stringify({ x: xLabels, s: series.map((s) => ({ n: s.name, v: s.values })) });
+---
+
+<figure class="chart" id={id} data-chart={data}>
+  <figcaption class="chart-title">{title}</figcaption>
+  <ul class="legend small" aria-label={t.legend}>
+    {series.map((s) => (
+      <li>
+        <span class:list={['swatch', { dashed: s.dashed }]} style={`--c: var(${s.color})`} />
+        {s.name}
+      </li>
+    ))}
+  </ul>
+  <div class="plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
+      <title id={`${id}-t`}>{title}</title>
+      <desc id={`${id}-d`}>{desc}</desc>
+      <g class="grid">
+        {ticks.map((v) => (
+          <>
+            <line x1={pad.left} x2={pad.left + iw} y1={y(v)} y2={y(v)} />
+            <text x={pad.left - 8} y={y(v)} dy="0.32em" text-anchor="end">
+              {v}
+            </text>
+          </>
+        ))}
+      </g>
+      <g class="xaxis">
+        {xTicks.map(({ l, i }) => (
+          <text x={x(i)} y={H - 12} text-anchor="middle">
+            {l}
+          </text>
+        ))}
+      </g>
+      <text class="ylabel" x={pad.left} y={10}>
+        {yLabel}
+      </text>
+      {series.map((s) => (
+        <path
+          d={path(s.values)}
+          fill="none"
+          stroke={`var(${s.color})`}
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          stroke-dasharray={s.dashed ? '6 4' : undefined}
+        />
+      ))}
+      {ends.map(({ s, y: ly }) => (
+        <text class="end-label" x={pad.left + iw + 8} y={ly} dy="0.32em">
+          {s.name}
+        </text>
+      ))}
+      <g class="hover" aria-hidden="true" style="display:none">
+        <line class="cross" y1={pad.top} y2={pad.top + ih}></line>
+        {series.map((s) => (
+          <circle r="4.5" fill={`var(${s.color})`} stroke="var(--bg)" stroke-width="2" />
+        ))}
+      </g>
+      <rect
+        class="hit"
+        x={pad.left}
+        y={pad.top}
+        width={iw}
+        height={ih}
+        fill="transparent"
+        data-left={pad.left}
+        data-width={iw}
+        data-n={n}
+        data-ymin={yMin}
+        data-ymax={yMax}
+        data-top={pad.top}
+        data-height={ih}
+      ></rect>
+    </svg>
+    <div class="tip small" role="status" hidden></div>
+  </div>
+  <p class="small muted chart-caption">{caption}</p>
+  <details class="small">
+    <summary>{t.table}</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t.week}</th>
+          {series.map((s) => (
+            <th scope="col">{s.name}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {xLabels.map((l, i) => (
+          <tr>
+            <th scope="row">{l}</th>
+            {series.map((s) => (
+              <td class="num">{s.values[i]}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('figure[data-chart]')) {
+    const data = JSON.parse(fig.dataset.chart!) as {
+      x: string[];
+      s: { n: string; v: number[] }[];
+    };
+    const svg = fig.querySelector('svg')!;
+    const hit = fig.querySelector<SVGRectElement>('rect.hit')!;
+    const hover = fig.querySelector<SVGGElement>('g.hover')!;
+    const cross = hover.querySelector('line')!;
+    const dots = hover.querySelectorAll('circle');
+    const tip = fig.querySelector<HTMLElement>('.tip')!;
+    const d = hit.dataset;
+    const left = Number(d.left),
+      width = Number(d.width),
+      n = Number(d.n);
+    const yMin = Number(d.ymin),
+      yMax = Number(d.ymax);
+    const top = Number(d.top),
+      height = Number(d.height);
+    const yOf = (v: number) => top + height - ((v - yMin) * height) / (yMax - yMin);
+
+    const show = (clientX: number) => {
+      const box = svg.getBoundingClientRect();
+      const vx = ((clientX - box.left) / box.width) * svg.viewBox.baseVal.width;
+      const i = Math.max(0, Math.min(n - 1, Math.round(((vx - left) / width) * (n - 1))));
+      const px = left + (i * width) / (n - 1);
+      hover.style.display = '';
+      cross.setAttribute('x1', String(px));
+      cross.setAttribute('x2', String(px));
+      data.s.forEach((s, k) => {
+        dots[k]?.setAttribute('cx', String(px));
+        dots[k]?.setAttribute('cy', String(yOf(s.v[i]!)));
+      });
+      tip.hidden = false;
+      tip.textContent = `${data.x[i]} · ${data.s.map((s) => `${s.n}: ${s.v[i]}`).join(' · ')}`;
+    };
+    const hide = () => {
+      hover.style.display = 'none';
+      tip.hidden = true;
+    };
+    hit.addEventListener('pointermove', (e) => show(e.clientX));
+    hit.addEventListener('pointerleave', hide);
+  }
+</script>
+
+<style>
+  .chart {
+    margin: var(--space-8) 0;
+    max-width: 44rem;
+  }
+  .chart-title {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+  .legend {
+    display: flex;
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .swatch {
+    width: 1.25rem;
+    height: 0;
+    border-top: 2px solid var(--c);
+  }
+  .swatch.dashed {
+    border-top-style: dashed;
+  }
+  .plot {
+    position: relative;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .grid line {
+    stroke: var(--grid);
+    stroke-width: 1;
+  }
+  .grid text,
+  .xaxis text,
+  .ylabel {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .end-label {
+    fill: var(--text);
+    font-size: 12px;
+  }
+  .cross {
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .tip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--bg);
+    border: var(--border);
+    padding: var(--space-1) var(--space-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-caption {
+    margin-top: var(--space-2);
+  }
+  details {
+    margin-top: var(--space-2);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+  }
+  details table {
+    margin-top: var(--space-3);
+  }
+</style>
