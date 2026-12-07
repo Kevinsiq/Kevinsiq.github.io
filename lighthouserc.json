@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/en/"],
+      "url": ["/", "/en/", "/sobre-mi/", "/cv/", "/en/cv/", "/contacto/"],
       "numberOfRuns": 1
     },
     "assert": {
