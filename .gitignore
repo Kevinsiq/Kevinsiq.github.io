@@ -1,0 +1,21 @@
+# Material fuente privado: nunca se sube
+source-material/
+.privacy-terms.local
+
+# Dependencias y builds
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
