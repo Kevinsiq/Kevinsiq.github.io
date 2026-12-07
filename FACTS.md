@@ -1,0 +1,73 @@
+# FACTS: fuente única de verdad (parte pública)
+
+Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme. Lo que no esté aquí no se publica. Los datos sensibles (empleador, cifras del trabajo pendientes de aprobación) están en el repo privado `Kevinsiq/plataforma-privado`, no en este archivo.
+
+## Identidad
+
+- Kevin Santiago Iza Quillupangui. Quito, Ecuador (abierto a remoto).
+- GitHub: https://github.com/Kevinsiq
+- LinkedIn: https://www.linkedin.com/in/kevin-santiago-iza-quillupangui
+- Correo: keviniq.97@gmail.com
+- Meta profesional: trabajar en grandes empresas tecnológicas, llegar a AI Research Engineer / Research Engineer y, más adelante, fundar una empresa tecnológica. Se rotula como **objetivo**.
+
+## Formación
+
+- **Maestría en Ciencia de Datos y Machine Learning (mención en IA)**, Universidad Internacional del Ecuador, 2025–2026. Materias terminadas; **tesis en espera de defensa**. Nunca decir que obtuvo el título. Contenidos: aprendizaje supervisado y no supervisado, optimización; proyecto grupal de clustering sobre el conjunto de datos JEP Caso 03.
+- **Ingeniería Estadística**, Universidad Central del Ecuador, 2016–2021 (en inglés: BSc in Statistical Engineering).
+
+## Idiomas
+
+- Español nativo. Inglés intermedio (autoevaluado, sin certificado).
+
+## Experiencia
+
+- **Analista de Planificación y Datos** (Planning and Data Analyst) en una empresa agroindustrial, desde ago 2025. Nombre NO público.
+- **Data Analyst** en un gobierno municipal, abr–ago 2024. [POR CONFIRMAR: ¿se publica el nombre de la entidad?]
+- **Docente de matemáticas y física**, ago 2022 – ago 2025.
+
+## Habilidades (sí)
+
+- Lenguajes: Python, SQL, R, DAX, VBA.
+- Machine Learning: aprendizaje supervisado y no supervisado, deep learning, series de tiempo; scikit-learn, TensorFlow, XGBoost, LightGBM, N-BEATS.
+- Estadística: inferencia, diseño de experimentos, bootstrap, estadística espacial, evaluación de modelos.
+- Ingeniería de datos: ETL/ELT, arquitectura medallion (bronze/silver/gold), data warehousing, Parquet, automatización de pipelines; SQL Server, modelado dimensional, MongoDB (fundamentos).
+- Calidad y gobierno de datos (fundamentos).
+- BI: Power BI (DAX, Power Query), Excel.
+- Git/GitHub; desarrollo asistido por LLM.
+- **Aprendiendo** (solo en una sección así rotulada): Azure, MLOps, MLflow.
+
+## Certificaciones
+
+- Supervised Machine Learning: Regression and Classification. DeepLearning.AI, dic 2025.
+- Data Science Methodology. IBM, dic 2025.
+- MongoDB Python Developer Path. MongoDB, dic 2025.
+- Mathematics for Machine Learning: Linear Algebra. Imperial College London, nov 2025.
+- Python Essentials 1 y 2. Cisco, nov 2025.
+- Python for Everybody. Nov 2025.
+- Introduction to Data Science. Cisco, dic 2025.
+- What is Data Science? IBM, dic 2025.
+- Curso Machine Learning A-Z (R y Python).
+
+## Proyectos
+
+| Proyecto                                                         | Madurez                         | Notas                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modelo territorial para inversión pública en Quito (tesis, 2026) | Demostrado (tesis sin defender) | Índice de necesidad con 16 indicadores censales y geoespaciales; PCA de 3 factores (61,3 % de varianza); K-means con 3 niveles de prioridad (silhouette 0,383); validado contra el NBI oficial (Spearman ρ = 0,760, IC 95 % 0,747–0,771); estabilidad bootstrap (ARI 0,950); I de Moran = 0,875; 314 sectores de alta prioridad (61.864 personas). |
+| Sistema de pronóstico de producción                              | Demostrado                      | Del trabajo: nombre genérico y datos sintéticos. Las cifras reales están en el repo privado y **no se publican sin aprobación**.                                                                                                                                                                                                                   |
+| Plataforma de datos medallion                                    | Demostrado                      | Del trabajo, anonimizado. Bronze/silver/gold, ingesta incremental de SQL Server a Parquet.                                                                                                                                                                                                                                                         |
+| BI y automatización de reportes                                  | Demostrado                      | Del trabajo, anonimizado. Power BI, DAX, Power Query, reportes con actualización programada.                                                                                                                                                                                                                                                       |
+| Calidad y datos maestros                                         | Demostrado                      | Del trabajo, anonimizado. Auditoría de registros, consolidación con emparejamiento canónico de entidades, clasificación de 717 productos. [POR CONFIRMAR: ¿se publica la cifra 717?]                                                                                                                                                               |
+| ERP Gallinita Feliz (granja avícola familiar)                    | En desarrollo                   | Solo ERP de ventas, clientes e inventario. En uso desde nov 2026. En desarrollo: productividad por lote, costo por huevo, experimentos. NO es "real-time inventory" ni incluye el planificador de ciclos del trabajo.                                                                                                                              |
+| Creator Intelligence Lab                                         | Concepto                        | [POR CONFIRMAR: detalles]                                                                                                                                                                                                                                                                                                                          |
+| MEJÍA DATOS / MEJÍA DIGITAL                                      | Concepto                        | [POR CONFIRMAR: detalles]                                                                                                                                                                                                                                                                                                                          |
+| Intelligent Forecasting (plataforma)                             | Concepto                        | [POR CONFIRMAR: detalles]                                                                                                                                                                                                                                                                                                                          |
+| AI Research                                                      | Concepto                        | [POR CONFIRMAR: detalles]                                                                                                                                                                                                                                                                                                                          |
+
+## Investigación
+
+- Líneas de interés: pronóstico de series de tiempo y apoyo a la decisión; machine learning geoespacial para política pública; visión por computador.
+- **Sin publicaciones.** No inventar.
+
+## Divulgación
+
+- El blog debe poder reciclarse para redes sociales (análisis de datos y proyectos propios).
