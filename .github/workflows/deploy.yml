@@ -45,6 +45,7 @@ jobs:
           path: .lighthouseci
           retention-days: 14
           if-no-files-found: ignore
+          include-hidden-files: true
       - name: Subir sitio para Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
