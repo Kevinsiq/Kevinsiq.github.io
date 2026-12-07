@@ -1,0 +1,67 @@
+---
+title: Modelo territorial para priorizar la inversión pública en Quito
+summary: Un índice de necesidad construido con 16 indicadores censales y geoespaciales que ordena los sectores de la ciudad en tres niveles de prioridad.
+translationKey: modelo-territorial-quito
+maturity: demostrado
+domain: geoespacial
+origin: academico
+role: Autor (tesis de maestría)
+period: 2025–2026
+year: 2026
+stack: [PCA, K-means, bootstrap, I de Moran]
+featured: true
+metrics:
+  - { label: Varianza explicada por 3 factores (PCA), value: '61,3 %' }
+  - {
+      label: 'Correlación con el NBI oficial (Spearman ρ)',
+      value: '0,760',
+      note: 'IC 95 %: 0,747–0,771',
+    }
+  - { label: 'Estabilidad de los grupos (ARI, bootstrap)', value: '0,950' }
+  - { label: Autocorrelación espacial (I de Moran), value: '0,875' }
+  - { label: Separación de los grupos (silhouette), value: '0,383' }
+  - { label: Sectores de alta prioridad, value: '314', note: '61.864 personas' }
+tags: [geoespacial, política pública, clustering, tesis]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+Tesis de la maestría en Ciencia de Datos y Machine Learning. Los resultados están completos; la tesis está en espera de defensa.
+
+## Problema
+
+La inversión pública tiene que repartirse entre muchos sectores de la ciudad con necesidades distintas. La pregunta del proyecto: ¿se puede ordenar el territorio por nivel de necesidad con datos públicos, de forma reproducible y comparable con la medida oficial?
+
+## Datos
+
+Dieciséis indicadores censales y geoespaciales por sector. La unidad de análisis es el sector, lo que permite pasar del resultado a un mapa y a una lista de lugares concretos.
+
+## Método
+
+<Flow
+  title="Del dato al nivel de prioridad"
+  steps={[
+    { title: '16 indicadores', detail: 'censales y geoespaciales' },
+    { title: 'PCA', detail: '3 factores, 61,3 % de la varianza' },
+    { title: 'K-means', detail: '3 niveles de prioridad' },
+    { title: 'Validación', detail: 'NBI oficial, bootstrap, I de Moran' },
+  ]}
+/>
+
+El análisis de componentes principales resume los indicadores en tres factores. Sobre esos factores, K-means agrupa los sectores en tres niveles de prioridad. Después vienen tres pruebas independientes:
+
+- **Validez externa:** correlación de Spearman entre el índice y el indicador oficial de Necesidades Básicas Insatisfechas (NBI).
+- **Estabilidad:** remuestreo bootstrap y comparación de los grupos con el índice de Rand ajustado (ARI).
+- **Estructura espacial:** I de Moran, para medir si los sectores parecidos están juntos en el mapa.
+
+## Resultado
+
+El modelo identifica **314 sectores de alta prioridad**, donde viven **61.864 personas**.
+
+El índice se alinea con la medida oficial (ρ = 0,760, IC 95 %: 0,747–0,771) sin ser idéntico a ella: coinciden en lo esencial, pero no miden exactamente lo mismo. Los grupos son muy estables entre remuestreos (ARI = 0,950), y la necesidad está fuertemente agrupada en el espacio (I de Moran = 0,875), lo que sugiere pensar las intervenciones por zonas y no sector por sector.
+
+## Límites
+
+- Un silhouette de 0,383 indica fronteras difusas entre niveles: el índice ordena bien, pero los cortes entre "alta", "media" y "baja" prioridad no son nítidos. Los sectores cerca de un corte merecen revisión caso por caso.
+- La tesis todavía no se ha defendido; el tribunal puede pedir ajustes.
+- El modelo describe necesidad, no costo ni factibilidad de una inversión: es un insumo para decidir, no la decisión.
