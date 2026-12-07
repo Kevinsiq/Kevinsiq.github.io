@@ -1,0 +1,54 @@
+---
+title: Production forecasting system
+summary: Production forecasts by product line and site for an agribusiness company's planning team, using supervised regression and N-BEATS.
+translationKey: pronostico-produccion
+maturity: demostrado
+domain: pronostico
+origin: trabajo
+syntheticData: true
+role: Planning and data analyst
+period: 2025–2026
+year: 2026
+stack: [Python, supervised regression, N-BEATS]
+featured: true
+tags: [time series, forecasting, deep learning]
+---
+
+import LineChart from '../../../components/LineChart.astro';
+import { syntheticForecast } from '../../../lib/synthetic';
+export const d = syntheticForecast();
+
+A project from my current job. The company and its data are confidential: this page describes the approach, and the chart uses synthetic data.
+
+## Problem
+
+Planning needs to know how much will be produced, by product line and by site, before it happens. A systematic forecast makes that estimate explicit, comparable and easy to review.
+
+## Data
+
+Production history by line and site. To show it here I replaced it with a synthetic weekly series with trend and seasonality, in arbitrary units.
+
+<LineChart
+  lang="en"
+  title="Actual production and forecast (synthetic data)"
+  yLabel="Units (arbitrary)"
+  xLabels={d.actual.map((_, i) => `W${i + 1}`)}
+  series={[
+    { name: 'Actual', values: d.actual, color: '--series-1' },
+    { name: 'Forecast', values: d.forecast, color: '--series-2', dashed: true },
+  ]}
+  caption="Series generated at build time with a fixed seed. It does not come from real data."
+/>
+
+## Method
+
+The system uses two approaches: supervised regression and N-BEATS, a neural network designed for time series. Models are evaluated with forecast error (WAPE) and bias, which tells whether the model tends to under- or over-forecast.
+
+## Result
+
+The system is running and delivers forecasts by line and site. Accuracy figures belong to the company and are not published.
+
+## Limits
+
+- A production forecast depends on operational assumptions (capacity, inputs, calendar). When those assumptions change, the model needs retraining.
+- An aggregate metric can hide lines or sites where the model performs worse, so it should also be reviewed disaggregated.

@@ -1,0 +1,42 @@
+---
+title: BI y automatización de reportes
+summary: Reportes en Power BI con DAX y Power Query que se actualizan solos, en lugar de armarse a mano cada vez.
+translationKey: bi-automatizacion-reportes
+maturity: demostrado
+domain: bi
+origin: trabajo
+syntheticData: true
+role: Analista de planificación y datos
+period: 2025–2026
+year: 2026
+stack: [Power BI, DAX, Power Query]
+tags: [BI, Power BI, automatización]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+Proyecto de mi trabajo actual. La empresa y sus reportes son confidenciales: aquí se cuenta el enfoque.
+
+## Problema
+
+Un reporte que se arma a mano en cada periodo consume tiempo y abre la puerta a errores de copia. La idea es construir los reportes una vez y que se actualicen solos.
+
+## Método
+
+<Flow
+  title="De la fuente al reporte"
+  steps={[
+    { title: 'Fuentes de datos' },
+    { title: 'Power Query', detail: 'extracción y transformación' },
+    { title: 'Modelo y DAX', detail: 'medidas y cálculos' },
+    { title: 'Reportes', detail: 'actualización programada' },
+  ]}
+/>
+
+## Resultado
+
+Los reportes se actualizan de forma programada, sin intervención manual.
+
+## Límites
+
+- La automatización solo es tan confiable como sus fuentes: si un dato de origen llega tarde o mal, el reporte lo refleja.

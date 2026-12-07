@@ -1,0 +1,41 @@
+---
+title: Calidad y datos maestros
+summary: Auditoría de registros, consolidación de entidades duplicadas con emparejamiento canónico y clasificación de productos.
+translationKey: calidad-datos-maestros
+maturity: demostrado
+domain: calidad-datos
+origin: trabajo
+syntheticData: true
+role: Analista de planificación y datos
+period: 2025–2026
+year: 2026
+tags: [calidad de datos, datos maestros]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, sin cifras.
+
+## Problema
+
+Cuando una misma entidad aparece registrada de varias formas (con nombres o códigos distintos), los conteos y los cruces entre tablas fallan en silencio.
+
+## Método
+
+<Flow
+  title="Del registro desordenado al dato maestro"
+  steps={[
+    { title: 'Auditoría', detail: 'detectar registros inconsistentes' },
+    { title: 'Emparejamiento canónico', detail: 'unir variantes de una misma entidad' },
+    { title: 'Consolidación', detail: 'una versión única por entidad' },
+    { title: 'Clasificación', detail: 'productos en categorías' },
+  ]}
+/>
+
+## Resultado
+
+Registros auditados, entidades consolidadas en una versión canónica y productos clasificados.
+
+## Límites
+
+- El emparejamiento de entidades siempre deja casos dudosos que requieren revisión humana.
