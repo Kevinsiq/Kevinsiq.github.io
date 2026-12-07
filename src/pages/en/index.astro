@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person } from '../../i18n/site';
+---
+
+<Base lang="en" alternate="/">
+  <section class="hero prose">
+    <p class="eyebrow">Quito, Ecuador · open to remote work</p>
+    <h1>Kevin Iza</h1>
+    <p class="lead">
+      Statistical engineer. I build forecasting models, data platforms and analyses that support
+      decisions.
+    </p>
+    <p>
+      I work as a planning and data analyst at an agribusiness company. I have completed the
+      coursework of an MSc in Data Science and Machine Learning (AI track) at Universidad
+      Internacional del Ecuador; the thesis is awaiting defense.
+    </p>
+    <p>
+      <span class="muted">Where I'm heading:</span> AI Research Engineer.
+    </p>
+    <p class="cta">
+      <a href={`mailto:${person.email}`}>Write to me at {person.email}</a>
+    </p>
+  </section>
+
+  <aside class="note prose small" aria-label="Site status">
+    <p>
+      Under construction. Coming soon: projects with honest maturity labels, an online CV, research
+      and a blog.
+    </p>
+  </aside>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-16) var(--space-8);
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .cta {
+    margin-top: var(--space-8);
+  }
+  .note {
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-4);
+    color: var(--muted);
+  }
+  .note p {
+    margin: 0;
+  }
+</style>

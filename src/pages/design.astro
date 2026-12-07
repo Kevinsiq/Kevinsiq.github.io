@@ -1,0 +1,432 @@
+---
+/**
+ * Previsualización de la dirección visual (Fase 2). No está enlazada ni indexada.
+ * Los textos de muestra marcados como EJEMPLO no son contenido real.
+ */
+import Base from '../layouts/Base.astro';
+import Maturity from '../components/Maturity.astro';
+
+const colors = [
+  { token: '--bg', light: '#fafaf8', dark: '#121212', use: 'Fondo' },
+  { token: '--surface', light: '#f1f0ec', dark: '#1b1b1a', use: 'Superficies: código, tablas' },
+  { token: '--text', light: '#161616', dark: '#ededea', use: 'Texto principal' },
+  { token: '--muted', light: '#5a5a57', dark: '#a3a39f', use: 'Texto secundario, fechas' },
+  { token: '--rule', light: '#dcdad4', dark: '#2f2f2d', use: 'Líneas divisorias' },
+  { token: '--accent', light: '#a1452a', dark: '#e08a6b', use: 'Único acento: enlaces y madurez' },
+];
+
+const steps = [
+  { token: '--step-4', label: 'Título de página' },
+  { token: '--step-3', label: 'Sección' },
+  { token: '--step-2', label: 'Subsección' },
+  { token: '--step-1', label: 'Entradilla' },
+  { token: '--step-0', label: 'Cuerpo de texto, 17 px' },
+  { token: '--step--1', label: 'Metadatos y notas' },
+];
+
+const spaces = [1, 2, 3, 4, 6, 8, 12, 16];
+
+const projects = [
+  {
+    year: '2026',
+    title: 'Modelo territorial para priorizar inversión pública en Quito',
+    domain: 'Geoespacial',
+    stack: 'Python · scikit-learn · PCA · K-means',
+    level: 'demostrado',
+  },
+  {
+    year: '2026',
+    title: 'ERP para una granja avícola familiar',
+    domain: 'Software',
+    stack: 'Ventas · clientes · inventario',
+    level: 'en-desarrollo',
+  },
+  {
+    year: '—',
+    title: 'Proyecto conceptual (EJEMPLO)',
+    domain: 'Pronóstico',
+    stack: 'Por definir',
+    level: 'concepto',
+  },
+] as const;
+---
+
+<Base lang="es" title="Dirección visual" noindex>
+  <article class="design">
+    <header class="prose intro">
+      <p class="eyebrow">Fase 2 · previsualización</p>
+      <h1>Dirección visual</h1>
+      <p class="lead">
+        Editorial y sobria: texto bien compuesto antes que tarjetas, una sola columna de lectura,
+        grises neutros y un único acento terracota. Usa el botón de tema arriba a la derecha para
+        ver el modo oscuro.
+      </p>
+      <p class="small muted">
+        Esta página no está enlazada ni indexada. Lo marcado como EJEMPLO no es contenido real.
+      </p>
+    </header>
+
+    <section class="prose">
+      <h2>Principios</h2>
+      <ol>
+        <li>Listas con fecha, no grillas de tarjetas. Nada de hileras de KPIs.</li>
+        <li>Un acento, usado solo para enlaces, foco y etiquetas de madurez.</li>
+        <li>Las cifras van en el texto o en tablas, con dígitos tabulares y su contexto.</li>
+        <li>Cada proyecto se cuenta como historia: problema, datos, método, resultado, límites.</li>
+        <li>Sin cargas externas: fuentes e íconos alojados en el propio sitio.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Color</h2>
+      <p class="prose">
+        Contrastes de texto sobre fondo: principal 17,3:1, secundario 6,6:1 y acento 5,9:1 en claro;
+        en oscuro, 16:1, 7,4:1 y 7,2:1. Todos superan el mínimo AA de 4,5:1.
+      </p>
+      <ul class="swatches">
+        {colors.map((c) => (
+          <li>
+            <span class="chip" style={`background: var(${c.token})`} />
+            <span>
+              <code>{c.token}</code>
+              <br />
+              <span class="small muted">
+                {c.use}
+                <br />
+                <span class="num">
+                  {c.light} / {c.dark}
+                </span>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tipografía</h2>
+      <p class="prose">
+        IBM Plex Sans para todo el texto e IBM Plex Mono para código. Ambas son libres (licencia
+        OFL) y se sirven desde este mismo sitio. Las métricas usan cifras tabulares:{' '}
+        <span class="num">0,760 · 61,3 % · 61.864</span>.
+      </p>
+      <dl class="scale">
+        {steps.map((s) => (
+          <div>
+            <dt class="small muted">
+              <code>{s.token}</code> · {s.label}
+            </dt>
+            <dd style={`font-size: var(${s.token})`}>Datos que sirven para decidir</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Espaciado</h2>
+      <p class="prose">Escala de múltiplos de 4 px. Los bloques grandes respiran en 48–96 px.</p>
+      <ul class="spaces">
+        {spaces.map((n) => (
+          <li>
+            <span class="bar" style={`width: var(--space-${n})`} />
+            <code>--space-{n}</code>
+            <span class="small muted num">{n * 4} px</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Etiquetas de madurez</h2>
+      <p class="prose">
+        Siempre visibles junto al título. La forma del marcador (lleno, medio, vacío) distingue los
+        estados sin depender del color.
+      </p>
+      <p class="maturities">
+        <Maturity level="demostrado" lang="es" />
+        <Maturity level="en-desarrollo" lang="es" />
+        <Maturity level="concepto" lang="es" />
+      </p>
+    </section>
+
+    <section>
+      <h2>Listado de proyectos</h2>
+      <p class="prose">
+        Una fila por proyecto con año, título, dominio, stack y madurez. Encima, el filtro por
+        dominio en forma de texto, no de chips.
+      </p>
+      <p class="filters small" aria-label="Filtro por dominio (muestra)">
+        <a href="#listado" aria-current="true">
+          Todos
+        </a>
+        <a href="#listado">Pronóstico</a>
+        <a href="#listado">Geoespacial</a>
+        <a href="#listado">Ingeniería de datos</a>
+        <a href="#listado">Software</a>
+      </p>
+      <ol class="rows" id="listado">
+        {projects.map((p) => (
+          <li>
+            <span class="year small muted num">{p.year}</span>
+            <span class="what">
+              <a href="#proyecto">{p.title}</a>
+              <span class="small muted">
+                {p.domain} · {p.stack}
+              </span>
+            </span>
+            <Maturity level={p.level} lang="es" />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="proyecto">
+      <h2>Página de proyecto</h2>
+      <p class="prose small muted">
+        Borrador con datos de FACTS.md. El texto definitivo se escribe en la Fase 5.
+      </p>
+      <div class="sample prose">
+        <p class="eyebrow">Proyecto · 2026</p>
+        <h3 class="sample-title">Modelo territorial para priorizar inversión pública en Quito</h3>
+        <p class="meta small">
+          <Maturity level="demostrado" lang="es" />
+          <span class="muted">Tesis de maestría, en espera de defensa</span>
+        </p>
+        <dl class="facts small">
+          <div>
+            <dt>Rol</dt>
+            <dd>Autor</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Python, scikit-learn, estadística espacial</dd>
+          </div>
+          <div>
+            <dt>Datos</dt>
+            <dd>16 indicadores censales y geoespaciales</dd>
+          </div>
+        </dl>
+
+        <h4>Problema</h4>
+        <p>
+          ¿Dónde debería priorizarse la inversión pública dentro de la ciudad si se mide la
+          necesidad con datos y no por intuición? [Texto de muestra]
+        </p>
+
+        <h4>Resultado</h4>
+        <p>
+          Un índice de necesidad con tres factores (PCA, <span class="num">61,3 %</span> de la
+          varianza) y tres niveles de prioridad (K-means). Identifica <span class="num">314</span>{' '}
+          sectores de alta prioridad donde viven <span class="num">61.864</span> personas.
+        </p>
+        <table>
+          <caption class="small muted">Validación del índice</caption>
+          <thead>
+            <tr>
+              <th scope="col">Prueba</th>
+              <th scope="col">Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Correlación con el NBI oficial (Spearman ρ)</td>
+              <td>0,760 (IC 95 %: 0,747–0,771)</td>
+            </tr>
+            <tr>
+              <td>Estabilidad bootstrap (ARI)</td>
+              <td>0,950</td>
+            </tr>
+            <tr>
+              <td>Autocorrelación espacial (I de Moran)</td>
+              <td>0,875</td>
+            </tr>
+            <tr>
+              <td>Silhouette, K-means de 3 niveles</td>
+              <td>0,383</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Límites</h4>
+        <p>
+          Un silhouette de 0,383 indica grupos con fronteras difusas: el índice ordena bien, pero
+          los cortes entre niveles no son nítidos. [Texto de muestra]
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Entradas de blog</h2>
+      <p class="prose">
+        Fecha en columna fija, título y una línea de resumen. Pensado para escanear y para reciclar
+        en redes.
+      </p>
+      <ol class="posts">
+        <li>
+          <time class="small muted num" datetime="2026-12-01">
+            dic 2026
+          </time>
+          <span>
+            <a href="#">EJEMPLO: Cómo leer un intervalo de confianza</a>
+            <span class="small muted">
+              Una idea estadística explicada con datos sintéticos. 6 min
+            </span>
+          </span>
+        </li>
+        <li>
+          <time class="small muted num" datetime="2026-11-01">
+            nov 2026
+          </time>
+          <span>
+            <a href="#">EJEMPLO: Medallion sin nube, con Parquet en una laptop</a>
+            <span class="small muted">Bronze, silver y gold explicados paso a paso. 9 min</span>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-16);
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .design > section {
+    border-top: var(--border);
+    margin-top: var(--space-12);
+  }
+  .swatches,
+  .spaces,
+  .rows,
+  .posts {
+    list-style: none;
+    padding: 0;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-6);
+  }
+  .swatches li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+  .chip {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--border);
+  }
+  .scale div {
+    padding-block: var(--space-3);
+    border-bottom: var(--border);
+  }
+  .scale dd {
+    margin: 0;
+    line-height: 1.25;
+  }
+  .spaces li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-1);
+  }
+  .spaces .bar {
+    display: inline-block;
+    height: 0.75rem;
+    background: var(--text);
+  }
+  .maturities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .filters a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .filters a[aria-current] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  .rows li,
+  .posts li {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: var(--space-2) var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: var(--border);
+    max-width: 60rem;
+  }
+  .posts li {
+    grid-template-columns: 5rem 1fr;
+    max-width: var(--measure);
+  }
+  .what,
+  .posts li > span {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .rows a,
+  .posts a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .rows a:hover,
+  .posts a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  @media (max-width: 40rem) {
+    .rows li {
+      grid-template-columns: 1fr;
+    }
+  }
+  .sample {
+    padding: var(--space-8) 0;
+  }
+  .sample-title {
+    font-size: var(--step-3);
+    margin-top: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-block: var(--border);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+  }
+  .facts dt {
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  caption {
+    text-align: left;
+    caption-side: bottom;
+    padding-top: var(--space-2);
+  }
+</style>

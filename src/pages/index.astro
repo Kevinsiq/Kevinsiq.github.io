@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../i18n/site';
+---
+
+<Base lang="es" alternate="/en/">
+  <section class="hero prose">
+    <p class="eyebrow">Quito, Ecuador · abierto a trabajo remoto</p>
+    <h1>Kevin Iza</h1>
+    <p class="lead">
+      Ingeniero estadístico. Construyo modelos de pronóstico, plataformas de datos y análisis que
+      sirven para tomar decisiones.
+    </p>
+    <p>
+      Trabajo como analista de planificación y datos en una empresa agroindustrial. Terminé las
+      materias de la maestría en Ciencia de Datos y Machine Learning (mención en IA) en la
+      Universidad Internacional del Ecuador; la tesis está en espera de defensa.
+    </p>
+    <p>
+      <span class="muted">Hacia dónde voy:</span> AI Research Engineer.
+    </p>
+    <p class="cta">
+      <a href={`mailto:${person.email}`}>Escríbeme a {person.email}</a>
+    </p>
+  </section>
+
+  <aside class="note prose small" aria-label="Estado del sitio">
+    <p>
+      Sitio en construcción. Pronto: proyectos con su etiqueta de madurez, CV en línea,
+      investigación y blog.
+    </p>
+  </aside>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-16) var(--space-8);
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .cta {
+    margin-top: var(--space-8);
+  }
+  .note {
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-4);
+    color: var(--muted);
+  }
+  .note p {
+    margin: 0;
+  }
+</style>
