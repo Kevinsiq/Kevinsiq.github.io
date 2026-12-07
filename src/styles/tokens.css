@@ -1,0 +1,51 @@
+/* Sistema de diseño: un solo lugar para color, tipografía y espaciado. */
+:root {
+  /* Espaciado en múltiplos de 4 px */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+  --space-24: 6rem; /* 96 */
+
+  /* Tipografía: IBM Plex autoalojada (licencia OFL), con respaldo del sistema */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem; /* 17 px: cuerpo */
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --step-4: clamp(2.25rem, 1.7rem + 2.5vw, 3.25rem);
+  --leading: 1.6;
+  --measure: 68ch; /* ancho de la columna de lectura */
+  --wide: 72rem;
+
+  --radius: 2px;
+  --border: 1px solid var(--rule);
+  --focus: 2px solid var(--accent);
+
+  /* Modo claro (por defecto) */
+  --bg: #fafaf8;
+  --surface: #f1f0ec;
+  --text: #161616;
+  --muted: #5a5a57;
+  --rule: #dcdad4;
+  --accent: #a1452a; /* terracota oscuro: único acento */
+  --accent-soft: #f4e4dd;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --surface: #1b1b1a;
+  --text: #ededea;
+  --muted: #a3a39f;
+  --rule: #2f2f2d;
+  --accent: #e08a6b;
+  --accent-soft: #3a2219;
+  color-scheme: dark;
+}
