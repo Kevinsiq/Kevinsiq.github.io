@@ -1,0 +1,111 @@
+import type { Lang } from './ui';
+
+/** Textos de las plantillas de contenido (listados y detalle). */
+export const cui = {
+  es: {
+    projects: {
+      title: 'Proyectos',
+      intro:
+        'Cada proyecto lleva una etiqueta de madurez honesta: Demostrado, En desarrollo o Concepto.',
+      all: 'Todos',
+      filter: 'Filtrar por dominio',
+      eyebrow: 'Proyecto',
+    },
+    research: {
+      title: 'Investigación',
+      intro: 'Líneas de interés y trabajos. Sin publicaciones por ahora.',
+      eyebrow: 'Investigación',
+    },
+    lab: {
+      title: 'Lab',
+      intro: 'Experimentos y prototipos pequeños, publicados mientras avanzan.',
+      eyebrow: 'Lab',
+    },
+    blog: {
+      title: 'Blog',
+      intro: 'Análisis de datos y divulgación.',
+      eyebrow: 'Blog',
+    },
+    now: {
+      title: 'Ahora',
+      intro: 'En qué estoy trabajando en este momento.',
+      updated: 'Actualizado el',
+      archive: 'Versiones anteriores',
+    },
+    tags: { title: 'Etiqueta', intro: 'Todo el contenido con la etiqueta' },
+    empty: 'Todavía no hay contenido publicado en esta sección.',
+    example: 'EJEMPLO: contenido de muestra para revisar la plantilla. No es real y no se publica.',
+    toc: 'En esta página',
+    readingTime: (n: number) => `${n} min de lectura`,
+    facts: {
+      role: 'Rol',
+      period: 'Periodo',
+      stack: 'Stack',
+      domain: 'Dominio',
+      origin: 'Origen',
+      kind: 'Tipo',
+      status: 'Estado',
+      venue: 'Publicado en',
+    },
+    metrics: 'Cifras clave',
+    metric: 'Métrica',
+    value: 'Valor',
+    tagsLabel: 'Etiquetas',
+    repo: 'Repositorio',
+    demo: 'Demo',
+    back: (section: string) => `Volver a ${section}`,
+  },
+  en: {
+    projects: {
+      title: 'Projects',
+      intro:
+        'Every project carries an honest maturity label: Demonstrated, In progress or Concept.',
+      all: 'All',
+      filter: 'Filter by domain',
+      eyebrow: 'Project',
+    },
+    research: {
+      title: 'Research',
+      intro: 'Research interests and work. No publications yet.',
+      eyebrow: 'Research',
+    },
+    lab: {
+      title: 'Lab',
+      intro: 'Small experiments and prototypes, published as they evolve.',
+      eyebrow: 'Lab',
+    },
+    blog: {
+      title: 'Blog',
+      intro: 'Data analysis and explainers.',
+      eyebrow: 'Blog',
+    },
+    now: {
+      title: 'Now',
+      intro: 'What I am working on right now.',
+      updated: 'Updated on',
+      archive: 'Previous versions',
+    },
+    tags: { title: 'Tag', intro: 'Everything tagged' },
+    empty: 'Nothing has been published in this section yet.',
+    example: 'EXAMPLE: sample content to review the template. Not real and never published.',
+    toc: 'On this page',
+    readingTime: (n: number) => `${n} min read`,
+    facts: {
+      role: 'Role',
+      period: 'Period',
+      stack: 'Stack',
+      domain: 'Domain',
+      origin: 'Origin',
+      kind: 'Type',
+      status: 'Status',
+      venue: 'Published in',
+    },
+    metrics: 'Key figures',
+    metric: 'Metric',
+    value: 'Value',
+    tagsLabel: 'Tags',
+    repo: 'Repository',
+    demo: 'Demo',
+    back: (section: string) => `Back to ${section}`,
+  },
+} as const satisfies Record<Lang, unknown>;

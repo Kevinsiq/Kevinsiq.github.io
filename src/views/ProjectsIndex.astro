@@ -1,0 +1,88 @@
+---
+/** Listado de proyectos, con filtro por dominio en páginas estáticas (sin JavaScript). */
+import Base from '../layouts/Base.astro';
+import EntryList, { type Row } from '../components/EntryList.astro';
+import { cui } from '../i18n/content-ui';
+import { otherLang, type Lang } from '../i18n/ui';
+import { entrySlug, getEntries } from '../lib/content';
+import { entryPath, routes } from '../lib/routes';
+import { domainInfo, domains, type Domain } from '../lib/taxonomy';
+
+interface Props {
+  lang: Lang;
+  domain?: Domain | undefined;
+}
+
+const { lang, domain } = Astro.props;
+const t = cui[lang];
+const all = await getEntries('proyectos', lang);
+const sorted = all.sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) || (b.data.year ?? 0) - (a.data.year ?? 0),
+);
+const shown = domain ? sorted.filter((p) => p.data.domain === domain) : sorted;
+const present = domains.filter((d) => all.some((p) => p.data.domain === d));
+
+const rows: Row[] = shown.map((p) => ({
+  href: entryPath('proyectos', lang, entrySlug(p)),
+  title: p.data.title,
+  when: p.data.year ? String(p.data.year) : '—',
+  summary: p.data.summary,
+  meta: [domainInfo[p.data.domain][lang].label, ...p.data.stack].join(' · '),
+  maturity: p.data.maturity,
+  example: p.data.example,
+}));
+
+const other = otherLang(lang);
+const alternate = domain
+  ? `${routes.domains[other]}${domainInfo[domain][other].slug}/`
+  : routes.proyectos[other];
+const title = domain ? `${t.projects.title}: ${domainInfo[domain][lang].label}` : t.projects.title;
+---
+
+<Base lang={lang} title={title} description={t.projects.intro} alternate={alternate}>
+  <header class="page-head prose">
+    <h1>{title}</h1>
+    <p class="lead">{t.projects.intro}</p>
+  </header>
+
+  {present.length > 1 && (
+    <nav class="filters small" aria-label={t.projects.filter}>
+      <a href={routes.proyectos[lang]} aria-current={!domain ? 'page' : undefined}>
+        {t.projects.all}
+      </a>
+      {present.map((d) => (
+        <a
+          href={`${routes.domains[lang]}${domainInfo[d][lang].slug}/`}
+          aria-current={d === domain ? 'page' : undefined}
+        >
+          {domainInfo[d][lang].label}
+        </a>
+      ))}
+    </nav>
+  )}
+
+  <EntryList rows={rows} lang={lang} emptyText={cui[lang].empty} />
+</Base>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .filters a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: var(--space-1);
+  }
+  .filters a:hover,
+  .filters a[aria-current] {
+    color: var(--text);
+  }
+  .filters a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+</style>

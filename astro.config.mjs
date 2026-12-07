@@ -2,6 +2,12 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { sections } from './src/i18n/ui.ts';
+
+/** Secciones aún no listas (sin contenido real): fuera del sitemap. */
+const hiddenPrefixes = sections
+  .filter((s) => !s.ready)
+  .flatMap((s) => [s.slug.es, `/en${s.slug.en}`]);
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +21,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/design/'),
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return path !== '/design/' && !hiddenPrefixes.some((p) => path.startsWith(p));
+      },
       i18n: { defaultLocale: 'es', locales: { es: 'es-EC', en: 'en' } },
     }),
   ],

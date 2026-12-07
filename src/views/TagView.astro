@@ -1,0 +1,44 @@
+---
+/** Todo el contenido de un idioma con una etiqueta dada. */
+import Base from '../layouts/Base.astro';
+import EntryList, { type Row } from '../components/EntryList.astro';
+import { cui } from '../i18n/content-ui';
+import type { Lang } from '../i18n/ui';
+import { entrySlug, type TaggedEntry } from '../lib/content';
+import { entryPath } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+  tag: string;
+  entries: TaggedEntry[];
+}
+
+const { lang, tag, entries } = Astro.props;
+const t = cui[lang];
+const sectionNames = {
+  proyectos: t.projects.title,
+  investigacion: t.research.title,
+  lab: t.lab.title,
+  blog: t.blog.title,
+} as const;
+
+const rows: Row[] = entries.map((e) => ({
+  href: entryPath(e.collection, lang, entrySlug(e)),
+  title: e.data.title,
+  when: sectionNames[e.collection],
+  summary: e.data.summary,
+  maturity: 'maturity' in e.data ? e.data.maturity : undefined,
+  example: e.data.example,
+}));
+---
+
+<Base lang={lang} title={`${t.tags.title}: ${tag}`} noindex={rows.every((r) => r.example)}>
+  <header class="page-head prose">
+    <p class="eyebrow">{t.tags.title}</p>
+    <h1>{tag}</h1>
+    <p class="lead">
+      {t.tags.intro} «{tag}».
+    </p>
+  </header>
+  <EntryList rows={rows} lang={lang} emptyText={t.empty} />
+</Base>

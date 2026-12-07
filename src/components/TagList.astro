@@ -1,0 +1,23 @@
+---
+import { cui } from '../i18n/content-ui';
+import type { Lang } from '../i18n/ui';
+import { slugify } from '../lib/content';
+import { routes } from '../lib/routes';
+interface Props {
+  tags: string[];
+  lang: Lang;
+}
+const { tags, lang } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <p class="tags small">
+    <span class="muted">{cui[lang].tagsLabel}:</span>{' '}
+    {tags.map((tag, i) => (
+      <>
+        <a href={`${routes.tags[lang]}${slugify(tag)}/`}>{tag}</a>
+        {i < tags.length - 1 && ', '}
+      </>
+    ))}
+  </p>
+)}

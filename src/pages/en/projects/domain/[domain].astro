@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjectsIndex from '../../../../views/ProjectsIndex.astro';
+import { getEntries } from '../../../../lib/content';
+import { domainInfo, domains } from '../../../../lib/taxonomy';
+
+export const getStaticPaths = (async () => {
+  const projects = await getEntries('proyectos', 'en');
+  return domains
+    .filter((d) => projects.some((p) => p.data.domain === d))
+    .map((d) => ({ params: { domain: domainInfo[d].en.slug }, props: { domain: d } }));
+}) satisfies GetStaticPaths;
+
+const { domain } = Astro.props;
+---
+
+<ProjectsIndex lang="en" domain={domain} />

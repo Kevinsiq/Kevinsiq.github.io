@@ -1,0 +1,221 @@
+---
+/**
+ * Página de detalle para proyectos, investigación, lab y blog.
+ * Estructura: encabezado → ficha → índice → cuerpo (MDX) → etiquetas → volver.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Maturity from '../components/Maturity.astro';
+import Toc from '../components/Toc.astro';
+import TagList from '../components/TagList.astro';
+import ExampleNotice from '../components/ExampleNotice.astro';
+import { cui } from '../i18n/content-ui';
+import { otherLang, type Lang } from '../i18n/ui';
+import { entrySlug, formatDate, getTranslation, readingTime } from '../lib/content';
+import { entryPath, routes } from '../lib/routes';
+import { domainInfo, labels } from '../lib/taxonomy';
+
+type Detail =
+  | CollectionEntry<'proyectos'>
+  | CollectionEntry<'investigacion'>
+  | CollectionEntry<'lab'>
+  | CollectionEntry<'blog'>;
+
+interface Props {
+  entry: Detail;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const t = cui[lang];
+const l = labels[lang];
+const { Content, headings } = await render(entry);
+
+const sectionNames = {
+  proyectos: t.projects.title,
+  investigacion: t.research.title,
+  lab: t.lab.title,
+  blog: t.blog.title,
+} as const;
+const eyebrows = {
+  proyectos: t.projects.eyebrow,
+  investigacion: t.research.eyebrow,
+  lab: t.lab.eyebrow,
+  blog: t.blog.eyebrow,
+} as const;
+const section = entry.collection;
+
+const translation = await getTranslation(entry, otherLang(lang));
+const alternate = translation
+  ? entryPath(section, otherLang(lang), entrySlug(translation))
+  : undefined;
+
+type Fact = { label: string; value: string };
+const facts: Fact[] = [];
+let when: string;
+let datetime: string | undefined;
+
+if (entry.collection === 'proyectos') {
+  const d = entry.data;
+  when = d.period;
+  facts.push(
+    { label: t.facts.role, value: d.role },
+    { label: t.facts.domain, value: domainInfo[d.domain][lang].label },
+    { label: t.facts.origin, value: l.origin[d.origin] },
+  );
+  if (d.stack.length) facts.push({ label: t.facts.stack, value: d.stack.join(', ') });
+} else if (entry.collection === 'investigacion') {
+  const d = entry.data;
+  when = d.period ?? '';
+  facts.push(
+    { label: t.facts.kind, value: l.researchKind[d.kind] },
+    { label: t.facts.status, value: l.researchStatus[d.status] },
+  );
+  if (d.venue) facts.push({ label: t.facts.venue, value: d.venue });
+} else if (entry.collection === 'lab') {
+  const d = entry.data;
+  when = formatDate(d.date, lang, 'long');
+  datetime = d.date.toISOString().slice(0, 10);
+  facts.push({ label: t.facts.status, value: l.labStatus[d.status] });
+} else {
+  const d = entry.data;
+  when = formatDate(d.date, lang, 'long');
+  datetime = d.date.toISOString().slice(0, 10);
+}
+
+const maturity =
+  entry.collection === 'proyectos' || entry.collection === 'lab' ? entry.data.maturity : undefined;
+const isWorkProject = entry.collection === 'proyectos' && entry.data.origin === 'trabajo';
+const metrics = entry.collection === 'proyectos' ? entry.data.metrics : [];
+const links: { label: string; href: string }[] = [];
+if ('repo' in entry.data && entry.data.repo) links.push({ label: t.repo, href: entry.data.repo });
+if ('demo' in entry.data && entry.data.demo) links.push({ label: t.demo, href: entry.data.demo });
+if ('url' in entry.data && entry.data.url) links.push({ label: 'URL', href: entry.data.url });
+const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
+---
+
+<Base
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.summary}
+  alternate={alternate}
+  noindex={entry.data.example}
+>
+  <article class="entry">
+    <header class="prose">
+      {entry.data.example && <ExampleNotice lang={lang} />}
+      <p class="eyebrow">
+        {eyebrows[section]}
+        {when && ' · '}
+        {datetime ? <time datetime={datetime}>{when}</time> : when}
+        {minutes && ` · ${t.readingTime(minutes)}`}
+      </p>
+      <h1>{entry.data.title}</h1>
+      <p class="lead">{entry.data.summary}</p>
+      {(maturity || isWorkProject) && (
+        <p class="status small">
+          {maturity && <Maturity level={maturity} lang={lang} />}
+          {isWorkProject && <span class="muted">{l.synthetic}</span>}
+        </p>
+      )}
+      {facts.length > 0 && (
+        <dl class="facts small">
+          {facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {links.length > 0 && (
+        <p class="links small">
+          {links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </p>
+      )}
+    </header>
+
+    {metrics.length > 0 && (
+      <section class="prose metrics" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">{t.metrics}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.metric}</th>
+              <th scope="col">{t.value}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((m) => (
+              <tr>
+                <td>
+                  {m.label}
+                  {m.note && <span class="small muted"> ({m.note})</span>}
+                </td>
+                <td class="num">{m.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )}
+
+    <Toc headings={headings} lang={lang} />
+
+    <div class="prose prose-body">
+      <Content />
+    </div>
+
+    <footer class="prose entry-foot">
+      <TagList tags={entry.data.tags} lang={lang} />
+      <p class="small">
+        <a href={routes[section][lang]}>← {t.back(sectionNames[section])}</a>
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .entry > header {
+    padding-top: var(--space-16);
+  }
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: baseline;
+  }
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    margin-block: var(--space-6);
+    border-block: var(--border);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-4);
+  }
+  .facts dt {
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .links {
+    display: flex;
+    gap: var(--space-4);
+  }
+  .metrics h2 {
+    font-size: var(--step-1);
+    margin-top: var(--space-8);
+  }
+  .entry-foot {
+    margin-top: var(--space-16);
+    padding-top: var(--space-6);
+    border-top: var(--border);
+  }
+</style>
