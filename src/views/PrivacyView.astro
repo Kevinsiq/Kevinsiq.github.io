@@ -1,0 +1,89 @@
+---
+/** Aviso de privacidad. El texto refleja si la analítica está activa o no. */
+import Base from '../layouts/Base.astro';
+import { analytics, person } from '../i18n/site';
+import { localizePath, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const on = Boolean(analytics.goatcounter);
+const es = lang === 'es';
+---
+
+<Base
+  lang={lang}
+  title={es ? 'Privacidad' : 'Privacy'}
+  description={
+    es
+      ? 'Qué datos recoge este sitio: ninguno personal, sin cookies.'
+      : 'What data this site collects: nothing personal, no cookies.'
+  }
+  alternate={localizePath(es ? '/privacy/' : '/privacidad/', otherLang(lang))}
+>
+  <article class="prose">
+    <h1 class="page-head">{es ? 'Privacidad' : 'Privacy'}</h1>
+    {es ? (
+      <>
+        <p class="lead">Este sitio no usa cookies ni te sigue entre páginas o sitios.</p>
+        <ul>
+          <li>No hay formularios, cuentas ni publicidad.</li>
+          <li>
+            La tipografía y todo el código se sirven desde este mismo sitio: tu navegador no
+            contacta a terceros para mostrarlo.
+          </li>
+          <li>
+            Tu preferencia de modo claro u oscuro se guarda solo en tu navegador y nunca se envía.
+          </li>
+          {on ? (
+            <li>
+              Cuento visitas con <a href="https://www.goatcounter.com">GoatCounter</a>, de forma
+              anónima: la página visitada, su título, el sitio desde el que llegaste y datos
+              generales (navegador, sistema y país aproximado). No usa cookies ni guarda tu
+              dirección IP, y no cuenta tu visita si tu navegador tiene activado "No rastrear" o
+              Global Privacy Control.
+            </li>
+          ) : (
+            <li>No hay analítica: no se cuentan las visitas.</li>
+          )}
+        </ul>
+        <p>
+          El sitio está alojado en GitHub Pages, que como cualquier servidor web puede registrar
+          datos técnicos de las conexiones. Preguntas:{' '}
+          <a href={`mailto:${person.email}`}>{person.email}</a>.
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="lead">This site uses no cookies and does not follow you across pages or sites.</p>
+        <ul>
+          <li>There are no forms, accounts or ads.</li>
+          <li>
+            Fonts and all code are served from this same site: your browser does not contact third
+            parties to display it.
+          </li>
+          <li>
+            Your light or dark mode preference is stored only in your browser and is never sent.
+          </li>
+          {on ? (
+            <li>
+              I count visits anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>:
+              the page visited, its title, the site you came from and general data (browser,
+              operating system and approximate country). It sets no cookies, does not store your IP
+              address, and does not count your visit if your browser has "Do Not Track" or Global
+              Privacy Control enabled.
+            </li>
+          ) : (
+            <li>There is no analytics: visits are not counted.</li>
+          )}
+        </ul>
+        <p>
+          The site is hosted on GitHub Pages, which, like any web server, may log technical
+          connection data. Questions: <a href={`mailto:${person.email}`}>{person.email}</a>.
+        </p>
+      </>
+    )}
+  </article>
+</Base>
