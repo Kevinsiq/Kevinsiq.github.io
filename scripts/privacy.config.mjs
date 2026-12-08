@@ -20,6 +20,8 @@ export default {
     'scripts/privacy.config.mjs',
     'node_modules/',
     'package-lock.json',
+    // Índice de búsqueda comprimido; su contenido sale del HTML, que sí se revisa.
+    'dist/pagefind/',
   ],
 
   /** Extensiones binarias que no se leen como texto. */
