@@ -32,7 +32,12 @@ const rows: Row[] = entries.map((e) => ({
 }));
 ---
 
-<Base lang={lang} title={`${t.tags.title}: ${tag}`} noindex={rows.every((r) => r.example)}>
+<Base
+  lang={lang}
+  title={`${t.tags.title}: ${tag}`}
+  noindex={rows.every((r) => r.example)}
+  searchable={false}
+>
   <header class="page-head prose">
     <p class="eyebrow">{t.tags.title}</p>
     <h1>{tag}</h1>

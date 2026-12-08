@@ -1,0 +1,161 @@
+---
+/** "Empieza aquí": rutas de lectura según quién visita el sitio. Solo enlaces a contenido real. */
+import Base from '../layouts/Base.astro';
+import { person } from '../i18n/site';
+import { localizePath, otherLang, type Lang } from '../i18n/ui';
+import { entryPath, routes } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const es = lang === 'es';
+const L = (es: string, en: string) => (lang === 'es' ? es : en);
+
+const thesis = entryPath(
+  'proyectos',
+  lang,
+  es ? 'modelo-territorial-quito' : 'territorial-model-quito',
+);
+const forecast = entryPath(
+  'proyectos',
+  lang,
+  es ? 'pronostico-produccion' : 'production-forecasting',
+);
+const post = entryPath(
+  'blog',
+  lang,
+  es ? 'como-ordenar-una-ciudad-por-necesidad' : 'ranking-a-city-by-need',
+);
+
+const paths = [
+  {
+    title: L('Si estás evaluando un perfil', 'If you are reviewing a profile'),
+    items: [
+      {
+        href: localizePath('/cv/', lang),
+        label: L('CV', 'CV'),
+        note: L(
+          'experiencia, formación y habilidades, en una página',
+          'experience, education and skills on one page',
+        ),
+      },
+      {
+        href: thesis,
+        label: L('Modelo territorial (tesis)', 'Territorial model (thesis)'),
+        note: L(
+          'el proyecto más completo, con método, cifras y límites',
+          'the most complete project, with method, figures and limits',
+        ),
+      },
+      {
+        href: forecast,
+        label: L('Sistema de pronóstico de producción', 'Production forecasting system'),
+        note: L(
+          'trabajo real, contado con datos sintéticos',
+          'real work, shown with synthetic data',
+        ),
+      },
+    ],
+  },
+  {
+    title: L('Si te interesa el lado técnico', 'If you care about the technical side'),
+    items: [
+      {
+        href: post,
+        label: L('Artículo: ordenar una ciudad por necesidad', 'Post: ranking a city by need'),
+        note: L('la tesis explicada sin jerga', 'the thesis without jargon'),
+      },
+      {
+        href: routes.investigacion[lang],
+        label: L('Investigación', 'Research'),
+        note: L(
+          'líneas de interés; todavía sin publicaciones',
+          'research interests; no publications yet',
+        ),
+      },
+      {
+        href: routes.proyectos[lang],
+        label: L('Todos los proyectos', 'All projects'),
+        note: L('cada uno con su etiqueta de madurez', 'each with an honest maturity label'),
+      },
+    ],
+  },
+  {
+    title: L('Si quieres saber en qué ando', 'If you want to know what I am up to'),
+    items: [
+      {
+        href: routes.now[lang],
+        label: L('Ahora', 'Now'),
+        note: L('qué estoy haciendo este mes', 'what I am doing this month'),
+      },
+      {
+        href: routes.blog[lang],
+        label: 'Blog',
+        note: L('análisis de datos y divulgación', 'data analysis and explainers'),
+      },
+    ],
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={L('Empieza aquí', 'Start here')}
+  description={L(
+    'Por dónde empezar a leer el sitio de Kevin Iza, según lo que buscas.',
+    'Where to start reading Kevin Iza’s site, depending on what you are looking for.',
+  )}
+  alternate={localizePath(es ? '/start-here/' : '/empieza-aqui/', otherLang(lang))}
+>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{L('Empieza aquí', 'Start here')}</h1>
+      <p class="lead">
+        {L(
+          'Soy ingeniero estadístico y trabajo con pronóstico, plataformas de datos y análisis para decidir. Según lo que buscas, estas son las mejores puertas de entrada.',
+          'I am a statistical engineer working on forecasting, data platforms and decision-oriented analysis. Depending on what you are looking for, these are the best ways in.',
+        )}
+      </p>
+    </header>
+    {paths.map((p) => (
+      <section>
+        <h2>{p.title}</h2>
+        <ul class="paths">
+          {p.items.map((i) => (
+            <li>
+              <a href={i.href}>{i.label}</a>
+              <span class="muted"> · {i.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="contact">
+      {L('¿Prefieres hablar directamente? Escríbeme a ', 'Rather talk directly? Write to me at ')}
+      <a href={`mailto:${person.email}`}>{person.email}</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  section {
+    margin-top: var(--space-12);
+  }
+  h2 {
+    font-size: var(--step-1);
+  }
+  .paths {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .paths a {
+    font-weight: 600;
+  }
+  .contact {
+    margin-top: var(--space-12);
+  }
+</style>

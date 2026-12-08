@@ -5,8 +5,8 @@
 | 2 · Cimientos                      | Astro, i18n, sistema de diseño, componentes base, inicio provisional, `/design`, chequeo de privacidad, workflow de Pages                                | Hecha       |
 | 3 · Modelo de contenido            | Colecciones (proyectos, investigación, lab, blog, now, páginas), esquemas Zod, madurez e idioma, plantillas de listado y detalle, tags, datos de EJEMPLO | Hecha       |
 | 4 · Páginas centrales              | Inicio, Sobre mí, CV (versión pública) y Contacto, en ES y EN                                                                                            | Hecha       |
-| 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | En revisión |
-| 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | Pendiente   |
+| 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | Hecha       |
+| 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | En revisión |
 | 7 · Pulido y lanzamiento           | Auditoría de accesibilidad y Lighthouse, enlaces rotos, revisión de privacidad, README y guía para publicar artículos. Luego: dominio propio y analítica | Pendiente   |
 
 ## Pendientes de Kevin

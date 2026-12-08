@@ -50,7 +50,10 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - `src/lib/synthetic.ts`: datos SINTÉTICOS con semilla fija para las gráficas de proyectos del trabajo. Nunca uses datos reales del trabajo.
 - `src/views/`: plantillas de listado y detalle compartidas por las rutas ES y EN de `src/pages/`.
 - Una sección aparece en el menú y en el sitemap solo cuando su `ready` es `true` en `src/i18n/ui.ts`; mientras tanto sus páginas llevan `noindex`.
-- `src/layouts/Base.astro`: `<head>`, hreflang, tema y estructura.
+- `src/layouts/Base.astro`: `<head>`, hreflang, Open Graph (`image`), JSON-LD (`jsonLd`), RSS, tema y estructura. `searchable={false}` saca una página del índice de búsqueda.
+- `src/lib/og.ts` + `src/pages/og/[...path].png.ts`: imágenes sociales (1200×630) generadas en el build con satori y sharp.
+- `src/lib/schema.ts`: JSON-LD (Person en inicio y Sobre mí, BlogPosting en artículos). `src/lib/feed.ts`: RSS ES (`/rss.xml`) y EN (`/en/rss.xml`).
+- Búsqueda: Pagefind indexa `dist/` después del build (`npm run build`); `src/views/SearchView.astro` es la interfaz. En `npm run dev` la búsqueda no funciona: usa `npm run build && npm run preview`.
 - `src/components/`: Header, Nav, Footer, ThemeToggle, LanguageSwitch, Maturity.
 - `scripts/check-privacy.mjs` + `scripts/privacy.config.mjs`: chequeo de privacidad.
 - `.github/workflows/deploy.yml`: formato, lint, tipos, build, privacidad, Lighthouse (95+) y despliegue a Pages desde `main`.

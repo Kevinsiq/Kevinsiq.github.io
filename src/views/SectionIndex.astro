@@ -63,7 +63,13 @@ if (section === 'blog') {
 const alternate = routes[section][otherLang(lang)];
 ---
 
-<Base lang={lang} title={heading.title} description={heading.intro} alternate={alternate}>
+<Base
+  lang={lang}
+  title={heading.title}
+  description={heading.intro}
+  alternate={alternate}
+  searchable={false}
+>
   <header class="page-head prose">
     <h1>{heading.title}</h1>
     <p class="lead">{heading.intro}</p>

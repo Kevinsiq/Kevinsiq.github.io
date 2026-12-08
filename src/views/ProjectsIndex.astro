@@ -40,7 +40,13 @@ const alternate = domain
 const title = domain ? `${t.projects.title}: ${domainInfo[domain][lang].label}` : t.projects.title;
 ---
 
-<Base lang={lang} title={title} description={t.projects.intro} alternate={alternate}>
+<Base
+  lang={lang}
+  title={title}
+  description={t.projects.intro}
+  alternate={alternate}
+  searchable={false}
+>
   <header class="page-head prose">
     <h1>{title}</h1>
     <p class="lead">{t.projects.intro}</p>
