@@ -100,7 +100,10 @@ const about = sections.find((s) => s.key === 'nav.about')!;
       )}
       <span class="small">
         {' '}
-        · <a href={localizePath(lang === 'es' ? '/empieza-aqui/' : '/start-here/', lang)}>{t.start}</a>
+        ·{' '}
+        <a href={localizePath(lang === 'es' ? '/empieza-aqui/' : '/start-here/', lang)}>
+          {t.start}
+        </a>
       </span>
     </p>
   </section>

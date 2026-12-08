@@ -33,24 +33,68 @@ const paths = [
   {
     title: L('Si estás evaluando un perfil', 'If you are reviewing a profile'),
     items: [
-      { href: localizePath('/cv/', lang), label: L('CV', 'CV'), note: L('experiencia, formación y habilidades, en una página', 'experience, education and skills on one page') },
-      { href: thesis, label: L('Modelo territorial (tesis)', 'Territorial model (thesis)'), note: L('el proyecto más completo, con método, cifras y límites', 'the most complete project, with method, figures and limits') },
-      { href: forecast, label: L('Sistema de pronóstico de producción', 'Production forecasting system'), note: L('trabajo real, contado con datos sintéticos', 'real work, shown with synthetic data') },
+      {
+        href: localizePath('/cv/', lang),
+        label: L('CV', 'CV'),
+        note: L(
+          'experiencia, formación y habilidades, en una página',
+          'experience, education and skills on one page',
+        ),
+      },
+      {
+        href: thesis,
+        label: L('Modelo territorial (tesis)', 'Territorial model (thesis)'),
+        note: L(
+          'el proyecto más completo, con método, cifras y límites',
+          'the most complete project, with method, figures and limits',
+        ),
+      },
+      {
+        href: forecast,
+        label: L('Sistema de pronóstico de producción', 'Production forecasting system'),
+        note: L(
+          'trabajo real, contado con datos sintéticos',
+          'real work, shown with synthetic data',
+        ),
+      },
     ],
   },
   {
     title: L('Si te interesa el lado técnico', 'If you care about the technical side'),
     items: [
-      { href: post, label: L('Artículo: ordenar una ciudad por necesidad', 'Post: ranking a city by need'), note: L('la tesis explicada sin jerga', 'the thesis without jargon') },
-      { href: routes.investigacion[lang], label: L('Investigación', 'Research'), note: L('líneas de interés; todavía sin publicaciones', 'research interests; no publications yet') },
-      { href: routes.proyectos[lang], label: L('Todos los proyectos', 'All projects'), note: L('cada uno con su etiqueta de madurez', 'each with an honest maturity label') },
+      {
+        href: post,
+        label: L('Artículo: ordenar una ciudad por necesidad', 'Post: ranking a city by need'),
+        note: L('la tesis explicada sin jerga', 'the thesis without jargon'),
+      },
+      {
+        href: routes.investigacion[lang],
+        label: L('Investigación', 'Research'),
+        note: L(
+          'líneas de interés; todavía sin publicaciones',
+          'research interests; no publications yet',
+        ),
+      },
+      {
+        href: routes.proyectos[lang],
+        label: L('Todos los proyectos', 'All projects'),
+        note: L('cada uno con su etiqueta de madurez', 'each with an honest maturity label'),
+      },
     ],
   },
   {
     title: L('Si quieres saber en qué ando', 'If you want to know what I am up to'),
     items: [
-      { href: routes.now[lang], label: L('Ahora', 'Now'), note: L('qué estoy haciendo este mes', 'what I am doing this month') },
-      { href: routes.blog[lang], label: 'Blog', note: L('análisis de datos y divulgación', 'data analysis and explainers') },
+      {
+        href: routes.now[lang],
+        label: L('Ahora', 'Now'),
+        note: L('qué estoy haciendo este mes', 'what I am doing this month'),
+      },
+      {
+        href: routes.blog[lang],
+        label: 'Blog',
+        note: L('análisis de datos y divulgación', 'data analysis and explainers'),
+      },
     ],
   },
 ];
@@ -69,12 +113,10 @@ const paths = [
     <header class="page-head">
       <h1>{L('Empieza aquí', 'Start here')}</h1>
       <p class="lead">
-        {
-          L(
-            'Soy ingeniero estadístico y trabajo con pronóstico, plataformas de datos y análisis para decidir. Según lo que buscas, estas son las mejores puertas de entrada.',
-            'I am a statistical engineer working on forecasting, data platforms and decision-oriented analysis. Depending on what you are looking for, these are the best ways in.',
-          )
-        }
+        {L(
+          'Soy ingeniero estadístico y trabajo con pronóstico, plataformas de datos y análisis para decidir. Según lo que buscas, estas son las mejores puertas de entrada.',
+          'I am a statistical engineer working on forecasting, data platforms and decision-oriented analysis. Depending on what you are looking for, these are the best ways in.',
+        )}
       </p>
     </header>
     {paths.map((p) => (
