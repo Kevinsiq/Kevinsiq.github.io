@@ -1,0 +1,56 @@
+---
+title: Tablero de proyección de producción por lote
+summary: Demo interactiva, con datos sintéticos, de cómo se proyecta la producción de un cultivo a partir de la edad de cada lote y cómo se lee en un tablero.
+translationKey: tablero-proyeccion-lote
+date: 2026-12-08
+status: activo
+maturity: en-desarrollo
+tags: [pronóstico, dashboard, datos sintéticos]
+---
+
+import ProductionDemo from '../../../components/ProductionDemo.astro';
+import Flow from '../../../components/Flow.astro';
+
+**Todo lo que ves aquí es sintético.** Escribí esta demo desde cero para el sitio: no usa datos, código ni modelos de ninguna empresa. Muestra el tipo de tablero que construyo para planificar la producción, con un problema genérico.
+
+<ProductionDemo lang="es" />
+
+Prueba los filtros: cambian los indicadores, la gráfica, las barras y la tabla. Al pasar el cursor por la gráfica ves el valor de cada semana.
+
+## El problema
+
+En un cultivo, cada lote se siembra en una fecha distinta y produce según su edad: nada al principio, un pico después y una caída al final. Para planificar cosecha, personal y ventas hay que saber **cuánto va a salir y cuándo**, por sede y por línea de producto.
+
+## Cómo funciona
+
+<Flow
+  title="De la siembra a la proyección"
+  steps={[
+    { title: 'Lotes', detail: 'sede, línea, fecha de siembra y plantas' },
+    { title: 'Curva por edad', detail: 'producción esperada según semanas desde la siembra' },
+    { title: 'Proyección', detail: 'suma de lotes, semana a semana' },
+    { title: 'Control', detail: 'real vs. proyectado: WAPE y sesgo' },
+  ]}
+/>
+
+- Cada línea tiene su propia **curva de producción por edad**: cuándo empieza a producir, cuándo llega al pico y qué tan rápido cae.
+- La **proyección** de cada semana es la suma, lote por lote, de la curva multiplicada por el número de plantas.
+- Lo **real** se compara con lo proyectado con dos medidas: el **WAPE** (error porcentual ponderado: cuánto se equivoca la proyección en total) y el **sesgo** (si tiende a quedarse corta o a pasarse).
+
+## Qué muestra el tablero
+
+- **Indicadores:** lo producido en el último mes, lo que viene en las próximas 8 semanas y qué tan confiable ha sido la proyección.
+- **Gráfica semanal:** real y proyectado juntos, con la semana actual marcada.
+- **Barras por línea:** dónde estará el volumen de las próximas semanas.
+- **Tabla de lotes:** edad, etapa y aporte de cada lote, para bajar del total al detalle.
+
+## Límites
+
+- La curva es una simplificación: en la práctica depende del clima, de la variedad y del manejo, y se recalibra con lo observado.
+- El ruido de los datos sintéticos es parejo; en la realidad los errores se concentran en ciertas semanas y lotes.
+
+## Qué sigue
+
+- Escenarios: qué pasa si se retira o se siembra un lote.
+- Intervalos de confianza para la proyección.
+- Descargar los datos sintéticos en CSV.

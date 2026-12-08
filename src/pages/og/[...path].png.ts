@@ -7,10 +7,15 @@ import { clip, renderOg, type OgInput } from '../../lib/og';
 /**
  * Imagen social de cada página:
  *   /og/es.png, /og/en.png                → imagen general del sitio
- *   /og/<sección>/<idioma>/<slug>.png     → proyectos, investigación y blog
+ *   /og/<sección>/<idioma>/<slug>.png     → proyectos, investigación, lab y blog
  */
 const langs: Lang[] = ['es', 'en'];
-const sectionKey = { proyectos: 'projects', investigacion: 'research', blog: 'blog' } as const;
+const sectionKey = {
+  proyectos: 'projects',
+  investigacion: 'research',
+  lab: 'lab',
+  blog: 'blog',
+} as const;
 
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: OgInput }[] = langs.map((lang) => ({

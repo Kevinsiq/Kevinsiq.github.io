@@ -1,0 +1,364 @@
+---
+/**
+ * Tablero interactivo de la demo del Lab (datos SINTÉTICOS, ver src/lib/lab-demo.ts).
+ * El HTML inicial se genera en el build (funciona sin JavaScript); los filtros y el
+ * tooltip lo actualizan en el navegador con las mismas funciones.
+ */
+import {
+  aggregate,
+  barsHtml,
+  fmt,
+  generate,
+  lineChartSvg,
+  lineas,
+  pct,
+  sedes,
+  tableRowsHtml,
+  text,
+  type DemoLang,
+} from '../lib/lab-demo';
+
+interface Props {
+  lang: DemoLang;
+}
+
+const { lang } = Astro.props;
+const t = text[lang];
+const lotes = generate();
+const agg = aggregate(lotes, { sede: 'all', linea: 'all' });
+const wapeText = (v: number) => `${fmt(lang, v * 100, 1)}${lang === 'es' ? ' %' : '%'}`;
+const kpis = [
+  { key: 'last4', label: t.kpi.last4, value: fmt(lang, agg.last4) },
+  { key: 'next', label: t.kpi.next, value: fmt(lang, agg.next) },
+  { key: 'wape', label: t.kpi.wape, value: wapeText(agg.wape) },
+  { key: 'bias', label: t.kpi.bias, value: pct(lang, agg.bias) },
+];
+---
+
+<section class="demo" data-lang={lang} aria-label={t.chartTitle}>
+  <form class="filters small" aria-controls="demo-out">
+    <label>
+      {t.sede}
+      <select name="sede">
+        <option value="all">{t.all}</option>
+        {sedes.map((s) => (
+          <option value={s}>{t.sedes[s]}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t.linea}
+      <select name="linea">
+        <option value="all">{t.all}</option>
+        {lineas.map((l) => (
+          <option value={l}>{t.lineaLabel(l)}</option>
+        ))}
+      </select>
+    </label>
+  </form>
+
+  <div id="demo-out">
+    <dl class="kpis" aria-live="polite">
+      {kpis.map((k) => (
+        <div>
+          <dt class="small muted">{k.label}</dt>
+          <dd class="num" data-kpi={k.key}>
+            {k.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <figure class="panel">
+      <figcaption class="panel-title">{t.chartTitle}</figcaption>
+      <ul class="legend small">
+        <li>
+          <span class="swatch" style="--c: var(--series-1)"></span>
+          {t.real}
+        </li>
+        <li>
+          <span class="swatch dashed" style="--c: var(--series-2)"></span>
+          {t.proj}
+        </li>
+      </ul>
+      <div class="plot">
+        <div class="svg-wrap" set:html={lineChartSvg(lang, agg.actual, agg.proj)} />
+        <div class="tip small" role="status" hidden></div>
+      </div>
+    </figure>
+
+    <div class="grid2">
+      <figure class="panel">
+        <figcaption class="panel-title">{t.barsTitle}</figcaption>
+        <ul class="bars small" set:html={barsHtml(lang, lotes, { sede: 'all', linea: 'all' })} />
+      </figure>
+
+      <figure class="panel">
+        <figcaption class="panel-title">{t.tableTitle}</figcaption>
+        <div class="table-wrap" tabindex="0" role="region" aria-label={t.tableTitle}>
+          <table class="small">
+            <thead>
+              <tr>
+                {t.cols.map((c) => (
+                  <th scope="col">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody set:html={tableRowsHtml(lang, agg.sel)} />
+          </table>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    aggregate,
+    barsHtml,
+    chartGeom,
+    fmt,
+    generate,
+    lineChartSvg,
+    pct,
+    tableRowsHtml,
+    text,
+    type DemoLang,
+    type Filter,
+  } from '../lib/lab-demo';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.demo')) {
+    const lang = root.dataset.lang as DemoLang;
+    const t = text[lang];
+    const lotes = generate();
+    const form = root.querySelector('form')!;
+    const wrap = root.querySelector<HTMLElement>('.svg-wrap')!;
+    const tip = root.querySelector<HTMLElement>('.tip')!;
+    let current = aggregate(lotes, { sede: 'all', linea: 'all' });
+
+    const wapeText = (v: number) => `${fmt(lang, v * 100, 1)}${lang === 'es' ? ' %' : '%'}`;
+
+    const bindHover = () => {
+      const svg = wrap.querySelector('svg')!;
+      const hit = svg.querySelector<SVGRectElement>('rect.hit')!;
+      const hover = svg.querySelector<SVGGElement>('g.hover')!;
+      const cross = hover.querySelector('line')!;
+      const d1 = hover.querySelector('.d1')!;
+      const d2 = hover.querySelector('.d2')!;
+      const yMax = Number(hit.dataset.ymax);
+      const { pad, iw, ih, WEEKS } = chartGeom;
+      const y = (v: number) => pad.top + ih - (v / yMax) * ih;
+      hit.addEventListener('pointermove', (e) => {
+        const box = svg.getBoundingClientRect();
+        const vx = ((e.clientX - box.left) / box.width) * chartGeom.W;
+        const i = Math.max(
+          0,
+          Math.min(WEEKS - 1, Math.round(((vx - pad.left) / iw) * (WEEKS - 1))),
+        );
+        const px = pad.left + (i * iw) / (WEEKS - 1);
+        hover.style.display = '';
+        cross.setAttribute('x1', String(px));
+        cross.setAttribute('x2', String(px));
+        const a = current.actual[i];
+        const p = current.proj[i]!;
+        d1.setAttribute('cx', String(px));
+        d1.setAttribute('cy', String(y(a ?? 0)));
+        (d1 as SVGElement).style.display = a === undefined ? 'none' : '';
+        d2.setAttribute('cx', String(px));
+        d2.setAttribute('cy', String(y(p)));
+        tip.hidden = false;
+        tip.textContent = `${t.week}${i + 1} · ${a === undefined ? '' : `${t.real}: ${fmt(lang, a)} · `}${t.proj}: ${fmt(lang, p)}`;
+      });
+      hit.addEventListener('pointerleave', () => {
+        hover.style.display = 'none';
+        tip.hidden = true;
+      });
+    };
+
+    const update = () => {
+      const data = new FormData(form);
+      const f = { sede: data.get('sede'), linea: data.get('linea') } as Filter;
+      current = aggregate(lotes, f);
+      const set = (k: string, v: string) => {
+        root.querySelector(`[data-kpi="${k}"]`)!.textContent = v;
+      };
+      set('last4', fmt(lang, current.last4));
+      set('next', fmt(lang, current.next));
+      set('wape', wapeText(current.wape));
+      set('bias', pct(lang, current.bias));
+      wrap.innerHTML = lineChartSvg(lang, current.actual, current.proj);
+      root.querySelector('.bars')!.innerHTML = barsHtml(lang, lotes, f);
+      root.querySelector('tbody')!.innerHTML = tableRowsHtml(lang, current.sel);
+      bindHover();
+    };
+
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    bindHover();
+  }
+</script>
+
+<style>
+  .demo {
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    border: var(--border);
+    background: var(--bg);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .filters label {
+    display: grid;
+    gap: var(--space-1);
+    font-weight: 600;
+  }
+  select {
+    font: inherit;
+    font-weight: 400;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border);
+    border-color: var(--muted);
+    background: var(--bg);
+    color: var(--text);
+    min-width: 10rem;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0 0 var(--space-6);
+  }
+  .kpis div {
+    border-top: 2px solid var(--accent);
+    padding-top: var(--space-2);
+  }
+  .kpis dd {
+    margin: var(--space-1) 0 0;
+    font-size: var(--step-2);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel {
+    margin: 0 0 var(--space-6);
+  }
+  .panel-title {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+  .legend {
+    display: flex;
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .swatch {
+    width: 1.25rem;
+    border-top: 2px solid var(--c);
+  }
+  .swatch.dashed {
+    border-top-style: dashed;
+  }
+  .plot {
+    position: relative;
+  }
+  .plot :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .plot :global(.grid line) {
+    stroke: var(--grid);
+  }
+  .plot :global(.grid text),
+  .plot :global(.xaxis text),
+  .plot :global(.today-label) {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .plot :global(.today),
+  .plot :global(.cross) {
+    stroke: var(--muted);
+    stroke-dasharray: 2 3;
+  }
+  .plot :global(.cross) {
+    stroke-dasharray: none;
+  }
+  @media (max-width: 40rem) {
+    .demo {
+      padding: var(--space-4);
+    }
+    .plot :global(.grid text),
+    .plot :global(.xaxis text),
+    .plot :global(.today-label) {
+      font-size: 19px;
+    }
+  }
+  .tip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--bg);
+    border: var(--border);
+    padding: var(--space-1) var(--space-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .grid2 {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bars {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .bars :global(li) {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr 4.5rem;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .bars :global(li.dim) {
+    opacity: 0.35;
+  }
+  .bars :global(.bar-track) {
+    display: block;
+    height: 0.75rem;
+  }
+  .bars :global(.bar) {
+    display: block;
+    height: 100%;
+    background: var(--series-1);
+    border-radius: 0 4px 4px 0;
+  }
+  .bars :global(.bar-value) {
+    text-align: right;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+  .table-wrap table {
+    width: 100%;
+  }
+  .table-wrap thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+  }
+</style>
