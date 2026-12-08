@@ -40,7 +40,8 @@ const proyectos = defineCollection({
     .extend({
       maturity: z.enum(maturities),
       domain: z.enum(domains),
-      origin: z.enum(['personal', 'academico', 'trabajo']),
+      /** kobalytics = proyecto de la consultoría propia de Kevin. */
+      origin: z.enum(['personal', 'academico', 'trabajo', 'kobalytics']),
       /** Obligatorio en proyectos del trabajo (regla R3). */
       syntheticData: z.boolean().default(false),
       /** Cifras del trabajo solo con aprobación explícita de Kevin (regla R3). */
@@ -53,6 +54,8 @@ const proyectos = defineCollection({
       stack: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
       repo: z.url().optional(),
+      /** Sitio publicado del proyecto. */
+      url: z.url().optional(),
     })
     .refine(exampleIsLabeled, { message: exampleMessage })
     .refine((d) => d.origin !== 'trabajo' || d.syntheticData, {

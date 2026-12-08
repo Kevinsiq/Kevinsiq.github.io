@@ -91,7 +91,8 @@ const metrics = entry.collection === 'proyectos' ? entry.data.metrics : [];
 const links: { label: string; href: string }[] = [];
 if ('repo' in entry.data && entry.data.repo) links.push({ label: t.repo, href: entry.data.repo });
 if ('demo' in entry.data && entry.data.demo) links.push({ label: t.demo, href: entry.data.demo });
-if ('url' in entry.data && entry.data.url) links.push({ label: 'URL', href: entry.data.url });
+if ('url' in entry.data && entry.data.url)
+  links.push({ label: lang === 'es' ? 'Sitio publicado' : 'Live site', href: entry.data.url });
 const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
 const image = `/og/${section}/${lang}/${entrySlug(entry)}.png`;
 const jsonLd =

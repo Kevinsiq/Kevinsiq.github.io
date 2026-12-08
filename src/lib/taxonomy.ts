@@ -57,6 +57,7 @@ export const labels = {
       personal: 'Proyecto personal',
       academico: 'Proyecto académico',
       trabajo: 'Trabajo profesional, anonimizado',
+      kobalytics: 'Kobalytics (mi consultoría)',
     },
     synthetic: 'Las cifras y gráficas usan datos sintéticos; el original es confidencial.',
     syntheticRounded:
@@ -75,6 +76,7 @@ export const labels = {
       personal: 'Personal project',
       academico: 'Academic project',
       trabajo: 'Professional work, anonymized',
+      kobalytics: 'Kobalytics (my consultancy)',
     },
     synthetic: 'Figures and charts use synthetic data; the original is confidential.',
     syntheticRounded: 'Charts use synthetic data; figures are real but rounded, with approval.',
