@@ -8,7 +8,7 @@ I am a statistical engineer. I work with data so that decisions rest on evidence
 
 I currently work as a planning and data analyst at an agribusiness company, where I built a production forecasting system, designed a medallion data platform and automated Power BI reporting. Before that I analyzed data for a municipal government and, from 2022 to 2025, taught mathematics and physics.
 
-I have completed the coursework of an MSc in Data Science and Machine Learning, with an Artificial Intelligence track, at Universidad Internacional del Ecuador. My thesis, a territorial model to prioritize public investment in Quito, is awaiting defense.
+I have completed the coursework of an MSc in Data Science and Machine Learning, with an Artificial Intelligence track, at Universidad Internacional del Ecuador. The thesis, written as a group, proposes a territorial model to prioritize public investment in Quito and is awaiting defense.
 
 ## What interests me
 

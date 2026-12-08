@@ -8,7 +8,7 @@ Soy ingeniero estadístico. Trabajo con datos para que las decisiones se apoyen 
 
 Hoy soy analista de planificación y datos en una empresa agroindustrial. Ahí construí un sistema de pronóstico de producción, diseñé una plataforma de datos con arquitectura medallion y automaticé reportes en Power BI. Antes analicé datos para un gobierno municipal y, entre 2022 y 2025, fui docente de matemáticas y física.
 
-Terminé las materias de la maestría en Ciencia de Datos y Machine Learning, con mención en Inteligencia Artificial, en la Universidad Internacional del Ecuador. Mi tesis, un modelo territorial para priorizar la inversión pública en Quito, está en espera de defensa.
+Terminé las materias de la maestría en Ciencia de Datos y Machine Learning, con mención en Inteligencia Artificial, en la Universidad Internacional del Ecuador. La tesis, escrita en grupo, propone un modelo territorial para priorizar la inversión pública en Quito y está en espera de defensa.
 
 ## Qué me interesa
 

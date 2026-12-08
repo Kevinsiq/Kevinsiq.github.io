@@ -97,8 +97,8 @@ export const education: Education[] = [
         en: 'Supervised and unsupervised learning, optimization.',
       },
       {
-        es: 'Tesis: modelo territorial para priorizar la inversión pública en Quito.',
-        en: 'Thesis: a territorial model to prioritize public investment in Quito.',
+        es: 'Tesis (en grupo): modelo territorial para priorizar la inversión pública en Quito.',
+        en: 'Thesis (group work): a territorial model to prioritize public investment in Quito.',
       },
       {
         es: 'Proyecto grupal de clustering sobre el conjunto de datos JEP Caso 03.',

@@ -1,21 +1,21 @@
 ---
 title: ¿Dónde invertir primero? Ordenar una ciudad por necesidad con datos públicos
-summary: La idea de mi tesis explicada sin jerga, con 16 indicadores, dos técnicas clásicas y tres pruebas para saber si el resultado es confiable.
+summary: La idea de nuestra tesis explicada sin jerga, con 16 indicadores, dos técnicas clásicas y tres pruebas para saber si el resultado es confiable.
 translationKey: tesis-divulgacion
 date: 2026-12-08
 tags: [divulgación, geoespacial, política pública, tesis]
-social: '¿Se puede ordenar una ciudad por nivel de necesidad con datos públicos? En mi tesis lo hice para Quito: 16 indicadores, PCA, K-means y tres pruebas de confianza. 314 sectores salieron como alta prioridad.'
+social: '¿Se puede ordenar una ciudad por nivel de necesidad con datos públicos? En nuestra tesis lo hicimos para Quito: 16 indicadores, PCA, K-means y tres pruebas de confianza. 314 sectores salieron como alta prioridad.'
 ---
 
 import Flow from '../../../components/Flow.astro';
 
-Una ciudad nunca tiene presupuesto para todo a la vez. Alguien tiene que decidir por dónde empezar, y esa decisión suele tomarse con información parcial. Mi tesis de maestría intenta responder una pregunta concreta: **¿se puede ordenar el territorio de Quito por nivel de necesidad usando solo datos públicos, de forma reproducible y comparable con la medida oficial?**
+Una ciudad nunca tiene presupuesto para todo a la vez. Alguien tiene que decidir por dónde empezar, y esa decisión suele tomarse con información parcial. La tesis de maestría que escribí en grupo intenta responder una pregunta concreta: **¿se puede ordenar el territorio de Quito por nivel de necesidad usando solo datos públicos, de forma reproducible y comparable con la medida oficial?**
 
 La respuesta corta es sí, con matices. Este artículo cuenta cómo, sin fórmulas.
 
 ## Muchos datos, una sola pregunta
 
-Partí de 16 indicadores censales y geoespaciales para cada sector de la ciudad. Dieciséis columnas son demasiadas para mirarlas a la vez, y muchas dicen cosas parecidas. Por eso el primer paso es resumir.
+Partimos de 16 indicadores censales y geoespaciales para cada sector de la ciudad. Dieciséis columnas son demasiadas para mirarlas a la vez, y muchas dicen cosas parecidas. Por eso el primer paso es resumir.
 
 <Flow
   title="El camino, en cuatro pasos"
@@ -29,18 +29,18 @@ Partí de 16 indicadores censales y geoespaciales para cada sector de la ciudad.
 
 ## Resumir sin perder lo importante
 
-El **análisis de componentes principales (PCA)** combina indicadores que se mueven juntos en unos pocos factores. Con tres factores conservé el 61,3 % de la información original (la varianza). Es un equilibrio: se pierde detalle, pero se gana una imagen que se puede interpretar.
+El **análisis de componentes principales (PCA)** combina indicadores que se mueven juntos en unos pocos factores. Con tres factores conservamos el 61,3 % de la información original (la varianza). Es un equilibrio: se pierde detalle, pero se gana una imagen que se puede interpretar.
 
 ## Agrupar sectores parecidos
 
-Con esos tres factores, el algoritmo **K-means** forma grupos de sectores con perfiles similares. Pedí tres grupos para que el resultado se lea como prioridad alta, media y baja.
+Con esos tres factores, el algoritmo **K-means** forma grupos de sectores con perfiles similares. Pedimos tres grupos para que el resultado se lea como prioridad alta, media y baja.
 
 ## Tres pruebas antes de creerle al modelo
 
-Un modelo siempre produce un resultado; la pregunta es si ese resultado merece confianza. Hice tres pruebas independientes:
+Un modelo siempre produce un resultado; la pregunta es si ese resultado merece confianza. Hicimos tres pruebas independientes:
 
-- **¿Coincide con la medida oficial?** Comparé el índice con el indicador de Necesidades Básicas Insatisfechas (NBI). La correlación de Spearman fue 0,760 (intervalo de confianza del 95 %: 0,747–0,771). Coinciden en lo esencial sin ser iguales, lo que tiene sentido: no miden exactamente lo mismo.
-- **¿Es estable?** Repetí el análisis muchas veces sobre muestras distintas de los datos (bootstrap). Los grupos casi no cambiaron: el índice de Rand ajustado fue 0,950, donde 1 sería idéntico.
+- **¿Coincide con la medida oficial?** Comparamos el índice con el indicador de Necesidades Básicas Insatisfechas (NBI). La correlación de Spearman fue 0,760 (intervalo de confianza del 95 %: 0,747–0,771). Coinciden en lo esencial sin ser iguales, lo que tiene sentido: no miden exactamente lo mismo.
+- **¿Es estable?** Repetimos el análisis muchas veces sobre muestras distintas de los datos (bootstrap). Los grupos casi no cambiaron: el índice de Rand ajustado fue 0,950, donde 1 sería idéntico.
 - **¿Tiene forma en el mapa?** El I de Moran mide si los sectores parecidos están juntos. Salió 0,875: la necesidad está muy concentrada en zonas.
 
 ## Qué salió
@@ -53,4 +53,4 @@ El modelo identifica **314 sectores de alta prioridad, donde viven 61.864 person
 - Mide necesidad, no costo ni factibilidad. Es un insumo para decidir, no la decisión.
 - La tesis está en espera de defensa; el tribunal todavía puede pedir ajustes.
 
-El detalle técnico, con todas las cifras, está en la página del proyecto: [Modelo territorial para priorizar la inversión pública en Quito](/proyectos/modelo-territorial-quito/).
+La tesis es un trabajo en grupo con Esteban Guachamín y Brayan Morales. El detalle técnico, con todas las cifras, está en la página del proyecto: [Modelo territorial para priorizar la inversión pública en Quito](/proyectos/modelo-territorial-quito/).
