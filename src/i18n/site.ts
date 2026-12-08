@@ -14,5 +14,5 @@ export const person = {
  * https://micodigo.goatcounter.com, el código es 'micodigo'.
  */
 export const analytics = {
-  goatcounter: '',
+  goatcounter: 'kevinsiq',
 } as const satisfies { goatcounter: string };
