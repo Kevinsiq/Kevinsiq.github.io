@@ -5,7 +5,7 @@
  */
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import banner from '../assets/kevin-banner.jpg';
+import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
@@ -35,7 +35,7 @@ const t = {
     allPosts: 'Todo el blog',
     soon: 'Pronto: proyectos con su etiqueta de madurez, investigación y blog.',
     bannerAlt:
-      'Kevin Iza en blanco y negro, de traje y gafas de sol, mirando a un lado, sobre un fondo gris liso.',
+      'Kevin Iza en blanco y negro, de traje y gafas de sol, mirando a un lado.',
   },
   en: {
     eyebrow: 'Quito, Ecuador · open to remote work',
@@ -51,7 +51,7 @@ const t = {
     allPosts: 'The whole blog',
     soon: 'Coming soon: projects with honest maturity labels, research and a blog.',
     bannerAlt:
-      'Kevin Iza in black and white, wearing a suit and sunglasses, looking to the side, against a plain gray background.',
+      'Kevin Iza in black and white, wearing a suit and sunglasses, looking to the side.',
   },
 }[lang];
 
@@ -88,16 +88,18 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   jsonLd={personLd(lang)}
   searchable={false}
 >
-  <Picture
-    src={banner}
-    alt={t.bannerAlt}
-    formats={['avif', 'webp']}
-    widths={[480, 800, 1200, 1600, 2000]}
-    sizes="(min-width: 72rem) 70rem, 100vw"
-    loading="eager"
-    fetchpriority="high"
-    class="banner"
-  />
+  <div class="banner-wrap">
+    <Picture
+      src={banner}
+      alt={t.bannerAlt}
+      formats={['avif', 'webp']}
+      widths={[400, 700, 1000, 1451]}
+      sizes="(min-width: 48rem) 40rem, 92vw"
+      loading="eager"
+      fetchpriority="high"
+      class="banner"
+    />
+  </div>
   <section class="hero prose">
     <p class="eyebrow">{t.eyebrow}</p>
     <h1>{person.name}</h1>
@@ -152,21 +154,40 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 </Base>
 
 <style>
-  :global(.banner) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 7;
-    object-fit: cover;
-    object-position: 50% 18%;
+  /* Foto recortada (fondo transparente): se funde con el fondo de la página
+     y se desvanece abajo sobre una línea fina, en claro y en oscuro. */
+  .banner-wrap {
+    position: relative;
     margin-top: var(--space-8);
-    filter: grayscale(1);
+    border-bottom: var(--border);
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .banner-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 10% 15% -20%;
+    background: radial-gradient(closest-side, var(--surface), transparent);
+    pointer-events: none;
+  }
+  :global(.banner) {
+    position: relative;
+    display: block;
+    width: min(40rem, 92%);
+    height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+  :global([data-theme='dark']) .banner-wrap::before {
+    background: radial-gradient(closest-side, #3a3a38, transparent);
   }
   @media (max-width: 40rem) {
-    :global(.banner) {
-      aspect-ratio: 4 / 3;
-      object-position: 42% 40%;
+    .banner-wrap {
       margin-top: var(--space-4);
+    }
+    :global(.banner) {
+      width: 100%;
     }
   }
   .hero {
