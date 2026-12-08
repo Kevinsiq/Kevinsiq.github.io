@@ -7,3 +7,12 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/kevin-santiago-iza-quillupangui',
   repo: 'https://github.com/Kevinsiq/Kevinsiq.github.io',
 } as const;
+
+/**
+ * Analítica sin cookies (GoatCounter). Vacío = apagada.
+ * Para activarla, pon aquí el código de la cuenta: si el panel es
+ * https://micodigo.goatcounter.com, el código es 'micodigo'.
+ */
+export const analytics = {
+  goatcounter: '',
+} as const satisfies { goatcounter: string };
