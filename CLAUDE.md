@@ -7,7 +7,8 @@ Sitio personal de Kevin Iza: Astro + MDX, estático, publicado en GitHub Pages (
 - Responde en español, directo, con decisiones y no con menús de opciones. Kevin no es desarrollador web: explica en 1–2 líneas qué hiciste y qué le toca hacer.
 - Trabajo **por fases** (ver `ROADMAP.md`). Al terminar una fase: resumen, cómo verlo en local, qué decidir y qué datos faltan. No avances sin "aprobado".
 - Una rama por fase (`fase-N-nombre`), commits pequeños en español (Conventional Commits) y un Pull Request hacia `main`. Nunca hagas push directo a `main`, `--force` ni reescritura de historia.
-- Antes de un PR: `npm run verify` (formato, lint, tipos, build y privacidad).
+- Antes de un PR: `npm run verify` (formato, lint, tipos, build, enlaces internos y privacidad).
+- Guía para Kevin sobre cómo publicar artículos y actualizar Now: `docs/publicar-articulo.md`. Si cambias el esquema del blog, actualízala.
 - Sin atribución de Claude: nada de `Co-Authored-By` en commits ni "Generated with Claude Code" en PRs.
 
 ## Reglas de contenido (innegociables)

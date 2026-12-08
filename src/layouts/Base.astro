@@ -58,15 +58,20 @@ const feedTitle = `${person.name} · Blog${lang === 'en' ? ' (English)' : ''}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="alternate" hreflang={hreflang[lang]} href={canonical} />
-    {alternate && (
-      <link rel="alternate" hreflang={hreflang[other]} href={new URL(alternate, Astro.site)} />
-    )}
-    {lang === 'es' && <link rel="alternate" hreflang="x-default" href={canonical} />}
-    {lang === 'en' && alternate && (
-      <link rel="alternate" hreflang="x-default" href={new URL(alternate, Astro.site)} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang={hreflang[lang]} href={canonical} />
+        {alternate && (
+          <link rel="alternate" hreflang={hreflang[other]} href={new URL(alternate, Astro.site)} />
+        )}
+        {lang === 'es' && <link rel="alternate" hreflang="x-default" href={canonical} />}
+        {lang === 'en' && alternate && (
+          <link rel="alternate" hreflang="x-default" href={new URL(alternate, Astro.site)} />
+        )}
+      </>
     )}
     <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
@@ -75,7 +80,7 @@ const feedTitle = `${person.name} · Blog${lang === 'en' ? ' (English)' : ''}`;
     <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={lang === 'es' ? 'es_EC' : 'en_US'} />
     <meta property="og:site_name" content={person.name} />

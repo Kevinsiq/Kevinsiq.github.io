@@ -262,6 +262,16 @@ const data = JSON.stringify({ x: xLabels, s: series.map((s) => ({ n: s.name, v: 
     fill: var(--text);
     font-size: 12px;
   }
+  /* El SVG se encoge en móvil: subimos el tamaño en unidades del SVG para que el texto
+     siga legible (~10–11 px reales a 375 px de ancho). */
+  @media (max-width: 40rem) {
+    .grid text,
+    .xaxis text,
+    .ylabel,
+    .end-label {
+      font-size: 19px;
+    }
+  }
   .cross {
     stroke: var(--muted);
     stroke-width: 1;
