@@ -16,7 +16,7 @@ Sitio personal de Kevin Iza: Astro + MDX, estático, publicado en GitHub Pages (
 - **R1.** No inventes datos, métricas, logros, publicaciones, certificaciones, clientes ni fechas. Si falta algo, escribe `[POR CONFIRMAR]` y pregunta. La fuente es `FACTS.md` más lo que Kevin diga.
 - **R2.** Cada proyecto lleva una madurez honesta: Demostrado, En desarrollo o Concepto.
 - **R3.** No publiques el nombre del empleador actual ni de sus clientes. Los proyectos del trabajo van con nombres genéricos y datos sintéticos, y cualquier métrica del trabajo requiere aprobación explícita.
-- **R4.** Hay un proyecto personal privado que no aparece en el sitio, ni en texto, ni en metadatos, ni en código. Su nombre está en la lista privada de términos.
+- **R4.** (Actualizada en dic 2026 por decisión de Kevin.) Kobalytics es su consultoría propia y se muestra en `/kobalytics/`: servicios, casos (proyectos con `origin: kobalytics`) y demos del Lab. Nunca se mezcla con datos, ideas concretas ni clientes de su empleo actual (Kevin firmó un acuerdo de confidencialidad). Solo se publican casos de clientes con su permiso.
 - **R5.** Sin teléfono, dirección ni documentos personales. Contacto público: correo, LinkedIn y GitHub.
 - **R6.** Hay un evento/hackathon que no se muestra (también en la lista privada).
 - **R7.** Solo herramientas y hosting gratuitos.
