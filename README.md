@@ -48,4 +48,5 @@ npm run preview   # sirve la versión compilada (aquí sí funciona la búsqueda
 
 ## Licencia
 
-[POR CONFIRMAR] Todavía no hay una licencia definida. Para reutilizar contenido, escríbeme a keviniq.97@gmail.com.
+- **Código:** [MIT](LICENSE). Puedes reutilizarlo libremente manteniendo el aviso de copyright.
+- **Contenido** (textos, análisis, artículos, proyectos, CV e imágenes; `src/content/`, `src/data/` y `FACTS.md`): todos los derechos reservados. Para reutilizarlo, escríbeme a keviniq.97@gmail.com.
