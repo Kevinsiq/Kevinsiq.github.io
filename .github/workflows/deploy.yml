@@ -31,6 +31,8 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      - name: Enlaces internos
+        run: npm run links
       - name: Chequeo de privacidad
         run: npm run privacy
         env:

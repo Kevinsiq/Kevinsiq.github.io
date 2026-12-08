@@ -15,8 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "privacy": "node scripts/check-privacy.mjs",
+    "links": "node scripts/check-links.mjs",
     "lhci": "lhci autorun",
-    "verify": "npm run format:check && npm run lint && npm run check && npm run build && npm run privacy"
+    "verify": "npm run format:check && npm run lint && npm run check && npm run build && npm run links && npm run privacy"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
