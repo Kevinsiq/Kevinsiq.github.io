@@ -3,7 +3,9 @@
  * Portada: identidad y propuesta, un solo llamado a la acción,
  * y bloques de proyectos destacados y últimas publicaciones cuando existan.
  */
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import banner from '../assets/kevin-banner.jpg';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
@@ -32,6 +34,8 @@ const t = {
     latest: 'Últimas publicaciones',
     allPosts: 'Todo el blog',
     soon: 'Pronto: proyectos con su etiqueta de madurez, investigación y blog.',
+    bannerAlt:
+      'Kevin Iza en blanco y negro, de traje y gafas de sol, mirando a un lado; detrás, cables de luz y las montañas de los Andes.',
   },
   en: {
     eyebrow: 'Quito, Ecuador · open to remote work',
@@ -46,6 +50,8 @@ const t = {
     latest: 'Latest writing',
     allPosts: 'The whole blog',
     soon: 'Coming soon: projects with honest maturity labels, research and a blog.',
+    bannerAlt:
+      'Kevin Iza in black and white, wearing a suit and sunglasses, looking to the side; behind him, power lines and the Andes mountains.',
   },
 }[lang];
 
@@ -82,6 +88,16 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   jsonLd={personLd(lang)}
   searchable={false}
 >
+  <Picture
+    src={banner}
+    alt={t.bannerAlt}
+    formats={['avif', 'webp']}
+    widths={[480, 800, 1200, 1600, 2000]}
+    sizes="(min-width: 72rem) 70rem, 100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="banner"
+  />
   <section class="hero prose">
     <p class="eyebrow">{t.eyebrow}</p>
     <h1>{person.name}</h1>
@@ -136,8 +152,25 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 </Base>
 
 <style>
+  :global(.banner) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    object-position: 50% 38%;
+    margin-top: var(--space-8);
+    filter: grayscale(1);
+  }
+  @media (max-width: 40rem) {
+    :global(.banner) {
+      aspect-ratio: 4 / 3;
+      object-position: 42% 40%;
+      margin-top: var(--space-4);
+    }
+  }
   .hero {
-    padding-block: var(--space-16) var(--space-8);
+    padding-block: var(--space-12) var(--space-8);
   }
   .cta {
     margin-top: var(--space-8);
