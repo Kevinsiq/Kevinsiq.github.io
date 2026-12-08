@@ -1,0 +1,56 @@
+---
+title: Where to invest first? Ranking a city by need with public data
+summary: The idea behind my thesis without jargon, with 16 indicators, two classic techniques and three tests to check whether the result can be trusted.
+translationKey: tesis-divulgacion
+date: 2026-12-08
+tags: [explainer, geospatial, public policy, thesis]
+social: 'Can you rank a city by level of need using only public data? My thesis did it for Quito: 16 indicators, PCA, K-means and three reliability tests. 314 sectors came out as high priority.'
+---
+
+import Flow from '../../../components/Flow.astro';
+
+A city never has the budget to do everything at once. Someone has to decide where to start, and that decision is often made with partial information. My master's thesis tries to answer a concrete question: **can Quito's territory be ranked by level of need using only public data, in a reproducible way that can be compared with the official measure?**
+
+The short answer is yes, with caveats. This post explains how, without formulas.
+
+## Lots of data, one question
+
+I started from 16 census and geospatial indicators for each sector of the city. Sixteen columns are too many to look at together, and many of them say similar things. So the first step is to summarize.
+
+<Flow
+  title="The path, in four steps"
+  steps={[
+    { title: 'Gather', detail: '16 indicators per sector' },
+    { title: 'Summarize', detail: 'PCA: 3 factors' },
+    { title: 'Group', detail: 'K-means: 3 levels' },
+    { title: 'Test', detail: 'three reliability tests' },
+  ]}
+/>
+
+## Summarizing without losing what matters
+
+**Principal component analysis (PCA)** combines indicators that move together into a few factors. Three factors kept 61.3% of the original information (the variance). It is a trade-off: some detail is lost, but the picture becomes interpretable.
+
+## Grouping similar sectors
+
+On those three factors, the **K-means** algorithm forms groups of sectors with similar profiles. I asked for three groups so the result reads as high, medium and low priority.
+
+## Three tests before trusting the model
+
+A model always produces an answer; the question is whether that answer deserves trust. I ran three independent tests:
+
+- **Does it agree with the official measure?** I compared the index with the official Unsatisfied Basic Needs indicator (NBI). The Spearman correlation was 0.760 (95% confidence interval: 0.747–0.771). They agree on the essentials without being identical, which makes sense: they do not measure exactly the same thing.
+- **Is it stable?** I repeated the analysis many times on different resamples of the data (bootstrap). The groups barely changed: the adjusted Rand index was 0.950, where 1 would be identical.
+- **Does it have a shape on the map?** Moran's I measures whether similar sectors sit next to each other. It came out at 0.875: need is strongly concentrated in zones.
+
+## What came out
+
+The model identifies **314 high-priority sectors, home to 61,864 people**. Because need is clustered in space, the result suggests planning interventions by zone rather than sector by sector.
+
+## What the model does not say
+
+- The boundaries between levels are fuzzy (silhouette of 0.383). The index ranks well, but a sector near the cut between "high" and "medium" deserves a case-by-case review.
+- It measures need, not the cost or feasibility of an investment. It is an input to a decision, not the decision.
+- The thesis is awaiting defense; the committee may still ask for changes.
+
+The technical detail, with every figure, is on the project page: [Territorial model to prioritize public investment in Quito](/en/projects/territorial-model-quito/).
