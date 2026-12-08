@@ -4,7 +4,7 @@ summary: Un sistema de ventas, clientes e inventario para la granja de mi famili
 translationKey: erp-granja-avicola
 maturity: en-desarrollo
 domain: software
-origin: personal
+origin: kobalytics
 role: Autor
 period: '2026'
 year: 2026

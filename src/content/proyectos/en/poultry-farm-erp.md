@@ -4,7 +4,7 @@ summary: A sales, customer and inventory system for my family's farm, in use sin
 translationKey: erp-granja-avicola
 maturity: en-desarrollo
 domain: software
-origin: personal
+origin: kobalytics
 role: Author
 period: '2026'
 year: 2026
