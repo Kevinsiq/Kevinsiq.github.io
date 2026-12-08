@@ -41,7 +41,7 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 ## Mapa del código
 
 - `src/i18n/ui.ts`: textos de interfaz, helpers de idioma y lista de secciones (`ready` controla qué aparece en el menú).
-- `src/i18n/site.ts`: datos públicos de contacto.
+- `src/i18n/site.ts`: datos públicos de contacto y código de GoatCounter (`analytics.goatcounter`; vacío = sin analítica). El contador está en `src/components/Analytics.astro` (sin cookies, respeta No rastrear/GPC, no cuenta en local) y el aviso en `/privacidad/`.
 - `src/data/cv.ts`: datos del CV web (ES/EN), tomados solo de `FACTS.md`. La bio está en `src/content/paginas/<es|en>/`.
 - `src/content.config.ts`: colecciones (proyectos, investigacion, lab, blog, now, paginas) con esquemas Zod. El build falla si se rompen las reglas: proyecto del trabajo sin `syntheticData: true`, cifras del trabajo sin `metricsApproved: true`, concepto con métricas o ejemplo cuyo título no empieza por EJEMPLO/EXAMPLE.
 - Contenido en `src/content/<colección>/<es|en>/<slug>.md(x)`. La versión ES y la EN comparten `translationKey`.

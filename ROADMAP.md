@@ -16,3 +16,4 @@
 - [ ] Fase 2: subir el material fuente al repo privado `Kevinsiq/plataforma-privado`.
 - [ ] Fase 4: versión pública del CV, bio corta, foto (opcional) y decisión sobre el nombre de la entidad municipal.
 - [ ] Fase 5: detalle real de los proyectos conceptuales y qué cifras del trabajo se publican.
+- [x] Analítica: cuenta de GoatCounter creada (panel: https://kevinsiq.goatcounter.com).

@@ -1,0 +1,36 @@
+---
+/**
+ * Conteo de visitas respetuoso (regla R8) con GoatCounter: sin cookies, sin
+ * almacenamiento en el navegador y sin scripts de terceros. Envía solo la ruta,
+ * el título y la página de origen. Se desactiva si:
+ *   - no hay código configurado (src/i18n/site.ts → analytics.goatcounter);
+ *   - el visitante activó "No rastrear" o Global Privacy Control;
+ *   - el sitio corre en local (desarrollo, preview, Lighthouse) o en un navegador automatizado.
+ */
+import { analytics } from '../i18n/site';
+
+const code: string = analytics.goatcounter;
+if (code && !/^[a-z0-9-]+$/.test(code)) {
+  throw new Error(`Código de GoatCounter inválido: "${code}"`);
+}
+const endpoint = code ? `https://${code}.goatcounter.com/count` : '';
+---
+
+{endpoint && <script is:inline define:vars={{ endpoint }}>
+  (() => {
+    const n = navigator;
+    if (n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl) return;
+    if (n.webdriver || !/^https:$/.test(location.protocol)) return;
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    const ref =
+      document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '';
+    const q = new URLSearchParams({
+      p: location.pathname,
+      t: document.title,
+      r: ref,
+      rnd: Math.random().toString(36).slice(2),
+    });
+    const url = `${endpoint}?${q}`;
+    if (!(n.sendBeacon && n.sendBeacon(url))) new Image().src = url;
+  })();
+</script>}

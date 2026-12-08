@@ -4,6 +4,7 @@ import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400
 import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import { useTranslations, otherLang, sections, type Lang } from '../i18n/ui';
 import { person } from '../i18n/site';
 
@@ -127,5 +128,6 @@ const feedTitle = `${person.name} · Blog${lang === 'en' ? ' (English)' : ''}`;
       <slot />
     </main>
     <Footer lang={lang} />
+    <Analytics />
   </body>
 </html>

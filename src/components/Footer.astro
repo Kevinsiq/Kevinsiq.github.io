@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Lang } from '../i18n/ui';
-import { person } from '../i18n/site';
+import { analytics, person } from '../i18n/site';
+import { localizePath } from '../i18n/ui';
 interface Props {
   lang: Lang;
 }
@@ -34,7 +35,17 @@ const year = new Date().getFullYear();
         <a href={person.repo}>{t('footer.source')}</a>
       </li>
     </ul>
-    <p class="muted">{t('footer.built')}</p>
+    <p class="muted">
+      {t(analytics.goatcounter ? 'footer.builtCounted' : 'footer.built')}{' '}
+      <a
+        href={localizePath(
+          Astro.props.lang === 'es' ? '/privacidad/' : '/privacy/',
+          Astro.props.lang,
+        )}
+      >
+        {t('footer.privacy')}
+      </a>
+    </p>
   </div>
 </footer>
 
