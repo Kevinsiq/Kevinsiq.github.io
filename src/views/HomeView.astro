@@ -11,6 +11,7 @@ import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
 import { entryPath, routes } from '../lib/routes';
 import { domainInfo } from '../lib/taxonomy';
+import { personLd } from '../lib/schema';
 
 interface Props {
   lang: Lang;
@@ -25,6 +26,7 @@ const t = {
     goalLabel: 'Hacia dónde voy:',
     cta: `Escríbeme a ${person.email}`,
     more: 'Más sobre mí',
+    start: 'Empieza aquí',
     featured: 'Proyectos destacados',
     allProjects: 'Todos los proyectos',
     latest: 'Últimas publicaciones',
@@ -38,6 +40,7 @@ const t = {
     goalLabel: 'Where I’m heading:',
     cta: `Write to me at ${person.email}`,
     more: 'More about me',
+    start: 'Start here',
     featured: 'Featured projects',
     allProjects: 'All projects',
     latest: 'Latest writing',
@@ -73,7 +76,12 @@ const postRows: Row[] = posts.map((p) => ({
 const about = sections.find((s) => s.key === 'nav.about')!;
 ---
 
-<Base lang={lang} alternate={localizePath('/', otherLang(lang))}>
+<Base
+  lang={lang}
+  alternate={localizePath('/', otherLang(lang))}
+  jsonLd={personLd(lang)}
+  searchable={false}
+>
   <section class="hero prose">
     <p class="eyebrow">{t.eyebrow}</p>
     <h1>{person.name}</h1>
@@ -90,6 +98,10 @@ const about = sections.find((s) => s.key === 'nav.about')!;
           · <a href={localizePath(about.slug[lang], lang)}>{t.more}</a>
         </span>
       )}
+      <span class="small">
+        {' '}
+        · <a href={localizePath(lang === 'es' ? '/empieza-aqui/' : '/start-here/', lang)}>{t.start}</a>
+      </span>
     </p>
   </section>
 
