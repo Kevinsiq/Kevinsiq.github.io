@@ -6,6 +6,11 @@ maturity: demostrado
 domain: pronostico
 origin: trabajo
 syntheticData: true
+metricsApproved: true
+metrics:
+  - { label: 'Error de pronóstico (WAPE)', value: '≈ 10 %', note: 'redondeado' }
+  - { label: 'Sesgo', value: '≈ 2 %', note: 'redondeado' }
+  - { label: 'Alcance', value: 'Varias líneas, más de 10 sedes' }
 role: Analista de planificación y datos
 period: 2025–2026
 year: 2026
@@ -18,7 +23,7 @@ import LineChart from '../../../components/LineChart.astro';
 import { syntheticForecast } from '../../../lib/synthetic';
 export const d = syntheticForecast();
 
-Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, y la gráfica usa datos sintéticos.
+Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, la gráfica usa datos sintéticos y las cifras van redondeadas.
 
 ## Problema
 
@@ -46,7 +51,7 @@ El sistema usa dos enfoques: regresión supervisada y N-BEATS, una red neuronal 
 
 ## Resultado
 
-El sistema está en funcionamiento y entrega pronósticos por línea y sede. Las cifras de precisión son de la empresa y no se publican.
+El sistema está en funcionamiento y entrega pronósticos por línea y sede. El error de pronóstico (WAPE) ronda el 10 % y el sesgo está cerca del 2 %. Las cifras van redondeadas; los valores exactos son de la empresa.
 
 ## Límites
 

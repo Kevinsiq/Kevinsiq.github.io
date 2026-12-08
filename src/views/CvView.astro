@@ -59,7 +59,7 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
   description={t.description}
   alternate={localizePath(cv.slug[otherLang(lang)], otherLang(lang))}
 >
-  <article class="cv">
+  <article class="cv" data-pagefind-meta={`title:${lang === 'es' ? 'CV' : 'Résumé'} · Kevin Iza`}>
     <header class="cv-head">
       <h1>{person.fullName}</h1>
       <p class="lead">{headline[lang]}</p>

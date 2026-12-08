@@ -59,6 +59,8 @@ export const labels = {
       trabajo: 'Trabajo profesional, anonimizado',
     },
     synthetic: 'Las cifras y gráficas usan datos sintéticos; el original es confidencial.',
+    syntheticRounded:
+      'Las gráficas usan datos sintéticos; las cifras son reales pero redondeadas, con aprobación.',
     researchKind: { linea: 'Línea de interés', trabajo: 'Trabajo', tesis: 'Tesis' },
     researchStatus: {
       activo: 'Activo',
@@ -75,6 +77,7 @@ export const labels = {
       trabajo: 'Professional work, anonymized',
     },
     synthetic: 'Figures and charts use synthetic data; the original is confidential.',
+    syntheticRounded: 'Charts use synthetic data; figures are real but rounded, with approval.',
     researchKind: { linea: 'Research interest', trabajo: 'Work', tesis: 'Thesis' },
     researchStatus: {
       activo: 'Active',

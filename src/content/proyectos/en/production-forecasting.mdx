@@ -6,6 +6,11 @@ maturity: demostrado
 domain: pronostico
 origin: trabajo
 syntheticData: true
+metricsApproved: true
+metrics:
+  - { label: 'Forecast error (WAPE)', value: '≈ 10%', note: 'rounded' }
+  - { label: 'Bias', value: '≈ 2%', note: 'rounded' }
+  - { label: 'Scope', value: 'Several lines, more than 10 sites' }
 role: Planning and data analyst
 period: 2025–2026
 year: 2026
@@ -18,7 +23,7 @@ import LineChart from '../../../components/LineChart.astro';
 import { syntheticForecast } from '../../../lib/synthetic';
 export const d = syntheticForecast();
 
-A project from my current job. The company and its data are confidential: this page describes the approach, and the chart uses synthetic data.
+A project from my current job. The company and its data are confidential: this page describes the approach, the chart uses synthetic data and figures are rounded.
 
 ## Problem
 
@@ -46,7 +51,7 @@ The system uses two approaches: supervised regression and N-BEATS, a neural netw
 
 ## Result
 
-The system is running and delivers forecasts by line and site. Accuracy figures belong to the company and are not published.
+The system is running and delivers forecasts by line and site. Forecast error (WAPE) is around 10% and bias is close to 2%. Figures are rounded; exact values belong to the company.
 
 ## Limits
 
