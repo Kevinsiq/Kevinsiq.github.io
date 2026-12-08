@@ -15,7 +15,8 @@
         "/blog/como-ordenar-una-ciudad-por-necesidad/",
         "/now/",
         "/buscar/",
-        "/lab/tablero-proyeccion-por-lote/"
+        "/lab/tablero-proyeccion-por-lote/",
+        "/kobalytics/"
       ],
       "numberOfRuns": 3
     },

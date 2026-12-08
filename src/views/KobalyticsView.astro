@@ -1,0 +1,200 @@
+---
+/**
+ * Kobalytics: la consultoría de datos y tecnología de Kevin.
+ * Servicios, casos (proyectos con origin: kobalytics y demos del Lab) y contacto.
+ */
+import Base from '../layouts/Base.astro';
+import EntryList, { type Row } from '../components/EntryList.astro';
+import { person } from '../i18n/site';
+import { localizePath, otherLang, type Lang } from '../i18n/ui';
+import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
+import { entryPath } from '../lib/routes';
+import { domainInfo } from '../lib/taxonomy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = {
+  es: {
+    title: 'Kobalytics',
+    eyebrow: 'Consultoría de datos y tecnología',
+    description:
+      'Kobalytics, la consultoría de Kevin Iza: ciencia de datos, tableros, pronóstico y sistemas a medida para tomar mejores decisiones.',
+    lead: 'Ciencia de datos y tecnología para tomar mejores decisiones.',
+    body: 'Kobalytics es mi consultoría independiente. Ayudo a negocios y organizaciones a convertir sus datos en decisiones: desde ordenar la información y verla en un tablero, hasta pronosticar lo que viene y construir el sistema que lo sostiene. Hoy está en su etapa inicial y la llevo yo.',
+    servicesTitle: 'Qué hago',
+    services: [
+      {
+        title: 'Tableros y reportes automáticos',
+        text: 'Indicadores claros en Power BI o en la web, conectados a tus datos y actualizados solos.',
+      },
+      {
+        title: 'Pronóstico y planificación',
+        text: 'Modelos para anticipar ventas, producción o inventario, con su margen de error a la vista.',
+      },
+      {
+        title: 'Sistemas a medida',
+        text: 'ERP pequeños y páginas web que tu equipo puede mantener, con guía de uso incluida.',
+      },
+    ],
+    casesTitle: 'Casos',
+    demosTitle: 'Demos',
+    howTitle: 'Cómo trabajo',
+    how: [
+      'Empiezo por la decisión que quieres tomar, no por la herramienta.',
+      'Entrego algo usable pronto y lo mejoramos con lo que se aprende.',
+      'Dejo documentación para que no dependas de mí para el día a día.',
+      'Tus datos se tratan con confidencialidad y no se usan en otros proyectos.',
+    ],
+    contactTitle: '¿Tienes un problema con datos?',
+    contact: 'Escríbeme contándome qué necesitas decidir y con qué datos cuentas:',
+  },
+  en: {
+    title: 'Kobalytics',
+    eyebrow: 'Data and technology consulting',
+    description:
+      'Kobalytics, Kevin Iza’s consultancy: data science, dashboards, forecasting and custom systems for better decisions.',
+    lead: 'Data science and technology for better decisions.',
+    body: 'Kobalytics is my independent consultancy. I help businesses and organizations turn their data into decisions: from organizing information and putting it on a dashboard to forecasting what comes next and building the system behind it. It is at an early stage and I run it myself.',
+    servicesTitle: 'What I do',
+    services: [
+      {
+        title: 'Dashboards and automated reporting',
+        text: 'Clear indicators in Power BI or on the web, connected to your data and refreshed automatically.',
+      },
+      {
+        title: 'Forecasting and planning',
+        text: 'Models to anticipate sales, production or inventory, with their error in plain sight.',
+      },
+      {
+        title: 'Custom systems',
+        text: 'Small ERPs and websites your team can maintain, with a user guide included.',
+      },
+    ],
+    casesTitle: 'Case studies',
+    demosTitle: 'Demos',
+    howTitle: 'How I work',
+    how: [
+      'I start from the decision you need to make, not from the tool.',
+      'I deliver something usable early and improve it with what we learn.',
+      'I leave documentation so you do not depend on me day to day.',
+      'Your data is handled confidentially and never used in other projects.',
+    ],
+    contactTitle: 'Got a data problem?',
+    contact: 'Write to me about what you need to decide and what data you have:',
+  },
+}[lang];
+
+const cases = (await getEntries('proyectos', lang))
+  .filter((p) => p.data.origin === 'kobalytics')
+  // Primero lo ya demostrado (publicado y en uso), luego lo que está en desarrollo.
+  .sort(
+    (a, b) =>
+      Number(b.data.maturity === 'demostrado') - Number(a.data.maturity === 'demostrado') ||
+      (b.data.year ?? 0) - (a.data.year ?? 0),
+  );
+const caseRows: Row[] = cases.map((p) => ({
+  href: entryPath('proyectos', lang, entrySlug(p)),
+  title: p.data.title,
+  when: p.data.year ? String(p.data.year) : '—',
+  summary: p.data.summary,
+  meta: domainInfo[p.data.domain][lang].label,
+  maturity: p.data.maturity,
+}));
+const demos = (await getEntries('lab', lang)).sort(byDateDesc);
+const demoRows: Row[] = demos.map((d) => ({
+  href: entryPath('lab', lang, entrySlug(d)),
+  title: d.data.title,
+  when: formatDate(d.data.date, lang),
+  summary: d.data.summary,
+  maturity: d.data.maturity,
+}));
+---
+
+<Base
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternate={localizePath('/kobalytics/', otherLang(lang))}
+>
+  <header class="page-head prose">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p>{t.body}</p>
+  </header>
+
+  <section class="block prose" aria-labelledby="services-title">
+    <h2 id="services-title">{t.servicesTitle}</h2>
+    <ul class="services">
+      {t.services.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {caseRows.length > 0 && (
+    <section class="block" aria-labelledby="cases-title">
+      <h2 id="cases-title">{t.casesTitle}</h2>
+      <EntryList rows={caseRows} lang={lang} emptyText="" />
+    </section>
+  )}
+
+  {demoRows.length > 0 && (
+    <section class="block" aria-labelledby="demos-title">
+      <h2 id="demos-title">{t.demosTitle}</h2>
+      <EntryList rows={demoRows} lang={lang} emptyText="" />
+    </section>
+  )}
+
+  <section class="block prose" aria-labelledby="how-title">
+    <h2 id="how-title">{t.howTitle}</h2>
+    <ul>
+      {t.how.map((h) => (
+        <li>{h}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block prose contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{t.contactTitle}</h2>
+    <p>
+      {t.contact} <a href={`mailto:${person.email}?subject=Kobalytics`}>{person.email}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .block {
+    margin-top: var(--space-12);
+  }
+  .block h2 {
+    font-size: var(--step-2);
+  }
+  .services {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .services li {
+    border-top: 2px solid var(--accent);
+    padding-top: var(--space-3);
+  }
+  .services h3 {
+    font-size: var(--step-1);
+    margin: 0 0 var(--space-1);
+  }
+  .services p {
+    margin: 0;
+  }
+  .contact {
+    padding-block: var(--space-6);
+    border-top: var(--border);
+  }
+</style>
