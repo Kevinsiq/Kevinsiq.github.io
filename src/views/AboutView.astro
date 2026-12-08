@@ -38,6 +38,7 @@ const labels = {
   es: { timeline: 'Trayectoria', cv: 'Ver el CV completo' },
   en: { timeline: 'Timeline', cv: 'See the full CV' },
 }[lang];
+import { personLd } from '../lib/schema';
 ---
 
 <Base
@@ -45,6 +46,7 @@ const labels = {
   title={page.data.title}
   description={page.data.summary}
   alternate={localizePath(about.slug[otherLang(lang)], otherLang(lang))}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personLd(lang) }}
 >
   <article class="prose about">
     <h1>{page.data.title}</h1>

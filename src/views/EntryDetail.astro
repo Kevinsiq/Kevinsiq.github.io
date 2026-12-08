@@ -14,6 +14,7 @@ import { otherLang, type Lang } from '../i18n/ui';
 import { entrySlug, formatDate, getTranslation, readingTime } from '../lib/content';
 import { entryPath, routes } from '../lib/routes';
 import { domainInfo, labels } from '../lib/taxonomy';
+import { articleLd } from '../lib/schema';
 
 type Detail =
   | CollectionEntry<'proyectos'>
@@ -92,6 +93,19 @@ if ('repo' in entry.data && entry.data.repo) links.push({ label: t.repo, href: e
 if ('demo' in entry.data && entry.data.demo) links.push({ label: t.demo, href: entry.data.demo });
 if ('url' in entry.data && entry.data.url) links.push({ label: 'URL', href: entry.data.url });
 const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
+const image = section === 'lab' ? undefined : `/og/${section}/${lang}/${entrySlug(entry)}.png`;
+const jsonLd =
+  entry.collection === 'blog'
+    ? articleLd({
+        title: entry.data.title,
+        summary: entry.data.summary,
+        url: new URL(Astro.url.pathname, Astro.site),
+        image: new URL(image!, Astro.site),
+        date: entry.data.date,
+        updated: entry.data.updated,
+        lang,
+      })
+    : undefined;
 ---
 
 <Base
@@ -100,6 +114,9 @@ const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
   description={entry.data.summary}
   alternate={alternate}
   noindex={entry.data.example}
+  image={image}
+  ogType={section === 'blog' ? 'article' : 'website'}
+  jsonLd={jsonLd}
 >
   <article class="entry">
     <header class="prose">
@@ -119,7 +136,7 @@ const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
         </p>
       )}
       {facts.length > 0 && (
-        <dl class="facts small">
+        <dl class="facts small" data-pagefind-ignore>
           {facts.map((f) => (
             <div>
               <dt>{f.label}</dt>
