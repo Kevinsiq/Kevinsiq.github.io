@@ -5,7 +5,7 @@
  */
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import banner from '../assets/kevin-banner.jpg';
+import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
@@ -34,8 +34,7 @@ const t = {
     latest: 'Últimas publicaciones',
     allPosts: 'Todo el blog',
     soon: 'Pronto: proyectos con su etiqueta de madurez, investigación y blog.',
-    bannerAlt:
-      'Kevin Iza en blanco y negro, de traje y gafas de sol, mirando a un lado; detrás, cables de luz y las montañas de los Andes.',
+    bannerAlt: 'Kevin Iza en blanco y negro, de traje y gafas de sol, mirando a un lado.',
   },
   en: {
     eyebrow: 'Quito, Ecuador · open to remote work',
@@ -50,8 +49,7 @@ const t = {
     latest: 'Latest writing',
     allPosts: 'The whole blog',
     soon: 'Coming soon: projects with honest maturity labels, research and a blog.',
-    bannerAlt:
-      'Kevin Iza in black and white, wearing a suit and sunglasses, looking to the side; behind him, power lines and the Andes mountains.',
+    bannerAlt: 'Kevin Iza in black and white, wearing a suit and sunglasses, looking to the side.',
   },
 }[lang];
 
@@ -88,41 +86,45 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   jsonLd={personLd(lang)}
   searchable={false}
 >
-  <Picture
-    src={banner}
-    alt={t.bannerAlt}
-    formats={['avif', 'webp']}
-    widths={[480, 800, 1200, 1600, 2000]}
-    sizes="(min-width: 72rem) 70rem, 100vw"
-    loading="eager"
-    fetchpriority="high"
-    class="banner"
-  />
-  <section class="hero prose">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <h1>{person.name}</h1>
-    <p class="lead">{t.lead}</p>
-    <p>{t.body}</p>
-    <p>
-      <span class="muted">{t.goalLabel}</span> AI Research Engineer.
-    </p>
-    <p class="cta">
-      <a href={`mailto:${person.email}`}>{t.cta}</a>
-      {about.ready && (
+  <div class="intro">
+    <section class="hero prose">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1>{person.name}</h1>
+      <p class="lead">{t.lead}</p>
+      <p>{t.body}</p>
+      <p>
+        <span class="muted">{t.goalLabel}</span> AI Research Engineer.
+      </p>
+      <p class="cta">
+        <a href={`mailto:${person.email}`}>{t.cta}</a>
+        {about.ready && (
+          <span class="small">
+            {' '}
+            · <a href={localizePath(about.slug[lang], lang)}>{t.more}</a>
+          </span>
+        )}
         <span class="small">
           {' '}
-          · <a href={localizePath(about.slug[lang], lang)}>{t.more}</a>
+          ·{' '}
+          <a href={localizePath(lang === 'es' ? '/empieza-aqui/' : '/start-here/', lang)}>
+            {t.start}
+          </a>
         </span>
-      )}
-      <span class="small">
-        {' '}
-        ·{' '}
-        <a href={localizePath(lang === 'es' ? '/empieza-aqui/' : '/start-here/', lang)}>
-          {t.start}
-        </a>
-      </span>
-    </p>
-  </section>
+      </p>
+    </section>
+    <div class="portrait">
+      <Picture
+        src={banner}
+        alt={t.bannerAlt}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 720, 960]}
+        sizes="(min-width: 56rem) 26rem, 80vw"
+        loading="eager"
+        fetchpriority="high"
+        class="banner"
+      />
+    </div>
+  </div>
 
   {projectRows.length > 0 && (
     <section class="block" aria-labelledby="featured-title">
@@ -152,21 +154,47 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 </Base>
 
 <style>
+  /* Inicio en dos columnas: texto a la izquierda y la foto recortada (fondo
+     transparente) a la derecha, desvanecida abajo. En celular, la foto va arriba. */
+  .intro {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .portrait {
+    position: relative;
+    order: -1;
+    justify-self: center;
+    width: min(22rem, 80%);
+    margin-top: var(--space-6);
+  }
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 5% 0 0;
+    background: radial-gradient(closest-side, var(--surface), transparent);
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .portrait::before {
+    background: radial-gradient(closest-side, #3a3a38, transparent);
+  }
   :global(.banner) {
+    position: relative;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 7;
-    object-fit: cover;
-    object-position: 50% 18%;
-    margin-top: var(--space-8);
-    filter: grayscale(1);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
-  @media (max-width: 40rem) {
-    :global(.banner) {
-      aspect-ratio: 4 / 3;
-      object-position: 42% 40%;
-      margin-top: var(--space-4);
+  @media (min-width: 56rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .portrait {
+      order: 0;
+      width: 100%;
+      margin-top: var(--space-8);
     }
   }
   .hero {
