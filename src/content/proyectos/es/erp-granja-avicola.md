@@ -1,5 +1,5 @@
 ---
-title: ERP para una granja avícola familiar
+title: 'ERP Gallinita Feliz: granja avícola familiar'
 summary: Un sistema de ventas, clientes e inventario para la granja de mi familia, en uso desde noviembre de 2026.
 translationKey: erp-granja-avicola
 maturity: en-desarrollo
@@ -11,7 +11,7 @@ year: 2026
 tags: [software, pequeñas empresas]
 ---
 
-Un ERP pequeño para la granja avícola de mi familia: registra **ventas, clientes e inventario**. Está en uso desde noviembre de 2026.
+**Gallinita Feliz** es la granja avícola de mi familia, y este es su ERP: registra **ventas, clientes e inventario**. Está en uso desde noviembre de 2026.
 
 ## En desarrollo
 

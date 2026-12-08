@@ -132,7 +132,9 @@ const jsonLd =
       {(maturity || isWorkProject) && (
         <p class="status small">
           {maturity && <Maturity level={maturity} lang={lang} />}
-          {isWorkProject && <span class="muted">{l.synthetic}</span>}
+          {isWorkProject && (
+            <span class="muted">{metrics.length ? l.syntheticRounded : l.synthetic}</span>
+          )}
         </p>
       )}
       {facts.length > 0 && (
