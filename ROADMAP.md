@@ -7,7 +7,7 @@
 | 4 · Páginas centrales              | Inicio, Sobre mí, CV (versión pública) y Contacto, en ES y EN                                                                                            | Hecha       |
 | 5 · Proyectos, Investigación y Lab | Proyectos reales con madurez, páginas de detalle y gráficas con datos sintéticos                                                                         | Hecha       |
 | 6 · Blog y descubrimiento          | Blog, Now, RSS, Pagefind, imágenes Open Graph generadas en build, metadatos, datos estructurados (Person), página "Empieza aquí"                         | En revisión |
-| 7 · Pulido y lanzamiento           | Auditoría de accesibilidad y Lighthouse, enlaces rotos, revisión de privacidad, README y guía para publicar artículos. Luego: dominio propio y analítica | Pendiente   |
+| 7 · Pulido y lanzamiento           | Auditoría de accesibilidad y Lighthouse, enlaces rotos, revisión de privacidad, README y guía para publicar artículos. Luego: dominio propio y analítica | En revisión |
 
 ## Pendientes de Kevin
 
