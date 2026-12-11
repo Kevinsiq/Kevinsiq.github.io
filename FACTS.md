@@ -67,7 +67,7 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 
 - Consultoría de datos y tecnología de Kevin; etapa inicial, solo él. Tiene RUC. Publicada en el sitio por decisión de Kevin (dic 2026).
 - Servicios: tableros y reportes automáticos; pronóstico y planificación; sistemas a medida (ERP pequeños, páginas web).
-- Casos: web de Rumiñahui S.C. (club de fútbol barrial de su familia, El Pedregal, fundado en 1989; https://ruminahuisc.com; permiso del club dado de palabra) y ERP Gallinita Feliz.
+- Casos: web de Rumiñahui S.C. (club de fútbol barrial de su familia, El Pedregal, fundado en 1989; https://ruminahuisc.com; permiso del club confirmado por Danilo, dic 2026) y ERP Gallinita Feliz.
 - Separada de su empleo actual: Kevin firmó un acuerdo de confidencialidad; no se usan datos, clientes ni ideas concretas de la empresa.
 
 ## Investigación
