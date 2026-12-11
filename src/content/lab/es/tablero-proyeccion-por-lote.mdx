@@ -1,6 +1,6 @@
 ---
 title: Tablero de proyección de producción por lote
-summary: Demo interactiva, con datos sintéticos, de cómo se proyecta la producción de un cultivo a partir de la edad de cada lote y cómo se lee en un tablero.
+summary: Tablero interactivo con datos sintéticos que proyecta la producción por lote y por ciclo, calibra cada lote con lo observado, mide el error con backtest y compara contra el presupuesto.
 translationKey: tablero-proyeccion-lote
 date: 2026-12-08
 status: activo
@@ -15,42 +15,47 @@ import Flow from '../../../components/Flow.astro';
 
 <ProductionDemo lang="es" />
 
-Prueba los filtros: cambian los indicadores, la gráfica, las barras y la tabla. Al pasar el cursor por la gráfica ves el valor de cada semana.
+Prueba los filtros de sede, bloque y línea: cambian los indicadores, las gráficas y la tabla. Pasa el cursor por las gráficas para ver cada semana y cambia de pestaña como en un tablero de Power BI.
 
 ## El problema
 
-En un cultivo, cada lote se siembra en una fecha distinta y produce según su edad: nada al principio, un pico después y una caída al final. Para planificar cosecha, personal y ventas hay que saber **cuánto va a salir y cuándo**, por sede y por línea de producto.
+En un cultivo, cada lote se siembra en una fecha distinta y produce en **ciclos**: un primer pico, una pausa y nuevos picos más pequeños. Planificar cosecha, personal y ventas exige saber **cuánto va a salir y cuándo**, por sede, bloque y línea, y explicar por qué lo real se aparta del presupuesto.
 
 ## Cómo funciona
 
 <Flow
   title="De la siembra a la proyección"
   steps={[
-    { title: 'Lotes', detail: 'sede, línea, fecha de siembra y plantas' },
-    { title: 'Curva por edad', detail: 'producción esperada según semanas desde la siembra' },
-    { title: 'Proyección', detail: 'suma de lotes, semana a semana' },
-    { title: 'Control', detail: 'real vs. proyectado: WAPE y sesgo' },
+    { title: 'Lotes', detail: 'sede, bloque, línea, semana de siembra y plantas' },
+    { title: 'Curva por ciclo', detail: 'producción esperada por planta según la edad' },
+    { title: 'Calibración', detail: 'desfase y factor de escala por lote, con lo observado' },
+    { title: 'Proyección', detail: 'suma de lotes por semana, con banda de incertidumbre' },
+    { title: 'Control', detail: 'backtest, presupuesto, alertas y pérdidas' },
   ]}
 />
 
-- Cada línea tiene su propia **curva de producción por edad**: cuándo empieza a producir, cuándo llega al pico y qué tan rápido cae.
-- La **proyección** de cada semana es la suma, lote por lote, de la curva multiplicada por el número de plantas.
-- Lo **real** se compara con lo proyectado con dos medidas: el **WAPE** (error porcentual ponderado: cuánto se equivoca la proyección en total) y el **sesgo** (si tiende a quedarse corta o a pasarse).
+- Cada línea tiene una **curva teórica por ciclo** (1, 2 y 3): cuándo empieza a producir, cuándo llega al pico y qué tan rápido cae.
+- La **calibración** compara cada lote con su curva y ajusta dos números: un **desfase** (si va semanas adelantado o atrasado) y un **factor de escala** (si rinde más o menos de lo esperado). Si un lote tiene menos de 6 semanas en producción, usa el factor típico de su línea (fuente "donante").
+- Cada lote recibe un **nivel de confianza** y una **alerta** si su ajuste se aleja mucho de lo normal o si casi no tiene historia.
+- Para medir el error sin hacer trampa, el modelo se calibra **sin las últimas 8 semanas** y luego se compara con lo real (backtest). El tablero muestra el error (**WAPE**) de la curva teórica frente a la calibrada.
+- La **banda** alrededor de la proyección es aproximada (80 %) y crece con el horizonte.
 
 ## Qué muestra el tablero
 
-- **Indicadores:** lo producido en el último mes, lo que viene en las próximas 8 semanas y qué tan confiable ha sido la proyección.
-- **Gráfica semanal:** real y proyectado juntos, con la semana actual marcada.
-- **Barras por línea:** dónde estará el volumen de las próximas semanas.
-- **Tabla de lotes:** edad, etapa y aporte de cada lote, para bajar del total al detalle.
+- **Resumen:** producción de las próximas 12 semanas, separada por ciclo; cumplimiento frente al presupuesto y lotes en alerta. Gráfica semanal con lo real, la proyección y el presupuesto.
+- **Calibración por lote:** el error antes y después de calibrar, y una tabla con el desfase, el factor, la fuente, la confianza y el estado de cada lote.
+- **Real vs. presupuesto:** la comparación semanal y el cumplimiento de cada bloque.
+- **Pérdidas:** plantas dadas de baja por causa y línea.
+
+Los mismos datos se pueden descargar en CSV (al pie del tablero) para armar el reporte en Power BI o en Excel.
 
 ## Límites
 
-- La curva es una simplificación: en la práctica depende del clima, de la variedad y del manejo, y se recalibra con lo observado.
-- El ruido de los datos sintéticos es parejo; en la realidad los errores se concentran en ciertas semanas y lotes.
+- Todo es sintético: las curvas, los lotes y el ruido los genera el propio sitio con una semilla fija.
+- La curva real de un cultivo depende del clima, la variedad y el manejo; aquí es una forma suave y simple.
+- La banda de incertidumbre es una aproximación a partir del error del backtest, no un intervalo estadístico formal.
 
 ## Qué sigue
 
 - Escenarios: qué pasa si se retira o se siembra un lote.
-- Intervalos de confianza para la proyección.
-- Descargar los datos sintéticos en CSV.
+- Intervalos de confianza con remuestreo (bootstrap) de los errores.
