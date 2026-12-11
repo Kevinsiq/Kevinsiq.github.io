@@ -4,6 +4,8 @@
  * título, línea de metadatos y, opcionalmente, la etiqueta de madurez.
  */
 import Maturity from './Maturity.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import type { ProjectLink } from '../lib/project-links';
 import type { Lang } from '../i18n/ui';
 import type { Maturity as MaturityLevel } from '../lib/taxonomy';
 
@@ -16,6 +18,9 @@ export interface Row {
   summary?: string | undefined;
   maturity?: MaturityLevel | undefined;
   example?: boolean | undefined;
+  /** Rol en el proyecto, visible en el listado. */
+  role?: string | undefined;
+  links?: ProjectLink[] | undefined;
 }
 
 interface Props {
@@ -39,7 +44,13 @@ const { rows, lang, emptyText } = Astro.props;
         <span class="what">
           <a href={r.href}>{r.title}</a>
           {r.summary && <span class="summary">{r.summary}</span>}
+          {r.role && (
+            <span class="small">
+              <span class="muted">{lang === 'es' ? 'Rol:' : 'Role:'}</span> {r.role}
+            </span>
+          )}
           {r.meta && <span class="small muted">{r.meta}</span>}
+          {r.links && r.links.length > 0 && <ProjectLinks links={r.links} variant="inline" />}
         </span>
         {r.maturity && (
           <span class="mat">
@@ -72,12 +83,12 @@ const { rows, lang, emptyText } = Astro.props;
     gap: var(--space-1);
     max-width: var(--measure);
   }
-  a {
+  .what > a {
     color: var(--text);
     font-weight: 600;
     text-decoration: none;
   }
-  a:hover {
+  .what > a:hover {
     text-decoration: underline;
     text-decoration-color: var(--accent);
   }
