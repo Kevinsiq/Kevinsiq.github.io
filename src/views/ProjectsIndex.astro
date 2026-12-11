@@ -5,6 +5,7 @@ import EntryList, { type Row } from '../components/EntryList.astro';
 import { cui } from '../i18n/content-ui';
 import { otherLang, type Lang } from '../i18n/ui';
 import { entrySlug, getEntries } from '../lib/content';
+import { projectLinks } from '../lib/project-links';
 import { entryPath, routes } from '../lib/routes';
 import { domainInfo, domains, type Domain } from '../lib/taxonomy';
 
@@ -31,6 +32,8 @@ const rows: Row[] = shown.map((p) => ({
   meta: [domainInfo[p.data.domain][lang].label, ...p.data.stack].join(' · '),
   maturity: p.data.maturity,
   example: p.data.example,
+  role: p.data.role,
+  links: projectLinks(p.data, lang),
 }));
 
 const other = otherLang(lang);

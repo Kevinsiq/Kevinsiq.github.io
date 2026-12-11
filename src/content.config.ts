@@ -7,6 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { domains, maturities } from './lib/taxonomy';
+import { linkKinds } from './lib/project-links';
 
 const base = z.object({
   title: z.string().min(3),
@@ -34,6 +35,16 @@ const metric = z
   })
   .strict();
 
+/** Enlace extra de un proyecto: externo (https) o interno del sitio (/ruta/). */
+const projectLink = z
+  .object({
+    kind: z.enum(linkKinds),
+    href: z.union([z.url(), z.string().regex(/^\/[^/]/, 'Ruta interna: debe empezar con /')]),
+    /** Texto propio; si falta, se usa el del tipo. */
+    label: z.string().optional(),
+  })
+  .strict();
+
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/proyectos' }),
   schema: base
@@ -56,6 +67,8 @@ const proyectos = defineCollection({
       repo: z.url().optional(),
       /** Sitio publicado del proyecto. */
       url: z.url().optional(),
+      /** Demo, video, artículo, presentación o datos (además de url y repo). */
+      links: z.array(projectLink).default([]),
     })
     .refine(exampleIsLabeled, { message: exampleMessage })
     .refine((d) => d.origin !== 'trabajo' || d.syntheticData, {

@@ -6,6 +6,8 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Maturity from '../components/Maturity.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
+import { projectLinks, type ProjectLink } from '../lib/project-links';
 import Toc from '../components/Toc.astro';
 import TagList from '../components/TagList.astro';
 import ExampleNotice from '../components/ExampleNotice.astro';
@@ -88,11 +90,18 @@ const maturity =
   entry.collection === 'proyectos' || entry.collection === 'lab' ? entry.data.maturity : undefined;
 const isWorkProject = entry.collection === 'proyectos' && entry.data.origin === 'trabajo';
 const metrics = entry.collection === 'proyectos' ? entry.data.metrics : [];
-const links: { label: string; href: string }[] = [];
-if ('repo' in entry.data && entry.data.repo) links.push({ label: t.repo, href: entry.data.repo });
-if ('demo' in entry.data && entry.data.demo) links.push({ label: t.demo, href: entry.data.demo });
-if ('url' in entry.data && entry.data.url)
-  links.push({ label: lang === 'es' ? 'Sitio publicado' : 'Live site', href: entry.data.url });
+const links: ProjectLink[] =
+  entry.collection === 'proyectos'
+    ? projectLinks(entry.data, lang)
+    : entry.collection === 'lab'
+      ? projectLinks(
+          {
+            repo: entry.data.repo,
+            links: entry.data.demo ? [{ kind: 'demo', href: entry.data.demo }] : [],
+          },
+          lang,
+        )
+      : [];
 const minutes = section === 'blog' ? readingTime(entry.body) : undefined;
 const image = `/og/${section}/${lang}/${entrySlug(entry)}.png`;
 const jsonLd =
@@ -138,6 +147,11 @@ const jsonLd =
           )}
         </p>
       )}
+      {links.length > 0 && (
+        <div class="links small">
+          <ProjectLinks links={links} />
+        </div>
+      )}
       {facts.length > 0 && (
         <dl class="facts small" data-pagefind-ignore>
           {facts.map((f) => (
@@ -147,13 +161,6 @@ const jsonLd =
             </div>
           ))}
         </dl>
-      )}
-      {links.length > 0 && (
-        <p class="links small">
-          {links.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </p>
       )}
     </header>
 
@@ -226,8 +233,7 @@ const jsonLd =
     margin: 0;
   }
   .links {
-    display: flex;
-    gap: var(--space-4);
+    margin-block: var(--space-6);
   }
   .metrics h2 {
     font-size: var(--step-1);

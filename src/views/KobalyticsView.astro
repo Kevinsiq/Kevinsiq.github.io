@@ -8,6 +8,7 @@ import EntryList, { type Row } from '../components/EntryList.astro';
 import { person } from '../i18n/site';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
+import { projectLinks } from '../lib/project-links';
 import { entryPath } from '../lib/routes';
 import { domainInfo } from '../lib/taxonomy';
 
@@ -102,6 +103,7 @@ const caseRows: Row[] = cases.map((p) => ({
   summary: p.data.summary,
   meta: domainInfo[p.data.domain][lang].label,
   maturity: p.data.maturity,
+  links: projectLinks(p.data, lang),
 }));
 const demos = (await getEntries('lab', lang)).sort(byDateDesc);
 const demoRows: Row[] = demos.map((d) => ({
