@@ -63,7 +63,15 @@ const termRegexes = terms.map((t, i) => ({
   name: `término #${i + 1} de la lista privada`,
   regex: new RegExp(escape(t).replace(/\s+/g, '\\s+'), 'gi'),
 }));
-const checks = [...termRegexes, ...config.patterns];
+const allowed = new Set(config.allowed ?? []);
+/** Solo los patrones genéricos admiten excepciones; la lista privada nunca. */
+const checks = [...termRegexes, ...config.patterns.map((p) => ({ ...p, allowList: true }))];
+const onlyAllowed = (line, regex) => {
+  const matches = line.match(
+    new RegExp(regex.source, regex.flags.includes('g') ? regex.flags : regex.flags + 'g'),
+  );
+  return matches !== null && matches.every((m) => allowed.has(m.replace(/[^\d]/g, '')));
+};
 
 const distExists = existsSync('dist');
 const files = [...new Set([...sourceFiles(), ...walk('dist')])].filter(
@@ -74,11 +82,11 @@ let findings = 0;
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
   const lines = text.split(/\r?\n/);
-  for (const { name, regex } of checks) {
+  for (const { name, regex, allowList } of checks) {
     regex.lastIndex = 0;
     lines.forEach((line, i) => {
       regex.lastIndex = 0;
-      if (regex.test(line)) {
+      if (regex.test(line) && !(allowList && onlyAllowed(line, regex))) {
         findings++;
         console.error(`✗ ${file}:${i + 1} → ${name}`);
       }

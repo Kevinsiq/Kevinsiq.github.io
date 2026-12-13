@@ -38,6 +38,12 @@ export default {
     '.pdf',
   ],
 
+  /**
+   * Coincidencias de los patrones genéricos que SÍ se pueden publicar, con aprobación de Kevin.
+   * - 593984861148: WhatsApp de Kobalytics (aprobado dic 2026; solo en /kobalytics/).
+   */
+  allowed: ['593984861148'],
+
   /** Patrones genéricos: teléfonos de Ecuador y cosas con forma de token o secreto. */
   patterns: [
     { name: 'teléfono móvil de Ecuador', regex: /(?:\+?593[\s.-]?|\b0)9\d(?:[\s.-]?\d){7}\b/g },

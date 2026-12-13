@@ -31,9 +31,10 @@ export type SocialKind = (typeof socials)[number]['kind'];
 
 /**
  * WhatsApp de Kobalytics en formato internacional, solo dígitos (ej. '593...').
- * Vacío = el botón de WhatsApp no aparece. Regla R5: solo con aprobación de Kevin.
+ * Vacío = el botón de WhatsApp no aparece. Regla R5: publicado con aprobación de Kevin (dic 2026),
+ * solo en /kobalytics/. Si cambia, actualiza también `allowed` en scripts/privacy.config.mjs.
  */
-export const whatsapp = '';
+export const whatsapp = '593984861148';
 
 export type Unit = 'hora' | 'proyecto' | 'mes' | 'documento';
 
