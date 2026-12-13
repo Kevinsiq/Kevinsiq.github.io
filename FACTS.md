@@ -68,6 +68,8 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 - Consultoría de datos y tecnología de Kevin; etapa inicial, solo él. Tiene RUC. Publicada en el sitio por decisión de Kevin (dic 2026).
 - Servicios: tableros y reportes automáticos; pronóstico y planificación; sistemas a medida (ERP pequeños, páginas web).
 - Casos: web de Rumiñahui S.C. (club de fútbol barrial de su familia, El Pedregal, fundado en 1989; https://ruminahuisc.com; permiso del club confirmado por Danilo, dic 2026) y ERP Gallinita Feliz.
+- Redes de Kobalytics (dic 2026): Instagram https://www.instagram.com/kobalytics/, TikTok https://www.tiktok.com/@kobalytics, YouTube https://www.youtube.com/@Kobalytics. Línea de contenido: «La estadística está en todo» (deporte, dinero, IA, amor, azar). Solo se muestran en /kobalytics/.
+- Catálogo de precios y sección «Para estudiantes» (revisión de tesis y clases) creados en dic 2026; precios [POR CONFIRMAR] por Kevin. WhatsApp de Kobalytics aprobado para publicar por Kevin (dic 2026), solo en /kobalytics/ como botón wa.me.
 - Separada de su empleo actual: Kevin firmó un acuerdo de confidencialidad; no se usan datos, clientes ni ideas concretas de la empresa.
 
 ## Investigación
