@@ -7,6 +7,8 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeTools from '../components/HomeTools.astro';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
 import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
@@ -133,6 +135,9 @@ const about = sections.find((s) => s.key === 'nav.about')!;
       </div>
     </div>
   </section>
+
+  <HomeServices lang={lang} />
+  <HomeTools lang={lang} />
 
   {projectRows.length > 0 && (
     <section class="block" aria-labelledby="featured-title">

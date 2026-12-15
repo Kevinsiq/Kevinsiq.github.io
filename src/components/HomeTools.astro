@@ -1,0 +1,139 @@
+---
+/**
+ * Portada: muro de herramientas en perspectiva con un titular grande inclinado.
+ * En lugar de logos de clientes (R3/R4) se muestran las herramientas del CV
+ * (src/data/cv.ts); lo que está en `learning` nunca aparece aquí.
+ */
+import { learning, pick, skills } from '../data/cv';
+import { localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: { title: 'Herramientas y métodos', cv: 'Ver el CV completo' },
+  en: { title: 'Tools and methods', cv: 'See the full CV' },
+}[lang];
+
+const items = skills
+  // Un grupo con un único ítem genérico («fundamentos») se muestra con su nombre.
+  .flatMap((g) =>
+    g.items.length === 1 && g.items[0]!.startsWith('fundamentos')
+      ? [`${g.group[lang]} (${pick(g.items[0]!, lang)})`]
+      : g.items.map((i) => pick(i, lang)),
+  )
+  .filter((i) => !learning.some((l) => i.includes(l)));
+---
+
+<section class="toolwall" aria-labelledby="tools-title">
+  <div class="wall" aria-hidden="true">
+    <ul class="plane">
+      {items.map((item, i) => (
+        <li style={`--i:${i % 7}`} class={i % 3 === 0 ? 'big' : ''}>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <h2 id="tools-title" class="tools-title">
+    {t.title}
+  </h2>
+  <ul class="visually-hidden">
+    {items.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+  <p class="tools-cta">
+    <a href={localizePath('/cv/', lang)}>{t.cv} →</a>
+  </p>
+</section>
+
+<style>
+  .toolwall {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: var(--space-24) var(--space-6) var(--space-16);
+    overflow: hidden;
+    background: var(--surface);
+    border-bottom: var(--border);
+  }
+  .wall {
+    perspective: 1100px;
+    max-width: var(--wide);
+    margin-inline: auto;
+  }
+  .plane {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4) var(--space-6);
+    transform: rotateX(28deg) rotateZ(-7deg);
+    transform-style: preserve-3d;
+  }
+  .plane li {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    white-space: nowrap;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.06);
+  }
+  .plane li.big {
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+  }
+  /* En celular, menos inclinación y solo las primeras herramientas (la lista
+     completa queda para lectores de pantalla y en el CV). */
+  @media (max-width: 40rem) {
+    .toolwall {
+      padding-top: var(--space-12);
+    }
+    .plane {
+      transform: rotateX(18deg) rotateZ(-5deg);
+      gap: var(--space-2) var(--space-3);
+    }
+    .plane li:nth-child(n + 15) {
+      display: none;
+    }
+    .plane li.big {
+      font-size: var(--step-1);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .plane li {
+      animation: float 6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -0.9s);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateZ(28px) translateY(-6px);
+    }
+  }
+  .tools-title {
+    max-width: var(--wide);
+    margin: var(--space-16) auto 0;
+    font-size: clamp(2.5rem, 1.2rem + 5.5vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    transform-origin: left;
+  }
+  .tools-cta {
+    max-width: var(--wide);
+    margin: var(--space-8) auto 0;
+  }
+</style>

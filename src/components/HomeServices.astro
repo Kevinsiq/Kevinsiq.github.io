@@ -1,0 +1,436 @@
+---
+/**
+ * Portada: transición con scroll (dos palabras y un marco que crece hasta llenar la
+ * pantalla) y, sobre ese mismo atardecer, el catálogo de Kobalytics en una tarjeta
+ * de vidrio con pestañas. El atardecer es solo CSS (sin fotos) y los servicios salen
+ * de src/data/kobalytics.ts: los precios no se inventan aquí (R1).
+ */
+import { catalog, priceLabel } from '../data/kobalytics';
+import { localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    wordA: 'Servicios',
+    wordB: 'Kobalytics',
+    title: 'Servicios',
+    intro:
+      'Kobalytics es mi consultoría: análisis de datos, tableros, pronósticos y clases, con el mismo cuidado que pongo en mis proyectos.',
+    tabs: { negocios: 'Para negocios', estudiantes: 'Para estudiantes' },
+    lead: {
+      negocios: 'Datos que se convierten en decisiones',
+      estudiantes: 'Estadística que se entiende',
+    },
+    includes: 'Incluye',
+    cta: 'Cotizar',
+    more: 'Ver detalles',
+    note: 'Cada trabajo se cotiza según tu caso. Detalles y casos en Kobalytics.',
+  },
+  en: {
+    wordA: 'Services',
+    wordB: 'Kobalytics',
+    title: 'Services',
+    intro:
+      'Kobalytics is my consultancy: data analysis, dashboards, forecasting and lessons, with the same care I put into my projects.',
+    tabs: { negocios: 'For businesses', estudiantes: 'For students' },
+    lead: {
+      negocios: 'Data that turns into decisions',
+      estudiantes: 'Statistics that make sense',
+    },
+    includes: 'Includes',
+    cta: 'Get a quote',
+    more: 'See details',
+    note: 'Every job is quoted for your case. Details and cases on Kobalytics.',
+  },
+}[lang];
+
+const groups = (['negocios', 'estudiantes'] as const).map((key) => {
+  const items = catalog[lang][key];
+  // Si algún servicio ya tiene precio, se muestra el menor «desde»; si no, «por definir».
+  const priced = items.filter((i) => i.price !== null).sort((a, b) => a.price! - b.price!);
+  return { key, items, price: priceLabel(priced[0] ?? items[0]!, lang) };
+});
+const kobaHref = localizePath('/kobalytics/', lang);
+---
+
+<div class="journey">
+  <div class="stage-bg" aria-hidden="true">
+    <span class="word word-a">{t.wordA}</span>
+    <div class="frame">
+      <div class="sunset"></div>
+    </div>
+    <span class="word word-b">{t.wordB}</span>
+  </div>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <section class="pricing" aria-labelledby="services-title">
+    <div class="pricing-inner">
+      <h2 id="services-title" class="pricing-title">
+        {t.title}
+      </h2>
+      <p class="pricing-intro">{t.intro}</p>
+
+      <div class="tabs" role="radiogroup" aria-label={t.title}>
+        {groups.map((g, i) => (
+          <>
+            <input
+              class="tab-input"
+              type="radio"
+              name={`plan-${lang}`}
+              id={`plan-${lang}-${g.key}`}
+              value={g.key}
+              checked={i === 0}
+            />
+            <label class="tab" for={`plan-${lang}-${g.key}`}>
+              {t.tabs[g.key]}
+            </label>
+          </>
+        ))}
+
+        {groups.map((g) => (
+          <div class={`card card-${g.key}`}>
+            <div class="card-main">
+              <p class="card-kicker">{t.tabs[g.key]}</p>
+              <p class="card-lead">{t.lead[g.key]}</p>
+              <p class="card-price">{g.price}</p>
+              <div class="card-actions">
+                <a class="pill pill-solid" href={kobaHref}>
+                  {t.cta}
+                </a>
+                <a class="pill" href={kobaHref}>
+                  {t.more}
+                </a>
+              </div>
+            </div>
+            <div class="card-list">
+              <p class="card-kicker">{t.includes}</p>
+              <ul>
+                {g.items.map((item) => (
+                  <li>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <circle cx="10" cy="10" r="9" />
+                      <path d="M6 10.5l2.6 2.5L14 7.5" />
+                    </svg>
+                    <span>
+                      <strong>{item.title}.</strong> {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="pricing-note">{t.note}</p>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* Atardecer hecho con degradados: cielo, sol, horizonte y reflejos en el agua. */
+  .sunset {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 32% 54%,
+        #fff1d1 0,
+        #ffc777 2.5%,
+        rgb(255 140 70 / 0.65) 7%,
+        transparent 22%
+      ),
+      repeating-linear-gradient(to bottom, transparent 0 7px, rgb(255 190 120 / 0.08) 7px 9px),
+      linear-gradient(
+        to bottom,
+        #1b1210 0%,
+        #4a2219 22%,
+        #9a4427 42%,
+        #e3803f 53%,
+        #f2a35b 55%,
+        #6e3221 58%,
+        #3a1d16 75%,
+        #140d0b 100%
+      );
+    background-size:
+      100% 100%,
+      100% 45%,
+      100% 100%;
+    background-position:
+      0 0,
+      0 100%,
+      0 0;
+    background-repeat: no-repeat;
+  }
+
+  /* Un solo atardecer fijo (sticky) para toda la sección: primero crece desde un marco
+     pequeño entre dos palabras mientras se hace scroll por el espaciador, y luego el
+     catálogo pasa por encima. Sin soporte de animaciones por scroll (o con movimiento
+     reducido), el atardecer aparece completo desde el inicio y no hay espaciador. */
+  .journey {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    timeline-scope: --reveal;
+    background: #140d0b;
+  }
+  .stage-bg {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    overflow: hidden;
+  }
+  .word {
+    display: none;
+    font-size: clamp(2rem, 1rem + 5vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .spacer {
+    height: 0;
+    view-timeline-name: --reveal;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .journey {
+        background: var(--bg);
+      }
+      .spacer {
+        height: 200vh;
+      }
+      .word {
+        display: block;
+        animation: fade linear both;
+        animation-timeline: --reveal;
+        animation-range: contain 0% contain 45%;
+      }
+      .word-a {
+        --dx: -30vw;
+      }
+      .word-b {
+        --dx: 30vw;
+      }
+      .frame {
+        position: relative;
+        inset: auto;
+        flex: none;
+        z-index: 1;
+        width: clamp(7rem, 22vw, 20rem);
+        height: clamp(5.25rem, 16.5vw, 15rem);
+        border-radius: 6px;
+        animation: grow linear both;
+        animation-timeline: --reveal;
+        animation-range: contain 0% contain 90%;
+      }
+    }
+  }
+  /* En celular, las palabras van arriba y abajo del marco. */
+  @media (max-width: 40rem) {
+    .stage-bg {
+      flex-direction: column;
+    }
+    .word-a {
+      --dx: 0;
+      --dy: -20vh;
+    }
+    .word-b {
+      --dx: 0;
+      --dy: 20vh;
+    }
+  }
+  @keyframes grow {
+    to {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+  }
+  @keyframes fade {
+    to {
+      opacity: 0;
+      transform: translate(var(--dx, 0), var(--dy, 0));
+    }
+  }
+
+  /* Catálogo sobre el atardecer */
+  .pricing {
+    position: relative;
+    min-height: 100vh;
+    color: #f6efe9;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+  }
+  .pricing-inner {
+    width: min(100% - 2 * var(--space-6), var(--wide));
+    margin-inline: auto;
+    padding-block: var(--space-24);
+  }
+  .pricing-title {
+    margin: 0 0 var(--space-4);
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .pricing-intro {
+    max-width: 40rem;
+    color: #e9ddd4;
+    margin-bottom: var(--space-8);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tab-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab {
+    cursor: pointer;
+    padding: var(--space-2) var(--space-4);
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(20 12 10 / 0.35);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f6efe9;
+  }
+  .tab-input:checked + .tab {
+    background: #f6efe9;
+    color: #1b1210;
+    border-color: #f6efe9;
+  }
+  .tab-input:focus-visible + .tab {
+    outline: 2px solid #ffc777;
+    outline-offset: 3px;
+  }
+  .card {
+    flex-basis: 100%;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    border-radius: 18px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(22 14 12 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  }
+  .tabs:has(#plan-es-negocios:checked) .card-negocios,
+  .tabs:has(#plan-en-negocios:checked) .card-negocios,
+  .tabs:has(#plan-es-estudiantes:checked) .card-estudiantes,
+  .tabs:has(#plan-en-estudiantes:checked) .card-estudiantes {
+    display: grid;
+  }
+  @media (min-width: 56rem) {
+    .card {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-12);
+    }
+  }
+  .card-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #d8c6ba;
+    margin-bottom: var(--space-3);
+  }
+  .card-lead {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .card-price {
+    font-family: var(--font-mono);
+    color: #ffc98f;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-6);
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #f6efe9;
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .pill-solid {
+    background: #f6efe9;
+    color: #1b1210;
+    border-color: #f6efe9;
+  }
+  .pill:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .pill-solid:hover {
+    background: #ffc98f;
+    border-color: #ffc98f;
+  }
+  .card-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .card-list li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-3);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: #e9ddd4;
+  }
+  .card-list strong {
+    color: #fff;
+  }
+  .card-list svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    fill: none;
+    stroke: #ffc98f;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pricing-note {
+    margin-top: var(--space-6);
+    font-size: var(--step--1);
+    color: #d8c6ba;
+  }
+</style>
