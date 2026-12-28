@@ -163,14 +163,14 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 
 <style>
   /* Prototipo: portada a todo el ancho con retrato recortado sobre un brillo
-     cálido (derivado del acento terracota). Solo CSS: sin librerías ni imágenes extra. */
+     azul (paleta de Kobalytics). Solo CSS: sin librerías ni imágenes extra. */
   :global(body) {
     overflow-x: clip;
   }
   .stage {
-    --glow-1: color-mix(in oklab, var(--accent) 70%, #ff7a3d);
-    --glow-2: #ffb36b;
-    --glow-strength: 0.55;
+    --glow-1: var(--brand-mist);
+    --glow-2: var(--brand-steel);
+    --glow-strength: 0.7;
     position: relative;
     isolation: isolate;
     width: 100vw;
@@ -180,9 +180,9 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     border-bottom: var(--border);
   }
   :global([data-theme='dark']) .stage {
-    --glow-1: color-mix(in oklab, var(--accent) 60%, #ff5a1f);
-    --glow-2: #ff9a4a;
-    --glow-strength: 0.75;
+    --glow-1: var(--brand-steel);
+    --glow-2: var(--brand-mist);
+    --glow-strength: 0.6;
   }
   .glow {
     position: absolute;
@@ -191,8 +191,8 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     opacity: var(--glow-strength);
     /* En celular el brillo va arriba, detrás de la foto; en escritorio, abajo a la derecha. */
     background:
-      radial-gradient(70% 22% at 50% 30%, var(--glow-1) 0%, transparent 70%),
-      radial-gradient(45% 14% at 50% 34%, var(--glow-2) 0%, transparent 75%);
+      radial-gradient(15rem 11rem at 50% 11rem, var(--glow-1) 0%, transparent 75%),
+      radial-gradient(11rem 7rem at 50% 14rem, var(--glow-2) 0%, transparent 75%);
   }
   .stage-inner {
     width: min(100% - 2 * var(--space-6), var(--wide));
