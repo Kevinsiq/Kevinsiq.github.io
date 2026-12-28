@@ -3,7 +3,11 @@
  * Kobalytics: la consultoría de datos y tecnología de Kevin.
  * Servicios, casos (proyectos con origin: kobalytics y demos del Lab) y contacto.
  */
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
 import Base from '../layouts/Base.astro';
+import KobalyticsLogo from '../components/KobalyticsLogo.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { catalog, priceLabel, socials, whatsapp, type SocialKind } from '../data/kobalytics';
 import { person } from '../i18n/site';
@@ -22,6 +26,7 @@ const t = {
   es: {
     title: 'Kobalytics',
     eyebrow: 'Consultoría de datos y tecnología',
+    motto: 'La estadística está en todo.',
     description:
       'Kobalytics, la consultoría de Kevin Iza: ciencia de datos, tableros, pronóstico y sistemas a medida para tomar mejores decisiones.',
     lead: 'Ciencia de datos y tecnología para tomar mejores decisiones.',
@@ -78,6 +83,7 @@ const t = {
   en: {
     title: 'Kobalytics',
     eyebrow: 'Data and technology consulting',
+    motto: 'Statistics is everywhere.',
     description:
       'Kobalytics, Kevin Iza’s consultancy: data science, dashboards, forecasting and custom systems for better decisions.',
     lead: 'Data science and technology for better decisions.',
@@ -182,9 +188,19 @@ const demoRows: Row[] = demos.map((d) => ({
   description={t.description}
   alternate={localizePath('/kobalytics/', otherLang(lang))}
 >
-  <header class="page-head prose">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <h1>{t.title}</h1>
+  <div class="brand">
+    <div class="brand-inner">
+      <p class="brand-eyebrow">{t.eyebrow}</p>
+      <div class="ruler" aria-hidden="true"></div>
+      <h1 class="wordmark">
+        <KobalyticsLogo />
+        {t.title}
+      </h1>
+      <p class="motto">{t.motto}</p>
+    </div>
+  </div>
+
+  <header class="intro prose">
     <p class="lead">{t.lead}</p>
     <p>{t.body}</p>
     <p class="cta">
@@ -333,11 +349,79 @@ const demoRows: Row[] = demos.map((d) => ({
 </Base>
 
 <style>
+  /* Cabecera con la marca completa (manual de identidad de Kobalytics) */
+  .brand {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    background:
+      radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 0 / 24px 24px,
+      var(--surface);
+    border-bottom: var(--border);
+  }
+  :global(body) {
+    overflow-x: clip;
+  }
+  .brand-inner {
+    width: min(100% - 2 * var(--space-6), var(--wide));
+    margin-inline: auto;
+    padding-block: var(--space-12);
+  }
+  .brand-eyebrow {
+    font-family: 'Bebas Neue', var(--font-sans);
+    font-size: var(--step-1);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+  }
+  .ruler {
+    max-width: 44rem;
+    height: 14px;
+    border-bottom: 2px solid var(--brand-steel);
+    background:
+      repeating-linear-gradient(
+          90deg,
+          var(--brand-steel) 0 2px,
+          transparent 2px calc((100% - 2px) / 4)
+        )
+        0 0 / 100% 100%,
+      repeating-linear-gradient(
+          90deg,
+          var(--brand-steel) 0 1px,
+          transparent 1px calc((100% - 2px) / 20)
+        )
+        0 100% / 100% 6px no-repeat;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.18em;
+    font-family: Anton, var(--font-sans);
+    font-weight: 400;
+    font-size: clamp(3.25rem, 1.2rem + 9vw, 8rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin: var(--space-4) 0 var(--space-3);
+  }
+  .motto {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: var(--step-3);
+    line-height: 1.3;
+    margin: 0;
+  }
+  .intro {
+    padding-block: var(--space-12) var(--space-4);
+  }
   .block {
     margin-top: var(--space-12);
   }
-  .block h2 {
-    font-size: var(--step-2);
+  .block > h2 {
+    font-family: 'Bebas Neue', var(--font-sans);
+    font-weight: 400;
+    font-size: var(--step-3);
+    letter-spacing: 0.04em;
   }
   .services {
     list-style: none;
@@ -388,7 +472,8 @@ const demoRows: Row[] = demos.map((d) => ({
   .btn.primary:hover {
     filter: brightness(1.1);
   }
-  svg {
+  .btn svg,
+  .socials svg {
     flex: none;
     fill: none;
     stroke: currentColor;
