@@ -28,33 +28,39 @@
   --border: 1px solid var(--rule);
   --focus: 2px solid var(--accent);
 
-  /* Modo claro (por defecto) */
-  --bg: #fafaf8;
-  --surface: #f1f0ec;
-  --text: #161616;
-  --muted: #5a5a57;
-  --rule: #dcdad4;
-  --accent: #a1452a; /* terracota oscuro: único acento */
-  --accent-soft: #f4e4dd;
+  /* Paleta de Kobalytics (manual de identidad): noche, acero, niebla y hielo */
+  --brand-night: #08131f;
+  --brand-steel: #5f7f98;
+  --brand-mist: #aebdc9;
+  --brand-ice: #e8eff3;
+
+  /* Modo claro (por defecto): los tonos suaves */
+  --bg: #f6f9fb;
+  --surface: #e8eff3;
+  --text: #08131f;
+  --muted: #4a5c6b;
+  --rule: #cdd8e0;
+  --accent: #36506a; /* acero oscuro: el acero de marca no contrasta lo suficiente como texto */
+  --accent-soft: #d9e4eb;
   /* Series de gráficas (validadas: banda de luminosidad, croma, daltonismo y contraste) */
   --series-1: #2f6db0;
   --series-2: #b4532e;
   --series-3: #1f8f75;
-  --grid: #e7e5e0;
+  --grid: #dde6ec;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #121212;
-  --surface: #1b1b1a;
-  --text: #ededea;
-  --muted: #a3a39f;
-  --rule: #2f2f2d;
-  --accent: #e08a6b;
-  --accent-soft: #3a2219;
+  --bg: #08131f;
+  --surface: #0f2233;
+  --text: #e8eff3;
+  --muted: #aebdc9;
+  --rule: #1c3348;
+  --accent: #8fb3cd;
+  --accent-soft: #16304a;
   --series-1: #5b9be0;
   --series-2: #d9785a;
   --series-3: #2fa88a;
-  --grid: #262624;
+  --grid: #16293b;
   color-scheme: dark;
 }

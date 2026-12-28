@@ -1,0 +1,35 @@
+---
+/** Isotipo de Kobalytics (decorativo: el nombre va siempre al lado en texto). */
+import { mark } from '../lib/kobalytics-mark';
+---
+
+<svg class="kmark" viewBox="0 0 100 100" aria-hidden="true">
+  <rect width="100" height="100" rx={mark.radius}></rect>
+  <path d={mark.body}></path>
+  <circle {...mark.dot}></circle>
+</svg>
+
+<style>
+  /* Caja noche en modo claro y caja hielo en modo oscuro, como en el manual. */
+  .kmark {
+    --box: var(--brand-night);
+    --ink: var(--brand-ice);
+    display: block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+  :global([data-theme='dark']) .kmark {
+    --box: var(--brand-ice);
+    --ink: var(--brand-night);
+  }
+  rect {
+    fill: var(--box);
+  }
+  path {
+    fill: var(--ink);
+  }
+  circle {
+    fill: var(--brand-steel);
+  }
+</style>

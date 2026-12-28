@@ -25,7 +25,7 @@ const loadFonts = () =>
   ));
 
 // Colores del tema claro (src/styles/tokens.css).
-const c = { bg: '#fafaf8', text: '#161616', muted: '#5a5a57', accent: '#a1452a', grid: '#e7e5e0' };
+const c = { bg: '#f6f9fb', text: '#08131f', muted: '#4a5c6b', accent: '#36506a', grid: '#cdd8e0' };
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, children?: unknown): Node => ({
