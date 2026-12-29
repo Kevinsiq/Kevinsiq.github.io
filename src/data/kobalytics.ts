@@ -1,7 +1,7 @@
 /**
  * Datos de Kobalytics que Kevin edita: redes, contacto y catálogo de precios.
  *
- * Los precios se cambian en `src/data/precios.json`: el número en dólares (USD),
+ * Los precios se cambian en /admin/ (guarda en `src/data/precios.json`): dólares (USD),
  * o `null` mientras no esté definido. Valen para español e inglés.
  * Con `null` la página muestra «Precio por definir» y un botón para cotizar.
  * Regla R1: no inventes precios; solo Kevin los fija.

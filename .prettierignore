@@ -4,3 +4,6 @@ node_modules/
 source-material/
 package-lock.json
 .lighthouseci/
+# Los guarda el panel /admin/, con su propio formato
+src/data/*.json
+src/content/

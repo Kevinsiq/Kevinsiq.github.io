@@ -37,6 +37,7 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.16.1",
+    "@sveltia/cms": "^5.27.1",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "pagefind": "^1.6.0",
