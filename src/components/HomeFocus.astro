@@ -1,0 +1,76 @@
+---
+/**
+ * Portada: las áreas de trabajo en grande; cada línea se ilumina al pasar por el
+ * centro de la pantalla. Solo CSS: sin soporte (o con movimiento reducido) se ven
+ * todas encendidas. El tono apagado también cumple el contraste.
+ */
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    title: 'En qué trabajo',
+    items: ['Ciencia de datos', 'Análisis de datos', 'Pronóstico', 'Investigación aplicada'],
+  },
+  en: {
+    title: 'What I work on',
+    items: ['Data science', 'Data analysis', 'Forecasting', 'Applied research'],
+  },
+}[lang];
+---
+
+<section class="focus" aria-labelledby="focus-title">
+  <h2 id="focus-title" class="eyebrow">
+    {t.title}
+  </h2>
+  <ul>
+    {t.items.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .focus {
+    padding-block: var(--space-24);
+    text-align: center;
+  }
+  .focus h2 {
+    margin-top: 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    font-size: clamp(2rem, 0.8rem + 5.6vw, 6rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      li {
+        animation: light linear both;
+        animation-timeline: view();
+        animation-range: cover 25% cover 75%;
+      }
+    }
+  }
+  @keyframes light {
+    0%,
+    100% {
+      color: color-mix(in oklab, var(--muted) 85%, var(--bg));
+    }
+    40%,
+    60% {
+      color: var(--text);
+    }
+  }
+</style>

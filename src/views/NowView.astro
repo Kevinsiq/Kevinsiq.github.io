@@ -2,6 +2,7 @@
 /** Página Now: la entrada más reciente completa y el historial de versiones anteriores. */
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import ExampleNotice from '../components/ExampleNotice.astro';
 import { cui } from '../i18n/content-ui';
 import { otherLang, type Lang } from '../i18n/ui';
@@ -26,8 +27,8 @@ const Content = rendered?.Content;
   description={t.now.intro}
   alternate={routes.now[otherLang(lang)]}
 >
+  <PageHero title={t.now.title} lead={t.now.intro} />
   <article class="prose now">
-    <h1>{t.now.title}</h1>
     {latest && Content ? (
       <>
         {latest.data.example && <ExampleNotice lang={lang} />}
@@ -42,10 +43,7 @@ const Content = rendered?.Content;
         </div>
       </>
     ) : (
-      <>
-        <p class="lead">{t.now.intro}</p>
-        <p class="muted">{t.empty}</p>
-      </>
+      <p class="muted">{t.empty}</p>
     )}
 
     {older.length > 0 && (
@@ -67,9 +65,6 @@ const Content = rendered?.Content;
 </Base>
 
 <style>
-  .now {
-    padding-top: var(--space-16);
-  }
   .archive h2 {
     font-size: var(--step-1);
   }

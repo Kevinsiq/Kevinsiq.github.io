@@ -1,6 +1,7 @@
 ---
 /** Aviso de privacidad. El texto refleja si la analítica está activa o no. */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { analytics, person } from '../i18n/site';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 
@@ -23,8 +24,8 @@ const es = lang === 'es';
   }
   alternate={localizePath(es ? '/privacy/' : '/privacidad/', otherLang(lang))}
 >
+  <PageHero title={es ? 'Privacidad' : 'Privacy'} />
   <article class="prose">
-    <h1 class="page-head">{es ? 'Privacidad' : 'Privacy'}</h1>
     {es ? (
       <>
         <p class="lead">Este sitio no usa cookies ni te sigue entre páginas o sitios.</p>

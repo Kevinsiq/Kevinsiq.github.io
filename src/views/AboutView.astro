@@ -2,6 +2,7 @@
 /** Sobre mí: bio (colección paginas) y línea de tiempo sobria. */
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { education, experience } from '../data/cv';
 import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
 import { entryLang } from '../lib/content';
@@ -48,8 +49,8 @@ import { personLd } from '../lib/schema';
   alternate={localizePath(about.slug[otherLang(lang)], otherLang(lang))}
   jsonLd={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personLd(lang) }}
 >
+  <PageHero title={page.data.title} />
   <article class="prose about">
-    <h1>{page.data.title}</h1>
     <div class="prose-body">
       <Content />
     </div>
@@ -76,9 +77,6 @@ import { personLd } from '../lib/schema';
 </Base>
 
 <style>
-  .about {
-    padding-top: var(--space-16);
-  }
   .about h2 {
     font-size: var(--step-2);
   }

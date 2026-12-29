@@ -36,7 +36,7 @@ Sitio personal de Kevin Iza: Astro + MDX, estático, publicado en GitHub Pages (
 
 ## Diseño
 
-Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura (~68ch), y la paleta de Kobalytics en todo el sitio (dic 2026): noche `#08131f`, acero `#5f7f98`, niebla `#aebdc9` y hielo `#e8eff3`; modo claro con los tonos suaves y modo oscuro sobre azul noche, con un solo acento (`--accent`). IBM Plex Sans/Mono autoalojadas, sin llamadas externas. Anton, Bebas Neue y Playfair cursiva, más el logo (`src/components/KobalyticsLogo.astro`), solo en `/kobalytics/`. Tokens en `src/styles/tokens.css`; muestra viva en `/design/`.
+Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura (~68ch), y la paleta de Kobalytics en todo el sitio (dic 2026): noche `#08131f`, acero `#5f7f98`, niebla `#aebdc9` y hielo `#e8eff3`; modo claro con los tonos suaves y modo oscuro sobre azul noche, con un solo acento (`--accent`). IBM Plex Sans/Mono autoalojadas, sin llamadas externas. Anton, Bebas Neue y Playfair cursiva, más el logo (`src/components/KobalyticsLogo.astro`), solo en `/kobalytics/`. Las páginas internas usan `src/components/PageHero.astro`: el título grande sobre brillo azul de la portada. Tokens en `src/styles/tokens.css`; muestra viva en `/design/`.
 
 ## Mapa del código
 

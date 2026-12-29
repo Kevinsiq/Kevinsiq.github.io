@@ -5,6 +5,7 @@
  * Cada idioma busca solo en sus páginas.
  */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -48,8 +49,8 @@ const strings = JSON.stringify({
   alternate={localizePath(lang === 'es' ? '/search/' : '/buscar/', otherLang(lang))}
   searchable={false}
 >
+  <PageHero title={t.title} />
   <section class="prose search" data-strings={strings}>
-    <h1 class="page-head">{t.title}</h1>
     <form role="search" action="" method="get">
       <label for="q">{t.label}</label>
       <input id="q" name="q" type="search" placeholder={t.placeholder} autocomplete="off" />

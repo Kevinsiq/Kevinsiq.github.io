@@ -7,6 +7,9 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
+import HomeFocus from '../components/HomeFocus.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeTools from '../components/HomeTools.astro';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
 import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
@@ -134,6 +137,8 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     </div>
   </section>
 
+  <HomeFocus lang={lang} />
+
   {projectRows.length > 0 && (
     <section class="block" aria-labelledby="featured-title">
       <h2 id="featured-title">{t.featured}</h2>
@@ -143,6 +148,11 @@ const about = sections.find((s) => s.key === 'nav.about')!;
       </p>
     </section>
   )}
+
+  <div class="showcase">
+    <HomeTools lang={lang} />
+    <HomeServices lang={lang} />
+  </div>
 
   {postRows.length > 0 && (
     <section class="block" aria-labelledby="latest-title">
@@ -164,9 +174,6 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 <style>
   /* Prototipo: portada a todo el ancho con retrato recortado sobre un brillo
      azul (paleta de Kobalytics). Solo CSS: sin librerías ni imágenes extra. */
-  :global(body) {
-    overflow-x: clip;
-  }
   .stage {
     --glow-1: var(--brand-mist);
     --glow-2: var(--brand-steel);
@@ -175,6 +182,7 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     isolation: isolate;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
     margin-top: calc(-1 * var(--space-1));
     overflow: hidden;
     border-bottom: var(--border);
@@ -195,8 +203,6 @@ const about = sections.find((s) => s.key === 'nav.about')!;
       radial-gradient(11rem 7rem at 50% 14rem, var(--glow-2) 0%, transparent 75%);
   }
   .stage-inner {
-    width: min(100% - 2 * var(--space-6), var(--wide));
-    margin-inline: auto;
     display: grid;
     gap: var(--space-4);
   }
@@ -334,12 +340,15 @@ const about = sections.find((s) => s.key === 'nav.about')!;
       transform: translateY(12px);
     }
   }
+  .showcase {
+    margin-top: var(--space-16);
+  }
   .block {
     margin-top: var(--space-12);
   }
   .block h2 {
-    font-size: var(--step-2);
-    margin-bottom: var(--space-4);
+    font-size: var(--step-3);
+    margin-bottom: var(--space-6);
   }
   .note {
     border-left: 2px solid var(--accent);

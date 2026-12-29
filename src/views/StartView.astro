@@ -1,6 +1,7 @@
 ---
 /** "Empieza aquí": rutas de lectura según quién visita el sitio. Solo enlaces a contenido real. */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { person } from '../i18n/site';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { entryPath, routes } from '../lib/routes';
@@ -109,16 +110,14 @@ const paths = [
   )}
   alternate={localizePath(es ? '/start-here/' : '/empieza-aqui/', otherLang(lang))}
 >
-  <article class="prose">
-    <header class="page-head">
-      <h1>{L('Empieza aquí', 'Start here')}</h1>
-      <p class="lead">
-        {L(
-          'Soy ingeniero estadístico y trabajo con pronóstico, plataformas de datos y análisis para decidir. Según lo que buscas, estas son las mejores puertas de entrada.',
-          'I am a statistical engineer working on forecasting, data platforms and decision-oriented analysis. Depending on what you are looking for, these are the best ways in.',
-        )}
-      </p>
-    </header>
+  <PageHero
+    title={L('Empieza aquí', 'Start here')}
+    lead={L(
+      'Soy ingeniero estadístico y trabajo con pronóstico, plataformas de datos y análisis para decidir. Según lo que buscas, estas son las mejores puertas de entrada.',
+      'I am a statistical engineer working on forecasting, data platforms and decision-oriented analysis. Depending on what you are looking for, these are the best ways in.',
+    )}
+  />
+  <div>
     {paths.map((p) => (
       <section>
         <h2>{p.title}</h2>
@@ -126,7 +125,7 @@ const paths = [
           {p.items.map((i) => (
             <li>
               <a href={i.href}>{i.label}</a>
-              <span class="muted"> · {i.note}</span>
+              <span class="muted">{i.note}</span>
             </li>
           ))}
         </ul>
@@ -136,26 +135,42 @@ const paths = [
       {L('¿Prefieres hablar directamente? Escríbeme a ', 'Rather talk directly? Write to me at ')}
       <a href={`mailto:${person.email}`}>{person.email}</a>.
     </p>
-  </article>
+  </div>
 </Base>
 
 <style>
   section {
-    margin-top: var(--space-12);
+    display: grid;
+    gap: var(--space-2) var(--space-8);
+    padding-block: var(--space-8);
+    border-top: var(--border);
+  }
+  section:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
   h2 {
-    font-size: var(--step-1);
+    font-size: var(--step-2);
+    margin: 0;
   }
   .paths {
     list-style: none;
+    margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
   .paths a {
+    display: block;
+    font-size: var(--step-1);
     font-weight: 600;
   }
   .contact {
-    margin-top: var(--space-12);
+    margin-top: var(--space-8);
+  }
+  @media (min-width: 56rem) {
+    section {
+      grid-template-columns: 1fr 1.6fr;
+    }
   }
 </style>

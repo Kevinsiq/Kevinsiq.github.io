@@ -88,3 +88,11 @@ La página muestra siempre el más reciente; los anteriores quedan como historia
 ## ¿Gráficas, diagramas o imágenes?
 
 Los artículos en `.mdx` pueden usar las gráficas y diagramas del sitio (mira `src/content/blog/es/como-ordenar-una-ciudad-por-necesidad.mdx`). Si necesitas uno, o una imagen, pídelo en una sesión de trabajo con Claude: es más seguro que editarlo a mano.
+
+## Cambiar los precios de Kobalytics
+
+1. Abre [precios.json en modo edición](https://github.com/Kevinsiq/Kevinsiq.github.io/edit/main/src/data/precios.json) con tu cuenta de GitHub.
+2. Cambia solo el número. `null` (sin comillas) muestra «Precio por definir».
+3. Pulsa **Commit changes**. El sitio se actualiza en unos 10 minutos, en español e inglés.
+
+Si borras una coma o una comilla, las pruebas fallan y se queda publicada la versión anterior.
