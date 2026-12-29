@@ -117,22 +117,21 @@ export const education: Education[] = [
 export const skills: { group: Text; items: string[] }[] = [
   { group: { es: 'Lenguajes', en: 'Languages' }, items: ['Python', 'SQL', 'R', 'DAX'] },
   {
+    // Métodos y tipos de modelo. Las bibliotecas que los implementan van aparte.
     group: { es: 'Machine learning', en: 'Machine learning' },
     items: [
-      'aprendizaje supervisado y no supervisado|supervised and unsupervised learning',
-      'deep learning',
-      'series de tiempo|time series',
-      'scikit-learn',
-      'TensorFlow',
-      'XGBoost',
-      'LightGBM',
-      'N-BEATS',
+      'regresión|regression',
+      'clasificación|classification',
+      'clustering',
+      'gradient boosting',
+      'redes neuronales y deep learning|neural networks and deep learning',
     ],
   },
   {
     group: { es: 'Estadística', en: 'Statistics' },
     items: [
       'inferencia|inference',
+      'series de tiempo|time series',
       'diseño de experimentos|design of experiments',
       'bootstrap',
       'estadística espacial|spatial statistics',
@@ -140,29 +139,33 @@ export const skills: { group: Text; items: string[] }[] = [
     ],
   },
   {
+    group: { es: 'Bibliotecas de Python', en: 'Python libraries' },
+    items: ['pandas', 'Polars', 'scikit-learn', 'LightGBM', 'XGBoost', 'TensorFlow'],
+  },
+  {
     group: { es: 'Ingeniería de datos', en: 'Data engineering' },
     items: [
       'ETL/ELT',
       'arquitectura medallion|medallion architecture',
       'data warehousing',
-      'Parquet',
-      'automatización de pipelines|pipeline automation',
-      'SQL Server',
       'modelado dimensional|dimensional modeling',
-      'MongoDB (fundamentos)|MongoDB (fundamentals)',
+      'automatización de pipelines|pipeline automation',
+      'calidad de datos|data quality',
     ],
   },
   {
-    group: { es: 'Calidad y gobierno de datos', en: 'Data quality and governance' },
-    items: ['fundamentos|fundamentals'],
+    group: { es: 'Bases de datos y formatos', en: 'Databases and formats' },
+    items: ['SQL Server', 'MongoDB (fundamentos)|MongoDB (fundamentals)', 'Parquet'],
   },
   {
-    group: { es: 'BI y herramientas', en: 'BI and tools' },
+    group: { es: 'Análisis y BI', en: 'Analytics and BI' },
+    items: ['Power BI', 'Power Query', 'Excel'],
+  },
+  {
+    group: { es: 'Herramientas de desarrollo', en: 'Development tools' },
     items: [
-      'Power BI (DAX, Power Query)',
-      'Excel',
       'Git/GitHub',
-      'desarrollo asistido por LLM|LLM-assisted development',
+      'Claude Code (desarrollo asistido por LLM)|Claude Code (LLM-assisted development)',
     ],
   },
 ];
