@@ -11,6 +11,7 @@ import {
   hbarsHtml,
   lineChartSvg,
   pctAbs,
+  pctSigned,
   perdidasHtml,
   stackedBarsSvg,
   tableRowsHtml,
@@ -22,12 +23,12 @@ import {
 } from './lab-demo';
 
 export interface Panels {
+  insight: string;
   kpis: string;
   main: string;
   stack: string;
   bt: string;
   rows: string;
-  ppto: string;
   bloques: string;
   perdidas: string;
 }
@@ -37,20 +38,18 @@ const cycleColor = { 1: 'var(--series-1)', 2: 'var(--series-3)', 3: 'var(--serie
 export function renderPanels(lang: DemoLang, lotes: Lote[], f: Filter, a: Agg): Panels {
   const t = text[lang];
 
-  const kpi = (label: string, value: string, extra = '', cls = '') =>
-    `<div class="${cls}"><dt class="small muted">${extra}${label}</dt><dd>${value}</dd></div>`;
+  const kpi = (label: string, value: string, sub: string, cls = '') =>
+    `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd><dd class="sub">${sub}</dd></div>`;
+  const gap = a.pptoNext ? a.next / a.pptoNext - 1 : 0;
   const kpis = [
-    kpi(t.kpi.next, compact(lang, a.next), '', 'accent'),
-    ...ciclos.map((c) =>
-      kpi(
-        t.kpi.ciclo(c),
-        compact(lang, a.nextCiclo[c]),
-        `<span class="sq" style="--c:${cycleColor[c]}" aria-hidden="true"></span>`,
-      ),
-    ),
-    kpi(t.kpi.cumplimiento, pctAbs(lang, a.cumplimiento)),
-    kpi(t.kpi.alertas, `${a.alertas} / ${a.sel.length}`),
+    kpi(t.kpi.next, compact(lang, a.next), `${pctSigned(lang, gap)} ${t.kpi.nextSub}`, 'accent'),
+    kpi(t.kpi.error, pctAbs(lang, a.wapeCalibrada), t.kpi.errorSub(pctAbs(lang, a.wapeTeorica))),
+    kpi(t.kpi.cumplimiento, pctAbs(lang, a.cumplimiento), t.kpi.cumplimientoSub),
+    kpi(t.kpi.alertas, String(a.alertas), t.kpi.alertasSub(a.sel.length)),
   ].join('');
+  const insight = a.sel.length
+    ? t.insight(compact(lang, a.next), pctAbs(lang, Math.abs(gap)), gap < 0, a.alertas)
+    : t.empty;
 
   const realLine = Array.from({ length: WEEKS }, (_, i) => (i < HISTORY ? a.real[i]! : null));
   const projLine = a.calibrada.map((v, i) => (i >= HISTORY - 1 ? v : null));
@@ -78,9 +77,15 @@ export function renderPanels(lang: DemoLang, lotes: Lote[], f: Filter, a: Agg): 
     })),
   );
 
-  const btMax = Math.max(a.wapeTeorica, a.wapeCalibrada, 0.01);
+  const btMax = Math.max(a.wapeIngenua, a.wapeTeorica, a.wapeCalibrada, 0.01);
   const bt = hbarsHtml(
     [
+      {
+        label: t.ingenua,
+        value: a.wapeIngenua,
+        text: pctAbs(lang, a.wapeIngenua),
+        tip: `${t.ingenua}: WAPE ${pctAbs(lang, a.wapeIngenua)}`,
+      },
       {
         label: t.teorica,
         value: a.wapeTeorica,
@@ -96,15 +101,6 @@ export function renderPanels(lang: DemoLang, lotes: Lote[], f: Filter, a: Agg): 
     ],
     { max: btMax * 1.1 },
   );
-
-  const ppto = lineChartSvg(lang, {
-    label: `${t.pptoTitle}. ${t.pptoDesc}`,
-    weeks: HISTORY,
-    series: [
-      { key: t.real, values: a.real, color: 'var(--series-1)' },
-      { key: t.ppto, values: a.presupuesto.slice(0, HISTORY), color: 'var(--muted)', dash: '1 4' },
-    ],
-  });
 
   const cb = cumplimientoPorBloque(lotes, f);
   const bloques = hbarsHtml(
@@ -125,12 +121,12 @@ export function renderPanels(lang: DemoLang, lotes: Lote[], f: Filter, a: Agg): 
   ]);
 
   return {
+    insight,
     kpis,
     main,
     stack,
     bt,
     rows: tableRowsHtml(lang, a.sel),
-    ppto,
     bloques,
     perdidas,
   };

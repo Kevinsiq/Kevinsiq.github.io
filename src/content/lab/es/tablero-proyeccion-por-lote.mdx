@@ -15,7 +15,7 @@ import Flow from '../../../components/Flow.astro';
 
 <ProductionDemo lang="es" />
 
-Prueba los filtros de sede, bloque y línea: cambian los indicadores, las gráficas y la tabla. Pasa el cursor por las gráficas para ver cada semana y cambia de pestaña como en un tablero de Power BI.
+Prueba los filtros de sede, bloque y línea: cambian los indicadores, las gráficas y la tabla. Pasa el cursor por las gráficas para ver cada semana.
 
 ## El problema
 
@@ -37,15 +37,16 @@ En un cultivo, cada lote se siembra en una fecha distinta y produce en **ciclos*
 - Cada línea tiene una **curva teórica por ciclo** (1, 2 y 3): cuándo empieza a producir, cuándo llega al pico y qué tan rápido cae.
 - La **calibración** compara cada lote con su curva y ajusta dos números: un **desfase** (si va semanas adelantado o atrasado) y un **factor de escala** (si rinde más o menos de lo esperado). Si un lote tiene menos de 6 semanas en producción, usa el factor típico de su línea (fuente "donante").
 - Cada lote recibe un **nivel de confianza** y una **alerta** si su ajuste se aleja mucho de lo normal o si casi no tiene historia.
-- Para medir el error sin hacer trampa, el modelo se calibra **sin las últimas 8 semanas** y luego se compara con lo real (backtest). El tablero muestra el error (**WAPE**) de la curva teórica frente a la calibrada.
+- Para medir el error sin hacer trampa, el modelo se calibra **sin las últimas 8 semanas** y luego se compara con lo real (backtest). El tablero muestra el error (**WAPE**) de tres métodos: repetir el último valor conocido, la curva teórica y la curva calibrada. Un modelo solo vale la pena si le gana al método más simple.
 - La **banda** alrededor de la proyección es aproximada (80 %) y crece con el horizonte.
 
 ## Qué muestra el tablero
 
-- **Resumen:** producción de las próximas 12 semanas, separada por ciclo; cumplimiento frente al presupuesto y lotes en alerta. Gráfica semanal con lo real, la proyección y el presupuesto.
-- **Calibración por lote:** el error antes y después de calibrar, y una tabla con el desfase, el factor, la fuente, la confianza y el estado de cada lote.
-- **Real vs. presupuesto:** la comparación semanal y el cumplimiento de cada bloque.
-- **Pérdidas:** plantas dadas de baja por causa y línea.
+- **Conclusión en una frase** y cuatro indicadores: proyección a 12 semanas, error del modelo, cumplimiento y lotes por revisar.
+- **Producción semanal:** lo real, la proyección con su banda y el presupuesto.
+- **Error por método:** el modelo frente a dos referencias más simples.
+- **Cumplimiento por bloque, proyección por ciclo y pérdidas por causa.**
+- **Detalle por lote:** desfase, factor, fuente, confianza y estado de cada lote.
 
 Los mismos datos se pueden descargar en CSV (al pie del tablero) para armar el reporte en Power BI o en Excel.
 

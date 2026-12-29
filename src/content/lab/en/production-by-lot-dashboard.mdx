@@ -15,7 +15,7 @@ import Flow from '../../../components/Flow.astro';
 
 <ProductionDemo lang="en" />
 
-Try the site, block and line filters: the indicators, charts and table all update. Hover over the charts to see each week, and switch tabs as you would in a Power BI report.
+Try the site, block and line filters: the indicators, charts and table all update. Hover over the charts to see each week.
 
 ## The problem
 
@@ -37,15 +37,16 @@ In a crop, each lot is planted on a different date and produces in **cycles**: a
 - Each line has a **theoretical curve per cycle** (1, 2 and 3): when it starts producing, when it peaks and how fast it declines.
 - **Calibration** compares each lot with its curve and fits two numbers: a **lag** (whether it runs weeks early or late) and a **scale factor** (whether it yields more or less than expected). Lots with fewer than 6 producing weeks use the typical factor of their line ("donor" source).
 - Each lot gets a **confidence level** and a **flag** when its fit is far from normal or it has almost no history.
-- To measure the error honestly, the model is calibrated **without the last 8 weeks** and then compared with actuals (backtest). The dashboard shows the error (**WAPE**) of the theoretical curve versus the calibrated one.
+- To measure the error honestly, the model is calibrated **without the last 8 weeks** and then compared with actuals (backtest). The dashboard shows the error (**WAPE**) of three methods: repeating the last known value, the theoretical curve and the calibrated curve. A model is only worth it if it beats the simplest method.
 - The **band** around the projection is approximate (80%) and widens with the horizon.
 
 ## What the dashboard shows
 
-- **Overview:** production for the next 12 weeks, split by cycle; attainment against budget and flagged lots. A weekly chart with actuals, projection and budget.
-- **Lot calibration:** the error before and after calibrating, and a table with each lot's lag, factor, source, confidence and status.
-- **Actual vs. budget:** the weekly comparison and each block's attainment.
-- **Losses:** plants written off by cause and line.
+- **A one-sentence takeaway** and four indicators: 12-week projection, model error, attainment and lots to review.
+- **Weekly production:** actuals, the projection with its band, and the budget.
+- **Error by method:** the model against two simpler references.
+- **Attainment by block, projection by cycle and losses by cause.**
+- **Detail by lot:** lag, factor, source, confidence and status of each lot.
 
 The same data can be downloaded as CSV (at the bottom of the dashboard) to build the report in Power BI or Excel.
 

@@ -353,18 +353,20 @@ export function aggregate(lotes: Lote[], f: Filter) {
   // Backtest en las últimas BACKTEST semanas observadas, medido lote por lote
   // (el error de cada lote cuenta, aunque al sumar se compensen).
   const from = HISTORY - BACKTEST;
-  const btErr = (k: 'btTeorica' | 'btCalibrada') => {
+  const btErr = (pred: (l: Lote, w: number) => number) => {
     let err = 0;
     let tot = 0;
     for (const l of sel.filter((x) => x.btPropio))
       for (let w = from; w < HISTORY; w++) {
-        err += Math.abs(l.real[w]! - l[k][w]!);
+        err += Math.abs(l.real[w]! - pred(l, w));
         tot += l.real[w]!;
       }
     return tot ? err / tot : 0;
   };
-  const wapeTeorica = btErr('btTeorica');
-  const wapeCalibrada = btErr('btCalibrada');
+  // Referencia mínima: repetir la última semana conocida antes del backtest.
+  const wapeIngenua = btErr((l) => l.real[from - 1]!);
+  const wapeTeorica = btErr((l, w) => l.btTeorica[w]!);
+  const wapeCalibrada = btErr((l, w) => l.btCalibrada[w]!);
   // Error del total (para la banda): aquí sí se compensan los lotes.
   const totalErr = wape(real.slice(from), sumOf('btCalibrada').slice(from, HISTORY));
 
@@ -398,6 +400,8 @@ export function aggregate(lotes: Lote[], f: Filter) {
     cumplimiento: pptoHist ? realTotal / pptoHist : 0,
     primera: realTotal ? total(primera) / realTotal : 0,
     alertas: sel.filter((l) => l.alerta).length,
+    pptoNext: total(presupuesto.slice(HISTORY)),
+    wapeIngenua,
     wapeTeorica,
     wapeCalibrada,
   };
@@ -546,20 +550,21 @@ export const text = {
     sedes: { norte: 'Norte', centro: 'Centro', sur: 'Sur' },
     lineaLabel: (l: string) => `Línea ${l}`,
     cicloLabel: (c: number) => `Ciclo ${c}`,
-    tabs: {
-      resumen: 'Resumen',
-      calibracion: 'Calibración por lote',
-      presupuesto: 'Real vs. presupuesto',
-      perdidas: 'Pérdidas',
-    },
     kpi: {
       next: `Próximas ${HORIZON} semanas`,
-      ciclo: (c: number) => `Ciclo ${c}`,
-      cumplimiento: 'Cumplimiento vs. presupuesto',
-      alertas: 'Lotes en alerta',
-      primera: 'Primera calidad',
-      last4: 'Real, últimas 4 semanas',
+      error: 'Error del modelo (WAPE)',
+      cumplimiento: 'Cumplimiento a la fecha',
+      alertas: 'Lotes por revisar',
+      nextSub: 'frente al presupuesto',
+      errorSub: (v: string) => `curva teórica: ${v}`,
+      cumplimientoSub: 'real / presupuesto',
+      alertasSub: (n: number) => `de ${n} lotes`,
     },
+    insight: (units: string, gap: string, below: boolean, flagged: number) =>
+      `Se proyectan ${units} unidades en las próximas ${HORIZON} semanas, ${gap} por ${below ? 'debajo' : 'encima'} del presupuesto. ${flagged === 1 ? 'Hay 1 lote por revisar' : `Hay ${flagged} lotes por revisar`}.`,
+    ingenua: 'Último valor',
+    btDesc: `Menos es mejor. Calibrado sin las últimas ${BACKTEST} semanas.`,
+    tableTitle: 'Detalle por lote',
     chartTitle: 'Producción semanal: real, proyectada y presupuesto',
     chartDesc: `Unidades por semana. Línea continua: real. Discontinua: proyección calibrada con su banda aproximada del 80 %. Punteada: presupuesto.`,
     real: 'Real',
@@ -594,8 +599,6 @@ export const text = {
     ok: 'OK',
     revisar: 'Revisar',
     vegetativo: 'Vegetativo',
-    pptoTitle: 'Real vs. presupuesto por semana',
-    pptoDesc: 'Unidades por semana en el periodo observado.',
     bloqueTitle: 'Cumplimiento por bloque',
     bloqueDesc: 'Real acumulado dividido entre el presupuesto acumulado. La línea marca el 100 %.',
     perdidasTitle: 'Plantas perdidas por causa',
@@ -619,20 +622,21 @@ export const text = {
     sedes: { norte: 'North', centro: 'Center', sur: 'South' },
     lineaLabel: (l: string) => `Line ${l}`,
     cicloLabel: (c: number) => `Cycle ${c}`,
-    tabs: {
-      resumen: 'Overview',
-      calibracion: 'Lot calibration',
-      presupuesto: 'Actual vs. budget',
-      perdidas: 'Losses',
-    },
     kpi: {
       next: `Next ${HORIZON} weeks`,
-      ciclo: (c: number) => `Cycle ${c}`,
-      cumplimiento: 'Attainment vs. budget',
-      alertas: 'Lots flagged',
-      primera: 'First grade',
-      last4: 'Actual, last 4 weeks',
+      error: 'Model error (WAPE)',
+      cumplimiento: 'Attainment to date',
+      alertas: 'Lots to review',
+      nextSub: 'vs. budget',
+      errorSub: (v: string) => `theoretical curve: ${v}`,
+      cumplimientoSub: 'actual / budget',
+      alertasSub: (n: number) => `of ${n} lots`,
     },
+    insight: (units: string, gap: string, below: boolean, flagged: number) =>
+      `${units} units are projected over the next ${HORIZON} weeks, ${gap} ${below ? 'below' : 'above'} budget. ${flagged === 1 ? '1 lot needs review' : `${flagged} lots need review`}.`,
+    ingenua: 'Last value',
+    btDesc: `Lower is better. Calibrated without the last ${BACKTEST} weeks.`,
+    tableTitle: 'Detail by lot',
     chartTitle: 'Weekly production: actual, projected and budget',
     chartDesc: `Units per week. Solid line: actual. Dashed: calibrated projection with its approximate 80% band. Dotted: budget.`,
     real: 'Actual',
@@ -667,8 +671,6 @@ export const text = {
     ok: 'OK',
     revisar: 'Review',
     vegetativo: 'Vegetative',
-    pptoTitle: 'Actual vs. budget by week',
-    pptoDesc: 'Units per week over the observed period.',
     bloqueTitle: 'Attainment by block',
     bloqueDesc: 'Cumulative actual divided by cumulative budget. The line marks 100%.',
     perdidasTitle: 'Plants lost by cause',
@@ -691,7 +693,7 @@ export const fmt = (lang: DemoLang, v: number, digits = 0) =>
     minimumFractionDigits: digits,
   }).format(v);
 export const pctAbs = (lang: DemoLang, v: number, digits = 1) =>
-  `${fmt(lang, v * 100, digits)}${lang === 'es' ? ' %' : '%'}`;
+  `${fmt(lang, v * 100, digits)}${lang === 'es' ? '\u00a0%' : '%'}`;
 export const pctSigned = (lang: DemoLang, v: number) => `${v > 0 ? '+' : ''}${pctAbs(lang, v)}`;
 /** Número compacto para ejes y tarjetas: 12 300 → 12,3 mil / 12.3k. */
 export function compact(lang: DemoLang, v: number) {
