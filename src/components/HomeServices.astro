@@ -1,0 +1,312 @@
+---
+/**
+ * Portada: el catálogo de Kobalytics en una tarjeta de vidrio con pestañas, sobre un
+ * amanecer azul hecho solo con CSS. Los servicios y precios salen de
+ * src/data/kobalytics.ts y src/data/precios.json (R1).
+ */
+import { catalog, priceLabel } from '../data/kobalytics';
+import { localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    title: 'Servicios',
+    intro:
+      'Kobalytics es mi consultoría: análisis de datos, tableros, pronósticos y clases, con el mismo cuidado que pongo en mis proyectos.',
+    tabs: { negocios: 'Para negocios', estudiantes: 'Para estudiantes' },
+    lead: {
+      negocios: 'Datos que se convierten en decisiones',
+      estudiantes: 'Estadística que se entiende',
+    },
+    includes: 'Incluye',
+    cta: 'Cotizar',
+    more: 'Ver detalles',
+    note: 'Cada trabajo se cotiza según tu caso. Detalles y casos en Kobalytics.',
+  },
+  en: {
+    title: 'Services',
+    intro:
+      'Kobalytics is my consultancy: data analysis, dashboards, forecasting and lessons, with the same care I put into my projects.',
+    tabs: { negocios: 'For businesses', estudiantes: 'For students' },
+    lead: {
+      negocios: 'Data that turns into decisions',
+      estudiantes: 'Statistics that make sense',
+    },
+    includes: 'Includes',
+    cta: 'Get a quote',
+    more: 'See details',
+    note: 'Every job is quoted for your case. Details and cases on Kobalytics.',
+  },
+}[lang];
+
+const groups = (['negocios', 'estudiantes'] as const).map((key) => {
+  const items = catalog[lang][key];
+  // Si algún servicio ya tiene precio, se muestra el menor «desde»; si no, «por definir».
+  const priced = items.filter((i) => i.price !== null).sort((a, b) => a.price! - b.price!);
+  return { key, items, price: priceLabel(priced[0] ?? items[0]!, lang) };
+});
+const kobaHref = localizePath('/kobalytics/', lang);
+---
+
+<section class="pricing" aria-labelledby="services-title">
+  <div class="pricing-inner">
+    <h2 id="services-title" class="pricing-title">
+      {t.title}
+    </h2>
+    <p class="pricing-intro">{t.intro}</p>
+
+    <div class="tabs" role="radiogroup" aria-label={t.title}>
+      {groups.map((g, i) => (
+        <>
+          <input
+            class="tab-input"
+            type="radio"
+            name={`plan-${lang}`}
+            id={`plan-${lang}-${g.key}`}
+            value={g.key}
+            checked={i === 0}
+          />
+          <label class="tab" for={`plan-${lang}-${g.key}`}>
+            {t.tabs[g.key]}
+          </label>
+        </>
+      ))}
+
+      {groups.map((g) => (
+        <div class={`card card-${g.key}`}>
+          <div class="card-main">
+            <p class="card-kicker">{t.tabs[g.key]}</p>
+            <p class="card-lead">{t.lead[g.key]}</p>
+            <p class="card-price">{g.price}</p>
+            <div class="card-actions">
+              <a class="pill pill-solid" href={kobaHref}>
+                {t.cta}
+              </a>
+              <a class="pill" href={kobaHref}>
+                {t.more}
+              </a>
+            </div>
+          </div>
+          <div class="card-list">
+            <p class="card-kicker">{t.includes}</p>
+            <ul>
+              {g.items.map((item) => (
+                <li>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="9" />
+                    <path d="M6 10.5l2.6 2.5L14 7.5" />
+                  </svg>
+                  <span>
+                    <strong>{item.title}.</strong> {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="pricing-note">{t.note}</p>
+  </div>
+</section>
+
+<style>
+  /* Catálogo sobre el amanecer */
+  .pricing {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    /* Amanecer hecho con degradados: cielo, sol, horizonte y reflejos en el agua. */
+    background-color: #08131f;
+    background:
+      radial-gradient(
+        circle at 32% 54%,
+        #f4f9fc 0,
+        #c9dbe7 2.5%,
+        rgb(143 179 205 / 0.55) 7%,
+        transparent 22%
+      ),
+      repeating-linear-gradient(to bottom, transparent 0 7px, rgb(174 189 201 / 0.07) 7px 9px),
+      linear-gradient(
+        to bottom,
+        #08131f 0%,
+        #13263a 22%,
+        #36506a 42%,
+        #7f9db3 53%,
+        #aebdc9 55%,
+        #2a4359 58%,
+        #0f2233 75%,
+        #08131f 100%
+      );
+    background-size:
+      100% 100%,
+      100% 45%,
+      100% 100%;
+    background-position:
+      0 0,
+      0 100%,
+      0 0;
+    background-repeat: no-repeat;
+    color: #e8eff3;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+  }
+  .pricing-inner {
+    padding-block: var(--space-24);
+  }
+  .pricing-title {
+    margin: 0 0 var(--space-4);
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .pricing-intro {
+    max-width: 40rem;
+    color: #d3dee6;
+    margin-bottom: var(--space-8);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tab-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab {
+    cursor: pointer;
+    padding: var(--space-2) var(--space-4);
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(8 19 31 / 0.5);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #e8eff3;
+  }
+  .tab-input:checked + .tab {
+    background: #e8eff3;
+    color: #08131f;
+    border-color: #e8eff3;
+  }
+  .tab-input:focus-visible + .tab {
+    outline: 2px solid #c9dbe7;
+    outline-offset: 3px;
+  }
+  .card {
+    flex-basis: 100%;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    border-radius: 18px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(8 19 31 / 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  }
+  .tabs:has(#plan-es-negocios:checked) .card-negocios,
+  .tabs:has(#plan-en-negocios:checked) .card-negocios,
+  .tabs:has(#plan-es-estudiantes:checked) .card-estudiantes,
+  .tabs:has(#plan-en-estudiantes:checked) .card-estudiantes {
+    display: grid;
+  }
+  @media (min-width: 56rem) {
+    .card {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-12);
+    }
+  }
+  .card-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #c3d0da;
+    margin-bottom: var(--space-3);
+  }
+  .card-lead {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .card-price {
+    font-family: var(--font-mono);
+    color: #aecbe0;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-6);
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #e8eff3;
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .pill-solid {
+    background: #e8eff3;
+    color: #08131f;
+    border-color: #e8eff3;
+  }
+  .pill:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .pill-solid:hover {
+    background: #aecbe0;
+    border-color: #aecbe0;
+  }
+  .card-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .card-list li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-3);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: #d3dee6;
+  }
+  .card-list strong {
+    color: #fff;
+  }
+  .card-list svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    fill: none;
+    stroke: #aecbe0;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pricing-note {
+    margin-top: var(--space-6);
+    font-size: var(--step--1);
+    color: #c3d0da;
+  }
+</style>

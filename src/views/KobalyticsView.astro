@@ -9,8 +9,7 @@ import '@fontsource/playfair-display/latin-400-italic.css';
 import Base from '../layouts/Base.astro';
 import KobalyticsLogo from '../components/KobalyticsLogo.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
-import { catalog, priceLabel, socials, whatsapp, type SocialKind } from '../data/kobalytics';
-import { person } from '../i18n/site';
+import { catalog, email, priceLabel, socials, whatsapp, type SocialKind } from '../data/kobalytics';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
 import { projectLinks } from '../lib/project-links';
@@ -157,7 +156,7 @@ const caseRows: Row[] = cases.map((p) => ({
   links: projectLinks(p.data, lang),
 }));
 const prices = catalog[lang];
-const mail = (subject: string) => `mailto:${person.email}?subject=${encodeURIComponent(subject)}`;
+const mail = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 const wa = whatsapp
   ? `https://wa.me/${whatsapp}?text=${encodeURIComponent('Hola, vengo de la web de Kobalytics.')}`
   : '';
@@ -344,7 +343,7 @@ const demoRows: Row[] = demos.map((d) => ({
         </a>
       )}
     </p>
-    <p class="small muted">{person.email}</p>
+    <p class="small muted">{email}</p>
   </section>
 </Base>
 
@@ -353,6 +352,7 @@ const demoRows: Row[] = demos.map((d) => ({
   .brand {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
     background:
       radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 0 / 24px 24px,
       var(--surface);
@@ -362,8 +362,6 @@ const demoRows: Row[] = demos.map((d) => ({
     overflow-x: clip;
   }
   .brand-inner {
-    width: min(100% - 2 * var(--space-6), var(--wide));
-    margin-inline: auto;
     padding-block: var(--space-12);
   }
   .brand-eyebrow {

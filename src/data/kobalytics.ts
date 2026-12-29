@@ -1,11 +1,18 @@
 /**
  * Datos de Kobalytics que Kevin edita: redes, contacto y catálogo de precios.
  *
- * Precios: `price` es el número en dólares (USD) o `null` mientras no esté definido.
+ * Los precios se cambian en `src/data/precios.json`: el número en dólares (USD),
+ * o `null` mientras no esté definido. Valen para español e inglés.
  * Con `null` la página muestra «Precio por definir» y un botón para cotizar.
  * Regla R1: no inventes precios; solo Kevin los fija.
  */
 import type { Lang } from '../i18n/ui';
+import data from './precios.json';
+
+const precios: Record<keyof typeof data, number | null> = data;
+
+/** Correo de la marca, solo en /kobalytics/. */
+export const email = 'kobalytics@gmail.com';
 
 export const socials = [
   {
@@ -54,42 +61,42 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       {
         title: 'Tablero en Power BI',
         text: 'Un tablero con tus indicadores principales, conectado a tus datos (Excel, base de datos o sistema) y con guía de uso.',
-        price: null,
+        price: precios.tablero,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Reportes automáticos',
         text: 'Reportes que hoy armas a mano, convertidos en un proceso que se actualiza solo.',
-        price: null,
+        price: precios.reportes,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Pronóstico de ventas, producción o inventario',
         text: 'Un modelo que anticipa lo que viene, con su margen de error y una revisión de resultados contigo.',
-        price: null,
+        price: precios.pronostico,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Página web',
         text: 'Sitio rápido y fácil de actualizar, como la web del club Rumiñahui S.C.',
-        price: null,
+        price: precios.web,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Sistema a medida (ERP pequeño)',
         text: 'Ventas, clientes e inventario en un solo lugar, pensado para tu negocio.',
-        price: null,
+        price: precios.sistema,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Soporte y mejoras',
         text: 'Ajustes, nuevos indicadores y acompañamiento después de la entrega.',
-        price: null,
+        price: precios.soporte,
         unit: 'mes',
       },
     ],
@@ -97,26 +104,28 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       {
         title: 'Revisión de tesis',
         text: 'Reviso el análisis estadístico y la metodología de tu tesis, y te devuelvo observaciones claras para corregir.',
-        price: null,
+        price: precios.tesis,
         from: true,
         unit: 'documento',
       },
       {
         title: 'Clases de estadística',
         text: 'Clases particulares de estadística y probabilidad, desde lo básico hasta modelos, a tu ritmo.',
-        price: null,
+        price: precios.clases_estadistica,
+        from: true,
         unit: 'hora',
       },
       {
         title: 'Clases de análisis de datos',
         text: 'Python, R, SQL o Power BI aplicados a tus propios datos o a los de tu curso.',
-        price: null,
+        price: precios.clases_datos,
+        from: true,
         unit: 'hora',
       },
       {
         title: 'Clases de matemáticas y física',
         text: 'Refuerzo para colegio y primeros semestres de universidad.',
-        price: null,
+        price: precios.clases_matematicas,
         unit: 'hora',
       },
     ],
@@ -126,42 +135,42 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       {
         title: 'Power BI dashboard',
         text: 'A dashboard with your key indicators, connected to your data (Excel, a database or a system), with a user guide.',
-        price: null,
+        price: precios.tablero,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Automated reporting',
         text: 'The reports you build by hand today, turned into a process that refreshes itself.',
-        price: null,
+        price: precios.reportes,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Sales, production or inventory forecasting',
         text: 'A model that anticipates what comes next, with its error margin and a results review with you.',
-        price: null,
+        price: precios.pronostico,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Website',
         text: 'A fast site that is easy to update, like the Rumiñahui S.C. club website.',
-        price: null,
+        price: precios.web,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Custom system (small ERP)',
         text: 'Sales, customers and inventory in one place, built for your business.',
-        price: null,
+        price: precios.sistema,
         from: true,
         unit: 'proyecto',
       },
       {
         title: 'Support and improvements',
         text: 'Adjustments, new indicators and follow-up after delivery.',
-        price: null,
+        price: precios.soporte,
         unit: 'mes',
       },
     ],
@@ -169,26 +178,28 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       {
         title: 'Thesis review',
         text: 'I review the statistical analysis and methodology of your thesis and return clear notes for you to fix.',
-        price: null,
+        price: precios.tesis,
         from: true,
         unit: 'documento',
       },
       {
         title: 'Statistics lessons',
         text: 'One-to-one lessons in statistics and probability, from the basics to models, at your pace.',
-        price: null,
+        price: precios.clases_estadistica,
+        from: true,
         unit: 'hora',
       },
       {
         title: 'Data analysis lessons',
         text: 'Python, R, SQL or Power BI applied to your own data or your course data.',
-        price: null,
+        price: precios.clases_datos,
+        from: true,
         unit: 'hora',
       },
       {
         title: 'Math and physics lessons',
         text: 'Support for high school and the first university semesters.',
-        price: null,
+        price: precios.clases_matematicas,
         unit: 'hora',
       },
     ],
