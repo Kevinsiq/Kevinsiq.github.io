@@ -19,3 +19,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.log
+
+# Datos del proyecto de Databricks: se generan con preparar_datos.py
+pronostico-demanda-databricks/datos_para_subir/
+*.csv.gz
