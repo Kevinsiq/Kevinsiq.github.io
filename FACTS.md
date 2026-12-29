@@ -22,7 +22,7 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 ## Experiencia
 
 - **Analista de Planificación** (Planning Analyst) en una empresa agroindustrial, desde ago 2025. Nombre NO público.
-- **Data Analyst** en un gobierno municipal, abr–ago 2024. Decisión (dic 2026): el nombre de la entidad **no** se publica.
+- **Data Analyst (prácticas)** en un gobierno municipal, abr–ago 2024. Decisión (dic 2026): el nombre de la entidad **no** se publica.
 - **Docente de matemáticas y física**, ago 2022 – ago 2025.
 
 ## Habilidades (sí)

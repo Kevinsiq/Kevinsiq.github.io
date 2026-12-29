@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /design/
+Disallow: /admin/
 
 Sitemap: https://kevinsiq.github.io/sitemap-index.xml

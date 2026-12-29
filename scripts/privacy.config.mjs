@@ -22,6 +22,8 @@ export default {
     'package-lock.json',
     // Índice de búsqueda comprimido; su contenido sale del HTML, que sí se revisa.
     'dist/pagefind/',
+    // Librería del panel /admin/ (terceros). Solo recibe módulos de node_modules (astro.config.mjs).
+    'dist/_panel/',
   ],
 
   /** Extensiones binarias que no se leen como texto. */
