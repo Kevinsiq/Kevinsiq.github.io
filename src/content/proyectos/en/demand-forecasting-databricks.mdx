@@ -1,0 +1,69 @@
+---
+title: Demand forecasting with Spark and Databricks
+summary: A pipeline on one million real sales records that cleans the data, forecasts demand for 200 products four weeks ahead and shows it in a dashboard.
+translationKey: pronostico-demanda-databricks
+maturity: demostrado
+domain: pronostico
+origin: personal
+role: Author
+period: '2026'
+year: 2026
+stack: [Databricks, Apache Spark, SQL, Python, scikit-learn]
+featured: true
+repo: https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-demanda-databricks
+metrics:
+  - { label: 'Rows processed', value: '1,067,371' }
+  - { label: 'Model error (WAPE)', value: '54.9%', note: 'best simple method: 61.2%' }
+  - { label: 'Error reduction', value: '≈ 10%', note: 'versus the best simple method' }
+  - { label: 'Coverage of the 80% range', value: '77.0%' }
+tags: [time series, forecasting, data engineering, Databricks]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+A personal project with public data. It runs end to end on Databricks Free Edition, and the code is open.
+
+## Problem
+
+How many units of each product will sell in each of the next four weeks? With that answer, a store decides how much to buy.
+
+## Data
+
+Sales from a British online store between 2009 and 2011: *Online Retail II*, from the UCI repository (Chen, 2019, CC BY 4.0 license).
+
+## Method
+
+<Flow
+  title="From the original file to the dashboard"
+  steps={[
+    { title: 'Bronze', detail: 'original data' },
+    { title: 'Silver', detail: 'cleaning' },
+    { title: 'Gold', detail: 'weekly demand' },
+    { title: 'Model' },
+    { title: 'Dashboard' },
+  ]}
+/>
+
+- **Logged cleaning.** Each rule records how many rows it removes. Of 1,067,371 rows, 1,000,518 remain. The original file repeated 22,523 rows from December 2010.
+- **Model.** Gradient boosting on each product's past sales.
+- **Testing over time.** The past is simulated six times: at each cutoff, the model only sees earlier data and forecasts the next four weeks.
+- **No data leakage.** Products are chosen only with sales before the first cutoff.
+
+## Result
+
+| Method                       | Error (WAPE) | Bias   |
+| ---------------------------- | ------------ | ------ |
+| **Model per product**        | **54.9%**    | −24.3% |
+| Model for the total          | 60.1%        | +2.1%  |
+| 4-week average               | 61.2%        | −5.1%  |
+| Last value                   | 77.6%        | +2.7%  |
+| Same period of previous year | 93.1%        | +28.7% |
+
+The model per product beats the best simple method at all six cutoffs. It falls short when all products are added up, so there is a second version for planning total volume.
+
+## Limits
+
+- Error is still high: many wholesale buyers place large, irregular orders.
+- The data comes from a single company and is more than a decade old.
+- Demand is what was sold. Stockouts are unknown.
+- There is no information on promotions or future prices.

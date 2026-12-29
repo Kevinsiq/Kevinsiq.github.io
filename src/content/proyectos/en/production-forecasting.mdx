@@ -1,6 +1,6 @@
 ---
 title: Production forecasting system
-summary: Production forecasts by product line and site for an agribusiness company's planning team, using supervised regression and N-BEATS.
+summary: Production forecasts by product line and site for an agribusiness company's planning team, using time series and machine learning.
 translationKey: pronostico-produccion
 maturity: demostrado
 domain: pronostico
@@ -8,13 +8,11 @@ origin: trabajo
 syntheticData: true
 metricsApproved: true
 metrics:
-  - { label: 'Forecast error (WAPE)', value: '≈ 10%', note: 'rounded' }
-  - { label: 'Bias', value: '≈ 2%', note: 'rounded' }
   - { label: 'Scope', value: 'Several lines, more than 10 sites' }
 role: Planning analyst
 period: 2025–2026
 year: 2026
-stack: [Python, supervised regression, N-BEATS]
+stack: [Python, time series, machine learning]
 featured: true
 links:
   - {
@@ -22,14 +20,14 @@ links:
       href: /en/lab/production-by-lot-dashboard/,
       label: 'View sample dashboard (synthetic data)',
     }
-tags: [time series, forecasting, deep learning]
+tags: [time series, forecasting, machine learning]
 ---
 
 import LineChart from '../../../components/LineChart.astro';
 import { syntheticForecast } from '../../../lib/synthetic';
 export const d = syntheticForecast();
 
-A project from my current job. The company and its data are confidential: this page describes the approach, the chart uses synthetic data and figures are rounded.
+A project from my current job. The company and its data are confidential: this page describes the approach and the chart uses synthetic data.
 
 ## Problem
 
@@ -53,11 +51,11 @@ Production history by line and site. To show it here I replaced it with a synthe
 
 ## Method
 
-The system uses two approaches: supervised regression and N-BEATS, a neural network designed for time series. Models are evaluated with forecast error (WAPE) and bias, which tells whether the model tends to under- or over-forecast.
+The system combines time series and machine learning models. Models are evaluated with forecast error (WAPE) and bias, which tells whether the model tends to under- or over-forecast.
 
 ## Result
 
-The system is running and delivers forecasts by line and site. Forecast error (WAPE) is around 10% and bias is close to 2%. Figures are rounded; exact values belong to the company.
+The system is running and delivers forecasts by line and site. Error figures belong to the company and are not published.
 
 ## Limits
 

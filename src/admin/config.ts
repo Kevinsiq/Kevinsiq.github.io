@@ -41,7 +41,7 @@ const points = (name: string, label: string) =>
 
 const cv = [
   both('headline', 'Título bajo tu nombre'),
-  both('goal', 'Objetivo'),
+  both('summary', 'Perfil profesional (CV y portada)'),
   both('location', 'Ubicación'),
   list(
     'experience',
@@ -84,7 +84,7 @@ const cv = [
     ],
     '{{group.es}}',
   ),
-  { name: 'learning', label: 'Aprendiendo', widget: 'list', field: text('item', 'Tema') },
+  { name: 'learning', label: 'En formación', widget: 'list', field: text('item', 'Tema') },
   list(
     'certifications',
     'Certificaciones',

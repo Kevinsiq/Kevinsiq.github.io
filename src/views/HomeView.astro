@@ -10,6 +10,7 @@ import EntryList, { type Row } from '../components/EntryList.astro';
 import HomeFocus from '../components/HomeFocus.astro';
 import HomeServices from '../components/HomeServices.astro';
 import HomeTools from '../components/HomeTools.astro';
+import { summary } from '../data/cv';
 import { person } from '../i18n/site';
 import { cui } from '../i18n/content-ui';
 import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
@@ -25,10 +26,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = {
   es: {
-    eyebrow: 'Quito, Ecuador · abierto a trabajo remoto',
-    lead: 'Ingeniero estadístico. Construyo modelos de pronóstico, plataformas de datos y análisis que sirven para tomar decisiones.',
-    body: 'Trabajo como analista de planificación en una empresa agroindustrial. Terminé las materias de la maestría en Ciencia de Datos y Machine Learning (mención en IA) en la Universidad Internacional del Ecuador; la tesis está en espera de defensa.',
-    goalLabel: 'Hacia dónde voy:',
+    eyebrow: 'Quito, Ecuador · disponible para trabajo remoto',
+    body: 'Hoy trabajo como analista de planificación en una empresa agroindustrial. Soy egresado de la maestría en Ciencia de Datos y Machine Learning (mención en IA) de la Universidad Internacional del Ecuador.',
     cta: 'Escríbeme',
     ctaHint: `o directo a ${person.email}`,
     more: 'Más sobre mí',
@@ -42,9 +41,7 @@ const t = {
   },
   en: {
     eyebrow: 'Quito, Ecuador · open to remote work',
-    lead: 'Statistical engineer. I build forecasting models, data platforms and analyses that support decisions.',
-    body: 'I work as a planning analyst at an agribusiness company. I have completed the coursework of an MSc in Data Science and Machine Learning (AI track) at Universidad Internacional del Ecuador; the thesis is awaiting defense.',
-    goalLabel: 'Where I’m heading:',
+    body: 'I currently work as a planning analyst at an agribusiness company. I have completed the coursework of an MSc in Data Science and Machine Learning (AI track) at Universidad Internacional del Ecuador.',
     cta: 'Write to me',
     ctaHint: `or straight to ${person.email}`,
     more: 'More about me',
@@ -99,11 +96,8 @@ const about = sections.find((s) => s.key === 'nav.about')!;
         <h1 id="hero-title" class="display">
           {person.name}
         </h1>
-        <p class="lead">{t.lead}</p>
+        <p class="lead">{summary[lang]}</p>
         <p class="body">{t.body}</p>
-        <p class="goal">
-          <span>{t.goalLabel}</span> AI Research Engineer
-        </p>
         <div class="actions">
           <a class="pill pill-solid" href={`mailto:${person.email}`}>
             {t.cta}
@@ -225,13 +219,6 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     color: var(--muted);
     font-size: var(--step--1);
     max-width: 34rem;
-  }
-  .goal {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-  .goal span {
-    color: var(--muted);
   }
   .actions {
     display: flex;

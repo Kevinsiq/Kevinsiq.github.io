@@ -27,7 +27,8 @@ export interface Education {
 
 interface Cv {
   headline: Text;
-  goal: Text;
+  /** Perfil profesional: el mismo texto del CV en PDF; también sale en la portada. */
+  summary: Text;
   location: Text;
   experience: Experience[];
   education: Education[];
@@ -42,7 +43,7 @@ interface Cv {
 
 export const {
   headline,
-  goal,
+  summary,
   location,
   experience,
   education,

@@ -1,6 +1,6 @@
 ---
 title: Sistema de pronóstico de producción
-summary: Pronósticos de producción por línea de producto y sede para la planificación de una empresa agroindustrial, con regresión supervisada y N-BEATS.
+summary: Pronósticos de producción por línea de producto y sede para la planificación de una empresa agroindustrial, con series de tiempo y machine learning.
 translationKey: pronostico-produccion
 maturity: demostrado
 domain: pronostico
@@ -8,13 +8,11 @@ origin: trabajo
 syntheticData: true
 metricsApproved: true
 metrics:
-  - { label: 'Error de pronóstico (WAPE)', value: '≈ 10 %', note: 'redondeado' }
-  - { label: 'Sesgo', value: '≈ 2 %', note: 'redondeado' }
   - { label: 'Alcance', value: 'Varias líneas, más de 10 sedes' }
 role: Analista de planificación
 period: 2025–2026
 year: 2026
-stack: [Python, regresión supervisada, N-BEATS]
+stack: [Python, series de tiempo, machine learning]
 featured: true
 links:
   - {
@@ -22,14 +20,14 @@ links:
       href: /lab/tablero-proyeccion-por-lote/,
       label: 'Ver tablero de ejemplo (datos sintéticos)',
     }
-tags: [series de tiempo, pronóstico, deep learning]
+tags: [series de tiempo, pronóstico, machine learning]
 ---
 
 import LineChart from '../../../components/LineChart.astro';
 import { syntheticForecast } from '../../../lib/synthetic';
 export const d = syntheticForecast();
 
-Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, la gráfica usa datos sintéticos y las cifras van redondeadas.
+Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, la gráfica usa datos sintéticos.
 
 ## Problema
 
@@ -53,11 +51,11 @@ Historial de producción por línea y sede. Para mostrarlo aquí lo reemplacé p
 
 ## Método
 
-El sistema usa dos enfoques: regresión supervisada y N-BEATS, una red neuronal diseñada para series de tiempo. Los modelos se evalúan con métricas de error de pronóstico (WAPE) y de sesgo, que dice si el modelo tiende a quedarse corto o a pasarse.
+El sistema combina modelos de series de tiempo y de machine learning. Los modelos se evalúan con métricas de error de pronóstico (WAPE) y de sesgo, que dice si el modelo tiende a quedarse corto o a pasarse.
 
 ## Resultado
 
-El sistema está en funcionamiento y entrega pronósticos por línea y sede. El error de pronóstico (WAPE) ronda el 10 % y el sesgo está cerca del 2 %. Las cifras van redondeadas; los valores exactos son de la empresa.
+El sistema está en funcionamiento y entrega pronósticos por línea y sede. Las cifras de error son de la empresa y no se publican.
 
 ## Límites
 

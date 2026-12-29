@@ -22,6 +22,7 @@ export function personLd(lang: Lang) {
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Central del Ecuador' },
     knowsAbout: [
       'Statistics',
+      'Data science',
       'Machine Learning',
       'Time series forecasting',
       'Data engineering',

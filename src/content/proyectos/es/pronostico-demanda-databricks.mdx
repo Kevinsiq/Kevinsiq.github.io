@@ -1,0 +1,69 @@
+---
+title: Pronóstico de demanda con Spark y Databricks
+summary: Un pipeline sobre un millón de ventas reales que limpia los datos, pronostica la demanda de 200 productos a cuatro semanas y la muestra en un tablero.
+translationKey: pronostico-demanda-databricks
+maturity: demostrado
+domain: pronostico
+origin: personal
+role: Autor
+period: '2026'
+year: 2026
+stack: [Databricks, Apache Spark, SQL, Python, scikit-learn]
+featured: true
+repo: https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-demanda-databricks
+metrics:
+  - { label: 'Filas procesadas', value: '1.067.371' }
+  - { label: 'Error del modelo (WAPE)', value: '54,9 %', note: 'mejor método simple: 61,2 %' }
+  - { label: 'Reducción del error', value: '≈ 10 %', note: 'frente al mejor método simple' }
+  - { label: 'Cobertura del rango del 80 %', value: '77,0 %' }
+tags: [series de tiempo, pronóstico, ingeniería de datos, Databricks]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+Proyecto propio con datos públicos. Se ejecuta completo en Databricks Free Edition y el código está abierto.
+
+## Problema
+
+¿Cuántas unidades de cada producto se venderán en cada una de las próximas cuatro semanas? Con esa respuesta, una tienda decide cuánto comprar.
+
+## Datos
+
+Ventas de una tienda en línea británica entre 2009 y 2011: *Online Retail II*, del repositorio de UCI (Chen, 2019, licencia CC BY 4.0).
+
+## Método
+
+<Flow
+  title="Del archivo original al tablero"
+  steps={[
+    { title: 'Bronze', detail: 'datos originales' },
+    { title: 'Silver', detail: 'limpieza' },
+    { title: 'Gold', detail: 'demanda semanal' },
+    { title: 'Modelo' },
+    { title: 'Tablero' },
+  ]}
+/>
+
+- **Limpieza registrada.** Cada regla anota cuántas filas quita. De 1.067.371 quedan 1.000.518. El archivo original repetía 22.523 filas de diciembre de 2010.
+- **Modelo.** Gradient boosting con ventas pasadas de cada producto.
+- **Prueba en el tiempo.** El pasado se simula seis veces: en cada corte, el modelo solo ve lo anterior y pronostica las cuatro semanas siguientes.
+- **Sin fuga de datos.** Los productos se eligen solo con ventas anteriores al primer corte.
+
+## Resultado
+
+| Método                          | Error (WAPE) | Sesgo   |
+| ------------------------------- | ------------ | ------- |
+| **Modelo por producto**         | **54,9 %**   | −24,3 % |
+| Modelo para el total            | 60,1 %       | +2,1 %  |
+| Promedio de 4 semanas           | 61,2 %       | −5,1 %  |
+| Último valor                    | 77,6 %       | +2,7 %  |
+| Mismo período del año anterior  | 93,1 %       | +28,7 % |
+
+El modelo por producto supera al mejor método simple en los seis cortes. Se queda corto al sumar todos los productos; por eso hay una segunda versión para planificar el volumen total.
+
+## Límites
+
+- El error sigue siendo alto: hay muchos compradores mayoristas con pedidos grandes e irregulares.
+- Son datos de una sola empresa y de hace más de una década.
+- La demanda es lo vendido. No se sabe si faltó inventario.
+- No hay información de promociones ni de precios futuros.

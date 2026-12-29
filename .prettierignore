@@ -7,3 +7,4 @@ package-lock.json
 # Los guarda el panel /admin/, con su propio formato
 src/data/*.json
 src/content/
+pronostico-demanda-databricks/

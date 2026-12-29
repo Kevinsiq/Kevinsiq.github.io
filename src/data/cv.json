@@ -1,14 +1,14 @@
 {
   "headline": {
-    "es": "Ingeniero estadístico · Analista de planificación",
-    "en": "Statistical engineer · Planning analyst"
+    "es": "Ingeniero estadístico · Ciencia de datos, machine learning y analítica",
+    "en": "Statistical engineer · Data science, machine learning and analytics"
   },
-  "goal": {
-    "es": "Objetivo: AI Research Engineer / Research Engineer en una empresa tecnológica.",
-    "en": "Goal: AI Research Engineer / Research Engineer at a technology company."
+  "summary": {
+    "es": "Ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Desarrollo pronósticos, modelos de machine learning, pipelines en Python, SQL y Spark, y tableros en Power BI.",
+    "en": "Statistical engineer with over 4 years of experience in data science, analytics and predictive modeling. I build forecasts, machine learning models, data pipelines in Python, SQL and Spark, and Power BI dashboards."
   },
   "location": {
-    "es": "Quito, Ecuador · abierto a trabajo remoto",
+    "es": "Quito, Ecuador · disponible para trabajo remoto",
     "en": "Quito, Ecuador · open to remote work"
   },
   "experience": [
@@ -28,20 +28,45 @@
       "start": 2025,
       "points": [
         {
-          "es": "Construí un sistema de pronóstico de producción con regresión supervisada y N-BEATS.",
-          "en": "Built a production forecasting system using supervised regression and N-BEATS."
+          "es": "Pronóstico: modelos de series de tiempo y machine learning que orientan las decisiones de la dirección, para más de 10 sedes.",
+          "en": "Forecasting: time series and machine learning models that guide leadership decisions across more than 10 sites."
         },
         {
-          "es": "Diseñé una plataforma de datos con arquitectura medallion (bronze, silver, gold) e ingesta incremental de SQL Server a Parquet.",
-          "en": "Designed a medallion data platform (bronze, silver, gold) with incremental ingestion from SQL Server to Parquet."
+          "es": "Ingeniería de datos: plataforma con arquitectura medallion y pipelines en Python y SQL Server.",
+          "en": "Data engineering: a medallion data platform with Python and SQL Server pipelines."
         },
         {
-          "es": "Automaticé reportes en Power BI (DAX, Power Query) con actualización programada.",
-          "en": "Automated Power BI reports (DAX, Power Query) with scheduled refresh."
+          "es": "Analítica: tableros en Power BI para las gerencias, con actualización programada.",
+          "en": "Analytics: Power BI dashboards for managers, with scheduled refresh."
         },
         {
-          "es": "Auditoría de registros y consolidación de datos maestros con emparejamiento canónico de entidades.",
-          "en": "Record auditing and master-data consolidation with canonical entity matching."
+          "es": "Calidad de datos: auditoría de registros y consolidación de datos maestros.",
+          "en": "Data quality: record auditing and master data consolidation."
+        }
+      ]
+    },
+    {
+      "role": {
+        "es": "Consultor de Datos",
+        "en": "Data Consultant"
+      },
+      "org": {
+        "es": "Kobalytics, independiente",
+        "en": "Kobalytics, independent"
+      },
+      "period": {
+        "es": "may 2020 – actualidad",
+        "en": "May 2020 – present"
+      },
+      "start": 2020,
+      "points": [
+        {
+          "es": "Ciencia de datos: análisis estadístico, diseño de experimentos y modelos predictivos para tesis e investigación.",
+          "en": "Data science: statistical analysis, experimental design and predictive models for theses and research."
+        },
+        {
+          "es": "Software: ERP de ventas e inventario para una granja familiar y sitio web de un club deportivo, en uso.",
+          "en": "Software: sales and inventory ERP for a family farm and website for a sports club, both in use."
         }
       ]
     },
@@ -59,23 +84,33 @@
         "en": "Apr – Aug 2024"
       },
       "start": 2024,
-      "points": []
+      "points": [
+        {
+          "es": "Tableros y pronóstico de la demanda de un servicio municipal; capacitación en Power BI a unas 30 personas.",
+          "en": "Dashboards and demand forecasting for a municipal service; Power BI training for about 30 people."
+        }
+      ]
     },
     {
       "role": {
-        "es": "Docente de matemáticas y física",
-        "en": "Mathematics and physics teacher"
+        "es": "Docente de Matemáticas y Física",
+        "en": "Mathematics and Physics Teacher"
       },
       "org": {
-        "es": "Docencia",
-        "en": "Teaching"
+        "es": "Unidad educativa",
+        "en": "School"
       },
       "period": {
         "es": "ago 2022 – ago 2025",
         "en": "Aug 2022 – Aug 2025"
       },
       "start": 2022,
-      "points": []
+      "points": [
+        {
+          "es": "Enseñanza a más de 200 estudiantes, con seguimiento del rendimiento basado en datos.",
+          "en": "Taught more than 200 students, tracking performance with data."
+        }
+      ]
     }
   ],
   "education": [
@@ -100,8 +135,8 @@
           "en": "Thesis (group work): a territorial model to prioritize public investment in Quito."
         },
         {
-          "es": "Proyecto grupal de clustering sobre el conjunto de datos JEP Caso 03.",
-          "en": "Group clustering project on the JEP Case 03 dataset."
+          "es": "Proyecto en equipo: segmentación de riesgo territorial (JEP Caso 03), un modelo de clustering publicado como API con FastAPI, Docker y GitHub Actions.",
+          "en": "Team project: territorial risk segmentation (JEP Case 03), a clustering model served as an API with FastAPI, Docker and GitHub Actions."
         }
       ]
     },
@@ -123,7 +158,7 @@
       },
       "items": [
         "Python",
-        "SQL",
+        "SQL avanzado|Advanced SQL",
         "R",
         "DAX"
       ]
@@ -134,11 +169,12 @@
         "en": "Machine learning"
       },
       "items": [
+        "modelado predictivo|predictive modeling",
         "regresión|regression",
         "clasificación|classification",
         "clustering",
         "gradient boosting",
-        "redes neuronales y deep learning|neural networks and deep learning"
+        "redes neuronales|neural networks"
       ]
     },
     {
@@ -147,12 +183,11 @@
         "en": "Statistics"
       },
       "items": [
-        "inferencia|inference",
+        "inferencia estadística y causal|statistical and causal inference",
         "series de tiempo|time series",
         "diseño de experimentos|design of experiments",
-        "bootstrap",
-        "estadística espacial|spatial statistics",
-        "evaluación de modelos|model evaluation"
+        "análisis exploratorio|exploratory data analysis",
+        "PCA"
       ]
     },
     {
@@ -166,7 +201,8 @@
         "scikit-learn",
         "LightGBM",
         "XGBoost",
-        "TensorFlow"
+        "TensorFlow",
+        "StatsForecast"
       ]
     },
     {
@@ -175,23 +211,13 @@
         "en": "Data engineering"
       },
       "items": [
-        "ETL/ELT",
-        "arquitectura medallion|medallion architecture",
-        "data warehousing",
-        "modelado dimensional|dimensional modeling",
-        "automatización de pipelines|pipeline automation",
-        "calidad de datos|data quality"
-      ]
-    },
-    {
-      "group": {
-        "es": "Bases de datos y formatos",
-        "en": "Databases and formats"
-      },
-      "items": [
+        "pipelines ETL/ELT|ETL/ELT pipelines",
+        "Apache Spark",
+        "Databricks",
         "SQL Server",
-        "MongoDB (fundamentos)|MongoDB (fundamentals)",
-        "Parquet"
+        "modelado de datos|data modeling",
+        "calidad de datos|data quality",
+        "CI/CD"
       ]
     },
     {
@@ -202,24 +228,29 @@
       "items": [
         "Power BI",
         "Power Query",
-        "Excel"
+        "Excel",
+        "visualización de datos|data visualization",
+        "automatización de reportes|report automation"
       ]
     },
     {
       "group": {
-        "es": "Herramientas de desarrollo",
-        "en": "Development tools"
+        "es": "Desarrollo e IA",
+        "en": "Development and AI"
       },
       "items": [
-        "Git/GitHub",
-        "Claude Code (desarrollo asistido por LLM)|Claude Code (LLM-assisted development)"
+        "Git",
+        "GitHub Actions",
+        "Docker",
+        "FastAPI",
+        "Claude Code",
+        "desarrollo asistido por LLM|LLM-assisted coding"
       ]
     }
   ],
   "learning": [
     "Azure",
-    "MLOps",
-    "MLflow"
+    "MLOps"
   ],
   "certifications": [
     {
