@@ -4,11 +4,13 @@ summary: Ingeniero estadístico en Quito. Pronóstico, plataformas de datos y an
 translationKey: sobre-mi
 ---
 
-Soy ingeniero estadístico. Trabajo con datos para que las decisiones se apoyen en evidencia: pronósticos, plataformas de datos y análisis que alguien usa al día siguiente.
+Soy ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Trabajo para que las decisiones se apoyen en evidencia: pronósticos, plataformas de datos y tableros que alguien usa al día siguiente.
 
-Hoy soy analista de planificación en una empresa agroindustrial. Ahí construí un sistema de pronóstico de producción, diseñé una plataforma de datos con arquitectura medallion y automaticé reportes en Power BI. Antes analicé datos para un gobierno municipal y, entre 2022 y 2025, fui docente de matemáticas y física.
+Desde 2020 soy consultor de datos independiente en [Kobalytics](/kobalytics/): hago análisis estadístico, diseño de experimentos y modelos predictivos para tesis e investigación.
 
-Terminé las materias de la maestría en Ciencia de Datos y Machine Learning, con mención en Inteligencia Artificial, en la Universidad Internacional del Ecuador. La tesis, escrita en grupo, propone un modelo territorial para priorizar la inversión pública en Quito y está en espera de defensa.
+Desde 2025 también soy analista de planificación en una empresa agroindustrial. Ahí construí un sistema de pronóstico de producción, diseñé una plataforma de datos con arquitectura medallion y automaticé reportes en Power BI. Antes hice prácticas como analista de datos en un gobierno municipal y, entre 2022 y 2025, fui docente de matemáticas y física.
+
+Soy egresado de la maestría en Ciencia de Datos y Machine Learning, con mención en Inteligencia Artificial, de la Universidad Internacional del Ecuador. La tesis, escrita en grupo, propone un [modelo territorial](/proyectos/modelo-territorial-quito/) para priorizar la inversión pública en Quito.
 
 ## Qué me interesa
 
@@ -18,4 +20,4 @@ Terminé las materias de la maestría en Ciencia de Datos y Machine Learning, co
 
 ## Hacia dónde voy
 
-Mi objetivo es crecer hacia un rol de **AI Research Engineer** en una empresa tecnológica y, más adelante, fundar una empresa propia. Este sitio documenta ese camino: proyectos con su madurez real, lo que estoy aprendiendo y lo que publico.
+Quiero seguir creciendo en ciencia de datos y machine learning y, a largo plazo, llegar a un rol de investigación en inteligencia artificial. Este sitio documenta ese camino: proyectos con su madurez real, lo que estoy aprendiendo y lo que publico.

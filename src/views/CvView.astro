@@ -6,7 +6,6 @@ import {
   certifications,
   education,
   experience,
-  goal,
   headline,
   interests,
   languages,
@@ -14,6 +13,7 @@ import {
   location,
   pick,
   skills,
+  summary,
 } from '../data/cv';
 import { person } from '../i18n/site';
 import { localizePath, otherLang, sections, type Lang } from '../i18n/ui';
@@ -30,7 +30,7 @@ const t = {
     experience: 'Experiencia',
     education: 'Formación',
     skills: 'Habilidades',
-    learning: 'Aprendiendo',
+    learning: 'En formación',
     learningNote: 'En curso; todavía no las presento como habilidades.',
     certifications: 'Certificaciones y cursos',
     languages: 'Idiomas',
@@ -43,7 +43,7 @@ const t = {
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
-    learning: 'Learning',
+    learning: 'Currently learning',
     learningNote: 'In progress; not yet listed as skills.',
     certifications: 'Certifications and courses',
     languages: 'Languages',
@@ -69,7 +69,7 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
           <a href={person.linkedin}>linkedin.com/in/keviniq</a>
           <a href={person.github}>github.com/Kevinsiq</a>
         </p>
-        <p class="goal small">{goal[lang]}</p>
+        <p class="summary">{summary[lang]}</p>
         <p class="no-print">
           <button type="button" class="print-btn small" data-print>
             {t.print}
@@ -202,7 +202,7 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-6);
   }
-  .goal {
+  .summary {
     border-left: 2px solid var(--accent);
     padding-left: var(--space-3);
     margin-top: var(--space-4);
