@@ -14,7 +14,7 @@ export function personLd(lang: Lang) {
     alternateName: person.name,
     url: lang === 'es' ? site : `${site}en/`,
     email: `mailto:${person.email}`,
-    jobTitle: lang === 'es' ? 'Analista de Planificación y Datos' : 'Planning and Data Analyst',
+    jobTitle: lang === 'es' ? 'Analista de Planificación' : 'Planning Analyst',
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       name: lang === 'es' ? 'Ingeniería Estadística' : 'BSc in Statistical Engineering',

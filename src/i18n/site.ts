@@ -4,7 +4,7 @@ export const person = {
   fullName: 'Kevin Santiago Iza Quillupangui',
   email: 'keviniq.97@gmail.com',
   github: 'https://github.com/Kevinsiq',
-  linkedin: 'https://www.linkedin.com/in/kevin-santiago-iza-quillupangui',
+  linkedin: 'https://www.linkedin.com/in/keviniq',
   repo: 'https://github.com/Kevinsiq/Kevinsiq.github.io',
 } as const;
 
