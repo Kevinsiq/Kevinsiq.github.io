@@ -1,6 +1,7 @@
 ---
 /** Todo el contenido de un idioma con una etiqueta dada. */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { cui } from '../i18n/content-ui';
 import type { Lang } from '../i18n/ui';
@@ -38,12 +39,10 @@ const rows: Row[] = entries.map((e) => ({
   noindex={rows.every((r) => r.example)}
   searchable={false}
 >
-  <header class="page-head prose">
-    <p class="eyebrow">{t.tags.title}</p>
-    <h1>{tag}</h1>
-    <p class="lead">
-      {t.tags.intro} «{tag}».
+  <PageHero title={tag} lead={`${t.tags.intro} «${tag}».`}>
+    <p slot="before" class="eyebrow">
+      {t.tags.title}
     </p>
-  </header>
+  </PageHero>
   <EntryList rows={rows} lang={lang} emptyText={t.empty} />
 </Base>

@@ -115,7 +115,7 @@ export const education: Education[] = [
 ];
 
 export const skills: { group: Text; items: string[] }[] = [
-  { group: { es: 'Lenguajes', en: 'Languages' }, items: ['Python', 'SQL', 'R', 'DAX', 'VBA'] },
+  { group: { es: 'Lenguajes', en: 'Languages' }, items: ['Python', 'SQL', 'R', 'DAX'] },
   {
     group: { es: 'Machine learning', en: 'Machine learning' },
     items: [

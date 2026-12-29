@@ -1,6 +1,7 @@
 ---
 /** Listado de proyectos, con filtro por dominio en páginas estáticas (sin JavaScript). */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import { cui } from '../i18n/content-ui';
 import { otherLang, type Lang } from '../i18n/ui';
@@ -50,10 +51,7 @@ const title = domain ? `${t.projects.title}: ${domainInfo[domain][lang].label}` 
   alternate={alternate}
   searchable={false}
 >
-  <header class="page-head prose">
-    <h1>{title}</h1>
-    <p class="lead">{t.projects.intro}</p>
-  </header>
+  <PageHero title={title} lead={t.projects.intro} />
 
   {present.length > 1 && (
     <nav class="filters small" aria-label={t.projects.filter}>
@@ -78,20 +76,23 @@ const title = domain ? `${t.projects.title}: ${domainInfo[domain][lang].label}` 
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-2);
     margin-bottom: var(--space-6);
   }
   .filters a {
     color: var(--muted);
     text-decoration: none;
-    padding-block: var(--space-1);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
   }
-  .filters a:hover,
-  .filters a[aria-current] {
+  .filters a:hover {
     color: var(--text);
+    border-color: var(--accent);
   }
   .filters a[aria-current] {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
   }
 </style>

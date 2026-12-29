@@ -27,7 +27,7 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 
 ## Habilidades (sí)
 
-- Lenguajes: Python, SQL, R, DAX, VBA.
+- Lenguajes: Python, SQL, R, DAX.
 - Machine Learning: aprendizaje supervisado y no supervisado, deep learning, series de tiempo; scikit-learn, TensorFlow, XGBoost, LightGBM, N-BEATS.
 - Estadística: inferencia, diseño de experimentos, bootstrap, estadística espacial, evaluación de modelos.
 - Ingeniería de datos: ETL/ELT, arquitectura medallion (bronze/silver/gold), data warehousing, Parquet, automatización de pipelines; SQL Server, modelado dimensional, MongoDB (fundamentos).

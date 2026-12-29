@@ -1,0 +1,107 @@
+---
+/**
+ * Cabecera de las páginas internas: el mismo lenguaje de la portada (título
+ * grande sobre un brillo azul, a todo el ancho). `article` es para títulos largos.
+ */
+interface Props {
+  title: string;
+  lead?: string | undefined;
+  variant?: 'page' | 'article';
+}
+const { title, lead, variant = 'page' } = Astro.props;
+---
+
+<header class:list={['page-hero', variant]}>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="inner">
+    <slot name="before" />
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    --glow-1: var(--brand-mist);
+    --glow-2: var(--brand-steel);
+    --glow-strength: 0.6;
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    margin-bottom: var(--space-12);
+    overflow: hidden;
+    border-bottom: var(--border);
+  }
+  :global([data-theme='dark']) .page-hero {
+    --glow-1: var(--brand-steel);
+    --glow-2: var(--brand-mist);
+    --glow-strength: 0.45;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--glow-strength);
+    background:
+      radial-gradient(40% 75% at 92% 100%, var(--glow-1) 0%, transparent 72%),
+      radial-gradient(22% 45% at 100% 100%, var(--glow-2) 0%, transparent 78%);
+  }
+  .inner {
+    padding-block: var(--space-16) var(--space-12);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 1.3rem + 5.2vw, 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-6);
+    overflow-wrap: break-word;
+  }
+  .article h1 {
+    max-width: 20ch;
+    font-size: clamp(2.1rem, 1.3rem + 3.2vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-transform: none;
+  }
+  .lead {
+    max-width: 40rem;
+    margin-bottom: 0;
+  }
+  .inner > :global(:last-child) {
+    margin-bottom: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .inner > :global(*) {
+      animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media print {
+    .page-hero {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .glow {
+      display: none;
+    }
+    .inner {
+      padding: 0;
+    }
+    h1 {
+      font-size: 22pt;
+      text-transform: none;
+      margin-bottom: 4pt;
+    }
+  }
+</style>

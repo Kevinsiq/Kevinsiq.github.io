@@ -174,9 +174,6 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 <style>
   /* Prototipo: portada a todo el ancho con retrato recortado sobre un brillo
      azul (paleta de Kobalytics). Solo CSS: sin librerías ni imágenes extra. */
-  :global(body) {
-    overflow-x: clip;
-  }
   .stage {
     --glow-1: var(--brand-mist);
     --glow-2: var(--brand-steel);
@@ -350,8 +347,8 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     margin-top: var(--space-12);
   }
   .block h2 {
-    font-size: var(--step-2);
-    margin-bottom: var(--space-4);
+    font-size: var(--step-3);
+    margin-bottom: var(--space-6);
   }
   .note {
     border-left: 2px solid var(--accent);

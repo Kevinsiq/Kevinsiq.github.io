@@ -5,6 +5,7 @@
  */
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import Maturity from '../components/Maturity.astro';
 import ProjectLinks from '../components/ProjectLinks.astro';
 import { projectLinks, type ProjectLink } from '../lib/project-links';
@@ -129,16 +130,13 @@ const jsonLd =
   jsonLd={jsonLd}
 >
   <article class="entry">
-    <header class="prose">
-      {entry.data.example && <ExampleNotice lang={lang} />}
-      <p class="eyebrow">
+    <PageHero title={entry.data.title} lead={entry.data.summary} variant="article">
+      <p slot="before" class="eyebrow">
         {eyebrows[section]}
         {when && ' · '}
         {datetime ? <time datetime={datetime}>{when}</time> : when}
         {minutes && ` · ${t.readingTime(minutes)}`}
       </p>
-      <h1>{entry.data.title}</h1>
-      <p class="lead">{entry.data.summary}</p>
       {(maturity || isWorkProject) && (
         <p class="status small">
           {maturity && <Maturity level={maturity} lang={lang} />}
@@ -152,17 +150,19 @@ const jsonLd =
           <ProjectLinks links={links} />
         </div>
       )}
-      {facts.length > 0 && (
-        <dl class="facts small" data-pagefind-ignore>
-          {facts.map((f) => (
-            <div>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </header>
+    </PageHero>
+
+    {entry.data.example && <ExampleNotice lang={lang} />}
+    {facts.length > 0 && (
+      <dl class="facts prose small" data-pagefind-ignore>
+        {facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
 
     {metrics.length > 0 && (
       <section class="prose metrics" aria-labelledby="metrics-title">
@@ -205,21 +205,20 @@ const jsonLd =
 </Base>
 
 <style>
-  .entry > header {
-    padding-top: var(--space-16);
-  }
   .status {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-4);
     align-items: baseline;
+    margin-top: var(--space-6);
   }
   .facts {
     display: grid;
     gap: var(--space-2);
     padding-block: var(--space-4);
-    margin-block: var(--space-6);
-    border-block: var(--border);
+    margin-block: 0 var(--space-6);
+    border-bottom: var(--border);
+    padding-top: 0;
   }
   .facts div {
     display: grid;

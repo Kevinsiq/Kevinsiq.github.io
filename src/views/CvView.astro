@@ -1,6 +1,7 @@
 ---
 /** CV web. Imprimible: el navegador lo guarda como PDF limpio. */
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import {
   certifications,
   education,
@@ -60,120 +61,122 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
   alternate={localizePath(cv.slug[otherLang(lang)], otherLang(lang))}
 >
   <article class="cv" data-pagefind-meta={`title:${lang === 'es' ? 'CV' : 'Résumé'} · Kevin Iza`}>
-    <header class="cv-head">
-      <h1>{person.fullName}</h1>
-      <p class="lead">{headline[lang]}</p>
-      <p class="small muted">{location[lang]}</p>
-      <p class="contact small">
-        <a href={`mailto:${person.email}`}>{person.email}</a>
-        <a href={person.linkedin}>linkedin.com/in/kevin-santiago-iza-quillupangui</a>
-        <a href={person.github}>github.com/Kevinsiq</a>
-      </p>
-      <p class="goal small">{goal[lang]}</p>
-      <p class="no-print">
-        <button type="button" class="print-btn small" data-print>
-          {t.print}
-        </button>
-      </p>
-    </header>
+    <PageHero title={person.fullName} lead={headline[lang]}>
+      <div class="cv-head">
+        <p class="small muted">{location[lang]}</p>
+        <p class="contact small">
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          <a href={person.linkedin}>linkedin.com/in/kevin-santiago-iza-quillupangui</a>
+          <a href={person.github}>github.com/Kevinsiq</a>
+        </p>
+        <p class="goal small">{goal[lang]}</p>
+        <p class="no-print">
+          <button type="button" class="print-btn small" data-print>
+            {t.print}
+          </button>
+        </p>
+      </div>
+    </PageHero>
 
-    <section aria-labelledby="cv-exp">
-      <h2 id="cv-exp">{t.experience}</h2>
-      {experience.map((e) => (
-        <div class="item">
-          <p class="when small muted num">{e.period[lang]}</p>
-          <div>
-            <h3>{e.role[lang]}</h3>
-            <p class="small muted">{e.org[lang]}</p>
-            {e.points.length > 0 && (
-              <ul>
-                {e.points.map((p) => (
-                  <li>{p[lang]}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      ))}
-    </section>
-
-    <section aria-labelledby="cv-edu">
-      <h2 id="cv-edu">{t.education}</h2>
-      {education.map((e) => (
-        <div class="item">
-          <p class="when small muted num">{e.period}</p>
-          <div>
-            <h3>{e.degree[lang]}</h3>
-            <p class="small muted">
-              {e.school}
-              {e.status && `. ${e.status[lang]}`}
-            </p>
-            {e.points.length > 0 && (
-              <ul>
-                {e.points.map((p) => (
-                  <li>{p[lang]}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      ))}
-    </section>
-
-    <section aria-labelledby="cv-skills">
-      <h2 id="cv-skills">{t.skills}</h2>
-      <dl class="skills">
-        {skills.map((s) => (
-          <div>
-            <dt>{s.group[lang]}</dt>
-            <dd>{s.items.map((i) => pick(i, lang)).join(', ')}</dd>
+    <div class="cv-body">
+      <section aria-labelledby="cv-exp">
+        <h2 id="cv-exp">{t.experience}</h2>
+        {experience.map((e) => (
+          <div class="item">
+            <p class="when small muted num">{e.period[lang]}</p>
+            <div>
+              <h3>{e.role[lang]}</h3>
+              <p class="small muted">{e.org[lang]}</p>
+              {e.points.length > 0 && (
+                <ul>
+                  {e.points.map((p) => (
+                    <li>{p[lang]}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         ))}
-        <div>
-          <dt>{t.learning}</dt>
-          <dd>
-            {learning.join(', ')} <span class="small muted">({t.learningNote})</span>
-          </dd>
-        </div>
-      </dl>
-    </section>
+      </section>
 
-    <section aria-labelledby="cv-certs">
-      <h2 id="cv-certs">{t.certifications}</h2>
-      <ul class="certs">
-        {certifications.map((c) => (
-          <li>
-            {pick(c.name, lang)}
-            {(c.issuer || c.date) && (
-              <span class="small muted">
-                {' '}
-                · {[c.issuer, c.date?.[lang]].filter(Boolean).join(', ')}
-              </span>
-            )}
-          </li>
+      <section aria-labelledby="cv-edu">
+        <h2 id="cv-edu">{t.education}</h2>
+        {education.map((e) => (
+          <div class="item">
+            <p class="when small muted num">{e.period}</p>
+            <div>
+              <h3>{e.degree[lang]}</h3>
+              <p class="small muted">
+                {e.school}
+                {e.status && `. ${e.status[lang]}`}
+              </p>
+              {e.points.length > 0 && (
+                <ul>
+                  {e.points.map((p) => (
+                    <li>{p[lang]}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         ))}
-      </ul>
-    </section>
+      </section>
 
-    <div class="two-col">
-      <section aria-labelledby="cv-lang">
-        <h2 id="cv-lang">{t.languages}</h2>
-        <ul class="plain">
-          {languages.map((l) => (
+      <section aria-labelledby="cv-skills">
+        <h2 id="cv-skills">{t.skills}</h2>
+        <dl class="skills">
+          {skills.map((s) => (
+            <div>
+              <dt>{s.group[lang]}</dt>
+              <dd>{s.items.map((i) => pick(i, lang)).join(', ')}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t.learning}</dt>
+            <dd>
+              {learning.join(', ')} <span class="small muted">({t.learningNote})</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="cv-certs">
+        <h2 id="cv-certs">{t.certifications}</h2>
+        <ul class="certs">
+          {certifications.map((c) => (
             <li>
-              {l.name[lang]} <span class="small muted">· {l.level[lang]}</span>
+              {pick(c.name, lang)}
+              {(c.issuer || c.date) && (
+                <span class="small muted">
+                  {' '}
+                  · {[c.issuer, c.date?.[lang]].filter(Boolean).join(', ')}
+                </span>
+              )}
             </li>
           ))}
         </ul>
       </section>
-      <section aria-labelledby="cv-int">
-        <h2 id="cv-int">{t.interests}</h2>
-        <ul class="plain">
-          {interests.map((i) => (
-            <li>{i[lang]}</li>
-          ))}
-        </ul>
-      </section>
+
+      <div class="two-col">
+        <section aria-labelledby="cv-lang">
+          <h2 id="cv-lang">{t.languages}</h2>
+          <ul class="plain">
+            {languages.map((l) => (
+              <li>
+                {l.name[lang]} <span class="small muted">· {l.level[lang]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="cv-int">
+          <h2 id="cv-int">{t.interests}</h2>
+          <ul class="plain">
+            {interests.map((i) => (
+              <li>{i[lang]}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
   </article>
 </Base>
@@ -185,12 +188,11 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
 </script>
 
 <style>
-  .cv {
-    max-width: 52rem;
-    padding-top: var(--space-16);
+  .cv-body {
+    max-width: 60rem;
   }
-  .cv-head h1 {
-    margin-bottom: var(--space-2);
+  .cv-head {
+    margin-top: var(--space-6);
   }
   .cv-head p {
     margin-bottom: var(--space-2);
@@ -223,8 +225,12 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
     border-top: var(--border);
     margin-top: var(--space-8);
   }
+  .cv-body > section:first-child {
+    border-top: 0;
+    margin-top: 0;
+  }
   h2 {
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     margin: var(--space-6) 0 var(--space-4);
   }
   h3 {
@@ -297,9 +303,11 @@ const cv = sections.find((s) => s.key === 'nav.cv')!;
     :global(body) {
       font-size: 10.5pt;
     }
-    .cv {
-      padding-top: 0;
+    .cv-body {
       max-width: none;
+    }
+    .cv-head {
+      margin-top: 4pt;
     }
     section {
       margin-top: 10pt;
