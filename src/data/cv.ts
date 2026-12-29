@@ -24,8 +24,8 @@ export interface Education {
 }
 
 export const headline: Text = {
-  es: 'Ingeniero estadístico · Analista de planificación y datos',
-  en: 'Statistical engineer · Planning and data analyst',
+  es: 'Ingeniero estadístico · Analista de planificación',
+  en: 'Statistical engineer · Planning analyst',
 };
 
 export const goal: Text = {
@@ -40,7 +40,7 @@ export const location: Text = {
 
 export const experience: Experience[] = [
   {
-    role: { es: 'Analista de Planificación y Datos', en: 'Planning and Data Analyst' },
+    role: { es: 'Analista de Planificación', en: 'Planning Analyst' },
     org: { es: 'Empresa agroindustrial', en: 'Agribusiness company' },
     period: { es: 'ago 2025 – actualidad', en: 'Aug 2025 – present' },
     start: 2025,
@@ -88,8 +88,8 @@ export const education: Education[] = [
     school: 'Universidad Internacional del Ecuador',
     period: '2025 – 2026',
     status: {
-      es: 'Materias terminadas; tesis en espera de defensa.',
-      en: 'Coursework completed; thesis awaiting defense.',
+      es: 'Egresado.',
+      en: 'Coursework completed.',
     },
     points: [
       {

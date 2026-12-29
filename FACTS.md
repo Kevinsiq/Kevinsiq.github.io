@@ -6,7 +6,7 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 
 - Kevin Santiago Iza Quillupangui. Quito, Ecuador (abierto a remoto).
 - GitHub: https://github.com/Kevinsiq
-- LinkedIn: https://www.linkedin.com/in/kevin-santiago-iza-quillupangui
+- LinkedIn: https://www.linkedin.com/in/keviniq
 - Correo: keviniq.97@gmail.com
 - Meta profesional: trabajar en grandes empresas tecnológicas, llegar a AI Research Engineer / Research Engineer y, más adelante, fundar una empresa tecnológica. Se rotula como **objetivo**.
 
@@ -21,7 +21,7 @@ Todo lo que aparezca en el sitio debe salir de aquí o de lo que Kevin confirme.
 
 ## Experiencia
 
-- **Analista de Planificación y Datos** (Planning and Data Analyst) en una empresa agroindustrial, desde ago 2025. Nombre NO público.
+- **Analista de Planificación** (Planning Analyst) en una empresa agroindustrial, desde ago 2025. Nombre NO público.
 - **Data Analyst** en un gobierno municipal, abr–ago 2024. Decisión (dic 2026): el nombre de la entidad **no** se publica.
 - **Docente de matemáticas y física**, ago 2022 – ago 2025.
 
