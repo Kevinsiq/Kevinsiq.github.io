@@ -1,0 +1,90 @@
+---
+title: 'Clientes por irse: a quién llamar primero'
+summary: Un modelo con ventas reales que estima qué clientes dejarán de comprar en 90 días y arma una lista corta de a quién contactar primero.
+translationKey: clientes-por-irse
+maturity: demostrado
+domain: machine-learning
+origin: personal
+role: Autor
+period: '2026'
+year: 2026
+stack: [Python, pandas, scikit-learn]
+repo: https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-por-irse
+metrics:
+  - { label: 'Gasto en riesgo que alcanza la lista', value: '44 a 49 %', note: 'contactando al 20 % de los clientes' }
+  - { label: 'La mejor regla simple en cada fecha', value: '39 a 44 %', note: 'con los mismos contactos' }
+  - { label: 'Capacidad de ordenar a los clientes (AUC)', value: '0,77 a 0,78', note: '0,5 es azar' }
+tags: [machine learning, clasificación, clientes]
+---
+
+import Flow from '../../../components/Flow.astro';
+import CompareBars from '../../../components/CompareBars.astro';
+
+Proyecto propio con datos públicos y código abierto.
+
+## Problema
+
+Una tienda no puede llamar a todos sus clientes. Si solo alcanza a contactar al 20 %, ¿a quiénes conviene llamar para no perder ventas?
+
+## Datos
+
+Ventas de una tienda en línea británica entre 2009 y 2011: *Online Retail II*, del repositorio de UCI (Chen, 2019, licencia CC BY 4.0). Un cliente es activo si compró en los últimos 180 días. «Se fue» significa que no compró nada en los 90 días siguientes.
+
+## Método
+
+<Flow
+  title="De las ventas a la lista de contacto"
+  steps={[
+    { title: 'Ventas', detail: 'limpieza' },
+    { title: 'Hábitos', detail: 'frecuencia, gasto y ritmo' },
+    { title: 'Modelo', detail: 'probabilidad de irse' },
+    { title: 'Lista', detail: 'probabilidad × gasto anual' },
+  ]}
+/>
+
+- **Prueba en el tiempo.** Simulé tres fechas. En cada una, el modelo aprendió solo con lo que ya había ocurrido.
+- **Sin fuga de datos.** Los hábitos se calculan con ventas anteriores a la fecha, y los 90 días usados para entrenar terminan antes de la prueba.
+- **El modelo más simple.** La regresión logística rindió casi igual que gradient boosting, así que usé la más fácil de explicar.
+
+## Resultado
+
+<CompareBars
+  lang="es"
+  title="Gasto en riesgo que alcanza cada lista"
+  caption="Del gasto anual de quienes se fueron, parte que estaba en la lista. Todas contactan al 20 % de los clientes."
+  groups={[
+    {
+      label: '14 de marzo de 2011',
+      rows: [
+        { name: 'Solo gasto', value: 42.3 },
+        { name: 'Días sin comprar × gasto', value: 44.2 },
+        { name: 'Modelo × gasto', value: 48.5, main: true },
+      ],
+    },
+    {
+      label: '12 de junio de 2011',
+      rows: [
+        { name: 'Solo gasto', value: 40.3 },
+        { name: 'Días sin comprar × gasto', value: 39.8 },
+        { name: 'Modelo × gasto', value: 49.4, main: true },
+      ],
+    },
+    {
+      label: '10 de septiembre de 2011',
+      rows: [
+        { name: 'Solo gasto', value: 34.2 },
+        { name: 'Días sin comprar × gasto', value: 38.6 },
+        { name: 'Modelo × gasto', value: 44.4, main: true },
+      ],
+    },
+  ]}
+/>
+
+- La lista del modelo alcanzó más gasto en riesgo en las tres fechas. En junio y septiembre la ventaja es clara; en marzo, frente a la mejor regla, puede deberse al azar.
+- Para saber solo **quién** se irá, una regla sencilla (quién compró menos veces en el último año) ya funciona casi igual: AUC de 0,75 a 0,76 frente a 0,77 a 0,78. El valor del modelo está en cruzar la probabilidad con el gasto.
+
+## Límites
+
+- En septiembre el modelo estimó que se iría el 51 % y se fue el 38 %. La causa probable es la temporada de Navidad. El orden de la lista sirve; el porcentaje de cada cliente hay que recalibrarlo.
+- Predecir quién se irá no prueba que una llamada lo retenga. Para eso hace falta un experimento: llamar a una parte de la lista, elegida al azar, y comparar con el resto.
+- Son datos de una sola empresa, con muchos mayoristas y de hace más de una década.

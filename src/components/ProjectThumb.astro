@@ -14,6 +14,7 @@ const known = {
   'plataforma-datos-medallion': 'layers',
   'bi-automatizacion-reportes': 'dashboard',
   'calidad-datos-maestros': 'match',
+  'clientes-por-irse': 'people',
   'erp-granja-avicola': 'app',
   'web-ruminahui-sc': 'web',
 } as const;
@@ -111,6 +112,15 @@ const hexes = Array.from({ length: 5 }, (_, r) =>
       <path class="tick" d="M176 66 l6 6 l12 -12" />
     </>
   )}
+  {kind === 'people' &&
+    Array.from({ length: 32 }, (_, i) => (
+      <circle
+        class={[3, 9, 14, 20, 21, 30].includes(i) ? 'a-fill' : 'b-mid'}
+        cx={36 + (i % 8) * 24}
+        cy={27 + Math.floor(i / 8) * 26}
+        r="8"
+      />
+    ))}
   {kind === 'app' && (
     <>
       <rect class="panel" x="20" y="14" width="200" height="104" rx="6" />
