@@ -4,7 +4,7 @@
  */
 import type { Lang } from '../i18n/ui';
 
-export type DemoId = 'ventas' | 'pronostico' | 'inventario' | 'promocion' | 'tesis';
+export type DemoId = 'ventas' | 'pronostico' | 'tesis';
 
 interface DemoText {
   path: string;
@@ -78,58 +78,6 @@ export const demos: Demo[] = [
       ctaTitle: 'Want a forecast that refreshes itself?',
       cta: 'Here you test a single series. With your systems I can forecast hundreds of products, add holidays, prices and promotions, and warn you when the model starts to fail. Tell me what you decide with that number and I will send you a fixed quote.',
       name: 'the forecasting contest',
-    },
-  },
-  {
-    id: 'inventario',
-    offers: { group: 'negocios', at: [2, 4] },
-    es: {
-      path: '/kobalytics/cuanto-pedir/',
-      title: '¿Cuánto debo pedir?',
-      description:
-        'Calculadora de inventario gratis: pega tus ventas diarias y mira cuánto pedir, cuándo hacerlo y qué riesgo tienes de quedarte sin producto.',
-      lead: 'Pega las ventas diarias de un producto y mira cuánto pedir para no quedarte sin él.',
-      card: 'Cuánto pedir, cuándo hacerlo y qué riesgo tienes de quedarte sin producto.',
-      ctaTitle: '¿Lo quieres para todos tus productos?',
-      cta: 'Aquí calculas uno a la vez. Puedo armarte una lista de pedidos que se actualice sola con tus ventas, tus proveedores y tus temporadas. Cuéntame cómo compras hoy y te envío una cotización cerrada.',
-      name: 'la calculadora de inventario',
-    },
-    en: {
-      path: '/en/kobalytics/how-much-to-order/',
-      title: 'How much should I order?',
-      description:
-        'Free inventory calculator: paste your daily sales and see how much to order, when to do it and your risk of running out.',
-      lead: 'Paste the daily sales of one product and see how much to order so you do not run out.',
-      card: 'How much to order, when to do it and your risk of running out.',
-      ctaTitle: 'Want it for all your products?',
-      cta: 'Here you work out one at a time. I can build an order list that refreshes itself with your sales, suppliers and seasons. Tell me how you buy today and I will send you a fixed quote.',
-      name: 'the inventory calculator',
-    },
-  },
-  {
-    id: 'promocion',
-    offers: { group: 'negocios', at: [0] },
-    es: {
-      path: '/kobalytics/funciono-mi-promocion/',
-      title: '¿Funcionó mi promoción?',
-      description:
-        'Compara dos promociones gratis: mira si una vende más de verdad o fue casualidad, y cuál deja más dinero después del descuento.',
-      lead: 'Compara dos mensajes, precios o descuentos. Vender más no siempre es ganar más.',
-      card: 'Si vendió más de verdad o fue casualidad, y si te dejó más dinero.',
-      ctaTitle: '¿Vas a lanzar una promoción?',
-      cta: 'Lo más difícil se decide antes: a quién enviarla, cuántas personas hacen falta y cómo medirla. Cuéntame qué quieres probar y te envío una cotización cerrada.',
-      name: 'el demo de promociones',
-    },
-    en: {
-      path: '/en/kobalytics/did-my-promotion-work/',
-      title: 'Did my promotion work?',
-      description:
-        'Compare two promotions for free: see whether one really sells more or it was chance, and which one earns more after the discount.',
-      lead: 'Compare two messages, prices or discounts. Selling more is not always earning more.',
-      card: 'Whether it really sold more or it was chance, and whether it earned you more.',
-      ctaTitle: 'About to launch a promotion?',
-      cta: 'The hardest part is decided beforehand: who gets it, how many people you need and how to measure it. Tell me what you want to test and I will send you a fixed quote.',
-      name: 'the promotions demo',
     },
   },
   {

@@ -29,8 +29,6 @@ export function zOf(p: number): number {
   return (poly(a, r) * q) / (poly(b, r) * r + 1);
 }
 
-// ---------- Inventario ----------
-
 /** Números de una columna pegada desde Excel: uno por línea, o separados por espacio o «;». */
 export function parseList(text: string): number[] {
   return text
@@ -38,92 +36,6 @@ export function parseList(text: string): number[] {
     .filter(Boolean)
     .map((s) => Number(s.replace(',', '.')))
     .filter((n) => isFinite(n) && n >= 0);
-}
-
-export interface StockInput {
-  sales: number[];
-  stock: number;
-  /** Días que tarda en llegar el pedido. */
-  lead: number;
-  /** Cada cuántos días se pide. */
-  review: number;
-  /** Probabilidad deseada de no quedarse sin producto (0–1). */
-  service: number;
-}
-
-/**
- * Simula la demanda sorteando días reales del historial: no supone ninguna curva.
- * Semilla fija para que el mismo dato dé siempre la misma respuesta.
- */
-function simulate(sales: number[], days: number, runs = 10000): number[] {
-  let seed = 987654321;
-  const random = () => {
-    seed ^= seed << 13;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    return (seed >>> 0) / 4294967296;
-  };
-  const totals = Array.from({ length: runs }, () => {
-    let t = 0;
-    for (let d = 0; d < days; d++) t += sales[Math.floor(random() * sales.length)]!;
-    return t;
-  });
-  return totals.sort((a, b) => a - b);
-}
-
-export function stockPlan({ sales, stock, lead, review, service }: StockInput) {
-  const mean = sales.reduce((a, b) => a + b, 0) / sales.length;
-  const during = simulate(sales, lead);
-  const cycle = simulate(sales, lead + review);
-  const at = (v: number[], p: number) => v[Math.min(v.length - 1, Math.ceil(p * v.length) - 1)]!;
-  /** Con esta cantidad, incluido lo que llegue, se cubre hasta el pedido siguiente. */
-  const target = Math.ceil(at(cycle, service));
-  return {
-    mean,
-    /** Avisa que toca pedir cuando el inventario baja de aquí. */
-    reorder: Math.ceil(at(during, service)),
-    target,
-    order: Math.max(0, target - stock),
-    /** Probabilidad de agotarse antes de que llegue un pedido hecho hoy. */
-    risk: during.filter((t) => t > stock).length / during.length,
-    daysLeft: mean > 0 ? stock / mean : Infinity,
-    during,
-  };
-}
-
-// ---------- Promociones ----------
-
-/** Intervalo de Wilson para una proporción. */
-export function wilson(x: number, n: number, z = 1.959964): [number, number] {
-  const p = x / n;
-  const k = z * z;
-  const mid = (p + k / (2 * n)) / (1 + k / n);
-  const half = (z / (1 + k / n)) * Math.sqrt((p * (1 - p)) / n + k / (4 * n * n));
-  return [Math.max(0, mid - half), Math.min(1, mid + half)];
-}
-
-/**
- * Diferencia B − A con el intervalo de Newcombe (combina los de Wilson). La ganancia por persona
- * usa la misma idea, con cada proporción multiplicada por lo que deja una compra.
- */
-export function compareRates(xa: number, na: number, xb: number, nb: number, ga = 1, gb = 1) {
-  const a = xa / na;
-  const b = xb / nb;
-  const [la, ua] = wilson(xa, na);
-  const [lb, ub] = wilson(xb, nb);
-  const diff = b - a;
-  const low = diff - Math.sqrt((b - lb) ** 2 + (ua - a) ** 2);
-  const high = diff + Math.sqrt((ub - b) ** 2 + (a - la) ** 2);
-  const profit = b * gb - a * ga;
-  const profitLow = profit - Math.hypot(gb * (b - lb), ga * (ua - a));
-  const profitHigh = profit + Math.hypot(gb * (ub - b), ga * (a - la));
-  /** Personas por grupo para detectar esta misma diferencia (95 % de confianza, 80 % de potencia). */
-  const z = zOf(0.975) + zOf(0.8);
-  const needed =
-    diff === 0 ? Infinity : Math.ceil((z * z * (a * (1 - a) + b * (1 - b))) / (diff * diff));
-  const ciA: [number, number] = [la, ua];
-  const ciB: [number, number] = [lb, ub];
-  return { a, b, diff, low, high, ciA, ciB, profit, profitLow, profitHigh, needed };
 }
 
 // ---------- Tesis ----------

@@ -23,3 +23,7 @@ Thumbs.db
 # Datos del proyecto de Databricks: se generan con preparar_datos.py
 pronostico-demanda-databricks/datos_para_subir/
 *.csv.gz
+
+# Salida del pipeline de ejemplo
+pipeline-ventas/salida/
+__pycache__/
