@@ -5,6 +5,7 @@
 from pathlib import Path
 from urllib.request import urlretrieve
 
+import numpy as np
 import pandas as pd
 
 AQUI = Path(__file__).parent
@@ -17,6 +18,7 @@ URL = (
 ANIOS = range(2013, 2026)
 HORAS_MINIMAS = 20  # de 24
 CENTRALES = range(10, 17)  # Aquí cae casi siempre la máxima; se permite que falte una hora.
+CORTE = pd.Timedelta(hours=18, minutes=10)  # Último reporte que se usa. El programa arranca a las 18:17.
 MINIMO, MAXIMO = -5, 35  # Fuera de esto es un error de registro.
 
 
@@ -55,6 +57,34 @@ def dias(r):
     sirve = (d.horas >= HORAS_MINIMAS) & (d.centrales >= len(CENTRALES) - 1)
     d["maxima"] = d.maxima.where(sirve)
     return d
+
+
+def lo_que_se_sabe(r):
+    """Un renglón por día con lo conocido a las 18:00. Nada de lo que pasa después entra aquí."""
+    r = r[r.hora - r.hora.dt.normalize() <= CORTE].assign(fecha=lambda x: x.hora.dt.normalize(), h=lambda x: x.hora.dt.hour)
+    g = r.groupby("fecha")
+    tarde = r[r.h.between(12, 17)].groupby("fecha")
+    x = pd.DataFrame({
+        "maxima": g.temp.max(),
+        "minima": g.temp.min(),
+        "ultima": r[r.h.between(17, 18)].groupby("fecha").temp.last(),
+        "rocio_tarde": tarde.rocio.mean(),
+        "media_tarde": tarde.temp.mean(),
+        "centrales": r[r.h.isin(CENTRALES)].groupby("fecha").h.nunique(),
+        "horas": g.h.nunique(),
+    })
+    x = x.reindex(pd.date_range(x.index.min(), x.index.max(), name="fecha"))
+    # A las 18:00 el día lleva 19 horas: se exige la misma proporción que en un día entero.
+    sirve = (x.horas >= HORAS_MINIMAS / 24 * 19) & (x.centrales >= len(CENTRALES) - 1)
+    x = x.drop(columns=["horas", "centrales"]).where(sirve)
+    for k in (1, 2, 3, 6):
+        x[f"maxima_{k}"] = x.maxima.shift(k)
+    for k in (3, 7, 30):
+        x[f"media_{k}"] = x.maxima.rolling(k, min_periods=k // 2 + 1).mean()
+    a = 2 * np.pi * (x.index.day_of_year + 1) / 365.25  # la fecha que se pronostica es mañana
+    for k in (1, 2):
+        x[f"seno_{k}"], x[f"coseno_{k}"] = np.sin(k * a), np.cos(k * a)
+    return x
 
 
 if __name__ == "__main__":

@@ -14,40 +14,11 @@ from sklearn.linear_model import RidgeCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from datos import AQUI, CENTRALES, HORAS_MINIMAS, dias, reportes
+from datos import AQUI, dias, lo_que_se_sabe, reportes
 from reglas import ELEGIR, PROBAR, diferencia, lo_normal, medir
 
-CORTE = 18  # Última hora que se usa. El programa arranca a las 18:17.
 RANGO = 0.8
 MEMORIA = 365  # días de errores recientes que definen el rango
-
-
-def lo_que_se_sabe(r):
-    """Un renglón por día con lo conocido a las 18:00. Nada de lo que pasa después entra aquí."""
-    r = r[r.hora.dt.hour <= CORTE].assign(fecha=lambda x: x.hora.dt.normalize(), h=lambda x: x.hora.dt.hour)
-    g = r.groupby("fecha")
-    tarde = r[r.h.between(12, 17)].groupby("fecha")
-    x = pd.DataFrame({
-        "maxima": g.temp.max(),
-        "minima": g.temp.min(),
-        "ultima": r[r.h.between(17, 18)].groupby("fecha").temp.last(),
-        "rocio_tarde": tarde.rocio.mean(),
-        "media_tarde": tarde.temp.mean(),
-        "centrales": r[r.h.isin(CENTRALES)].groupby("fecha").h.nunique(),
-        "horas": g.h.nunique(),
-    })
-    x = x.reindex(pd.date_range(x.index.min(), x.index.max(), name="fecha"))
-    # A las 18:00 el día lleva 19 horas: se exige la misma proporción que en un día entero.
-    sirve = (x.horas >= HORAS_MINIMAS / 24 * (CORTE + 1)) & (x.centrales >= len(CENTRALES) - 1)
-    x = x.drop(columns=["horas", "centrales"]).where(sirve)
-    for k in (1, 2, 3, 6):
-        x[f"maxima_{k}"] = x.maxima.shift(k)
-    for k in (3, 7, 30):
-        x[f"media_{k}"] = x.maxima.rolling(k, min_periods=k // 2 + 1).mean()
-    a = 2 * np.pi * (x.index.day_of_year + 1) / 365.25  # la fecha que se pronostica es mañana
-    for k in (1, 2):
-        x[f"seno_{k}"], x[f"coseno_{k}"] = np.sin(k * a), np.cos(k * a)
-    return x
 
 
 def regresion():
