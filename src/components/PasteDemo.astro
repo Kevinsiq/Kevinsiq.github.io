@@ -1,0 +1,251 @@
+---
+/** Demo en el que se pega una tabla y se recibe un análisis. El cálculo ocurre en el navegador. */
+import '../styles/demo.css';
+import { ways } from '../lib/courses';
+import { freshChoices, samples, texts, views, type PasteId } from '../lib/paste-demos';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  id: PasteId;
+}
+const { lang, id } = Astro.props;
+const sample = samples[id](lang);
+const v = views[id](lang, sample, freshChoices());
+if (typeof v === 'string') throw new Error(v);
+const t = texts[lang][id];
+const ui = {
+  es: {
+    badge: ['Datos inventados', 'Tus datos'],
+    private: 'No sale de tu computadora.',
+    reset: 'Volver al ejemplo',
+  },
+  en: {
+    badge: ['Invented data', 'Your data'],
+    private: 'It never leaves your computer.',
+    reset: 'Back to the sample',
+  },
+}[lang];
+---
+
+<section class="paste demo broad" data-lang={lang} data-id={id} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge" data-sample={ui.badge[0]} data-own={ui.badge[1]}>
+      {ui.badge[0]}
+    </span>
+  </header>
+  <form class="fields" autocomplete="off">
+    <label>
+      {`${t.list} ${ui.private}`}
+      <textarea name="data" spellcheck="false" set:text={sample} />
+    </label>
+    {t.ways && (
+      <fieldset class="how">
+        <legend>{t.how}</legend>
+        <span class="choices">
+          {ways.map((w, i) => (
+            <label>
+              <input type="radio" name="how" value={w} checked={i === 0} />
+              {t.ways![i]}
+            </label>
+          ))}
+        </span>
+      </fieldset>
+    )}
+    <p class="buttons">
+      <button type="reset" class="btn" hidden>
+        {ui.reset}
+      </button>
+    </p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <p class="about">{v.about}</p>
+    <dl class="kpis" set:html={v.kpis} />
+    <div class="cards">
+      {v.cards.map((c) => (
+        <div class:list={['card', { wide: c.wide }]}>
+          <h2>{c.title}</h2>
+          <div class="body" set:html={c.html} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { freshChoices, views, type PasteId } from '../lib/paste-demos';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.paste')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const area = q<HTMLTextAreaElement>('textarea');
+    const badge = q<HTMLElement>('.badge');
+    const sample = area.value;
+    let choices = freshChoices();
+
+    function update() {
+      const v = views[root.dataset.id as PasteId](root.dataset.lang as Lang, area.value, choices);
+      const ok = typeof v !== 'string';
+      const own = area.value !== sample;
+      q('.status').textContent = ok ? '' : v;
+      q<HTMLElement>('.results').hidden = !ok;
+      badge.textContent = own ? badge.dataset.own! : badge.dataset.sample!;
+      q<HTMLElement>('[type=reset]').hidden = !own && !choices.flip.size && !choices.drop.size;
+      if (!ok) return;
+      q('.insight').textContent = v.insight;
+      q('.about').textContent = v.about;
+      q('.kpis').innerHTML = v.kpis;
+      root.querySelectorAll('.card').forEach((c, i) => {
+        c.querySelector('h2')!.textContent = v.cards[i]!.title;
+        c.querySelector('.body')!.innerHTML = v.cards[i]!.html;
+      });
+    }
+    let wait = 0;
+    area.addEventListener('input', () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => {
+        // Otra tabla tiene otras preguntas: se olvidan las que estaban invertidas o quitadas.
+        choices = { ...freshChoices(), how: choices.how };
+        update();
+      }, 350);
+    });
+    root.addEventListener('change', (e) => {
+      const box = e.target as HTMLInputElement;
+      if (box.name === 'how') {
+        choices.how = box.value;
+        return update();
+      }
+      const kind = box.dataset.flip ? 'flip' : box.dataset.drop ? 'drop' : null;
+      if (!kind) return;
+      const j = Number(box.dataset[kind]);
+      if (box.checked) choices[kind].add(j);
+      else choices[kind].delete(j);
+      update();
+      root.querySelector<HTMLElement>(`[data-${kind}="${j}"]`)?.focus();
+    });
+    q('form').addEventListener('submit', (e) => e.preventDefault());
+    q('form').addEventListener('reset', () =>
+      setTimeout(() => {
+        choices = freshChoices();
+        update();
+      }),
+    );
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>
+
+<style>
+  .how {
+    margin-top: var(--space-6);
+  }
+  .demo .how label {
+    margin-top: 0;
+  }
+  .how .choices {
+    margin-top: var(--space-3);
+  }
+  .buttons {
+    margin-top: var(--space-4);
+  }
+  .buttons:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .about {
+    max-width: var(--measure);
+    margin: calc(-1 * var(--space-3)) 0 var(--space-6);
+  }
+  .body :global(.scroll) {
+    overflow-x: auto;
+  }
+  .body :global(table) {
+    width: 100%;
+    margin: 0;
+  }
+  .body :global(tbody th) {
+    font-weight: 400;
+  }
+  .body :global(.mark :is(th, td)) {
+    background: color-mix(in oklab, var(--series-2) 12%, var(--bg));
+  }
+  .body :global(td input) {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .demo .body :global(.plot text.on) {
+    fill: var(--bg);
+    font-size: 17px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    .body :global(:is(th, td)) {
+      padding-inline: var(--space-1);
+      font-size: var(--step--1);
+    }
+  }
+  .body :global(.ranges) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .body :global(.ranges li) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: 8px;
+  }
+  .body :global(.ranges .use) {
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .body :global(.ranges strong) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .body :global(.ranges small) {
+    display: block;
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+  .body :global(.rail) {
+    position: relative;
+    grid-column: span 2;
+    grid-row: 2;
+    height: 1.5rem;
+  }
+  .body :global(.rail i) {
+    position: absolute;
+    top: 0;
+  }
+  .body :global(.rail .zero) {
+    height: 100%;
+    border-left: 2px dashed var(--muted);
+  }
+  .body :global(.rail .span) {
+    top: calc(50% - 3px);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--series-1);
+  }
+  .body :global(.rail .mid) {
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--series-1);
+  }
+</style>

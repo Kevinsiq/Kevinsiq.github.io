@@ -1,0 +1,39 @@
+---
+title: ¿Quién necesita ayuda a tiempo?
+summary: Un modelo avisa qué estudiantes podrían abandonar la universidad. Mide cuánto se gana al esperar un semestre y a quién no ve.
+translationKey: aviso-temprano
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [educación, machine learning, abandono, equidad]
+---
+
+import WarningDemo from '../../../components/WarningDemo.astro';
+
+Una universidad quiere ofrecer tutoría a quien podría abandonar, pero no puede llamar a todos. ¿A quién llama primero? ¿Y **cuándo** lo sabe con suficiente seguridad?
+
+<WarningDemo lang="es" />
+
+## Qué encontré
+
+- **El primer semestre dice mucho más que la matrícula.** Con 30 cupos por cada 100 estudiantes, el día de la matrícula se llega al 53 % de quienes abandonan. Después del primer semestre, al 70 %. La pista más fuerte es cuántas materias aprobó.
+- **Los datos personales no hacen falta.** Agregar género, nacionalidad, estado civil o los estudios y trabajo de los padres no mejora el aviso de forma clara. Los dejé fuera.
+- **Hay una trampa.** Usar los pagos sube la nota del modelo, pero puede estar midiendo a quienes ya se fueron.
+- **No ve igual a todos.** Entre quienes tienen beca, abandonan pocos y el modelo llega solo a un tercio de ellos. Necesitan otra forma de seguimiento.
+
+## Cómo está hecho
+
+Usé datos anónimos de 4.424 estudiantes de una universidad de Portugal. Aprendí con tres cuartos y probé con el resto (1.106). Comparé una regresión logística con un modelo de árboles: rindieron casi igual, así que me quedé con la simple, que se puede explicar.
+
+En la prueba, el modelo ordena bien a dos estudiantes al azar 72 de cada 100 veces en la matrícula y 88 después del semestre (AUC).
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/aviso-temprano).
+
+## Límites
+
+- Es una sola institución y no es de Ecuador. Habría que entrenarlo de nuevo con datos locales.
+- Los datos no traen fecha. Algunos estudiantes pudieron irse durante el primer semestre, y para ellos el aviso llegaría tarde.
+- Un aviso no es un destino. Sirve para **ofrecer ayuda**, nunca para negar una matrícula o una beca.
+- Predecir quién abandona no dice si la tutoría funciona. Eso se mide aparte.
+
+Datos: Realinho, V., Vieira Martins, M., Machado, J. y Baptista, L. (2021), [Predict Students’ Dropout and Academic Success](https://doi.org/10.24432/C5MC89), UCI Machine Learning Repository (CC BY 4.0).

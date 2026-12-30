@@ -1,0 +1,39 @@
+---
+title: Who needs help in time?
+summary: A model flags which students may drop out of university. It measures how much waiting one semester gains, and whom it misses.
+translationKey: aviso-temprano
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [education, machine learning, dropout, fairness]
+---
+
+import WarningDemo from '../../../components/WarningDemo.astro';
+
+A university wants to offer tutoring to those who may drop out, but it cannot call everyone. Who does it call first? And **when** does it know with enough confidence?
+
+<WarningDemo lang="en" />
+
+## What I found
+
+- **The first semester says much more than enrolment.** With 30 places per 100 students, enrolment day reaches 53% of those who drop out. After the first semester, 70%. The strongest clue is how many courses they passed.
+- **Personal data is not needed.** Adding gender, nationality, marital status or the parents’ education and jobs does not clearly improve the warning. I left them out.
+- **There is a trap.** Using tuition payments raises the model’s score, but it may be measuring those who already left.
+- **It does not see everyone equally.** Few scholarship holders drop out, and the model reaches only a third of them. They need another kind of follow-up.
+
+## How it is built
+
+I used anonymous data from 4,424 students at a university in Portugal. I trained on three quarters and tested on the rest (1,106). I compared a logistic regression with a tree model: they performed almost the same, so I kept the simple one, which can be explained.
+
+In the test, the model ranks two random students correctly 72 times out of 100 at enrolment and 88 after the semester (AUC).
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/aviso-temprano).
+
+## Limits
+
+- It is a single institution, and not in Ecuador. It would have to be retrained on local data.
+- The data has no dates. Some students may have left during the first semester, and for them the warning would come too late.
+- A warning is not a destiny. It is meant to **offer help**, never to deny enrolment or a scholarship.
+- Predicting who drops out does not say whether tutoring works. That is measured separately.
+
+Data: Realinho, V., Vieira Martins, M., Machado, J. and Baptista, L. (2021), [Predict Students’ Dropout and Academic Success](https://doi.org/10.24432/C5MC89), UCI Machine Learning Repository (CC BY 4.0).

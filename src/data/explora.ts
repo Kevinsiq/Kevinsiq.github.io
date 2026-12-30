@@ -202,6 +202,53 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'examen',
+    href: { es: '/lab/analisis-de-examen/', en: '/en/lab/exam-analysis/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Mi examen está bien hecho?', en: 'Is my exam well made?' },
+    text: {
+      es: 'Descubre qué preguntas confunden y dónde puede estar mal la clave.',
+      en: 'Find out which questions confuse and where the key may be wrong.',
+    },
+  },
+  {
+    id: 'cuestionario',
+    href: { es: '/lab/analisis-de-cuestionario/', en: '/en/lab/questionnaire-analysis/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: {
+      es: '¿Mi cuestionario mide lo que creo?',
+      en: 'Does my questionnaire measure what I think?',
+    },
+    text: {
+      es: 'Fiabilidad, preguntas que sobran y cuántos temas mides de verdad.',
+      en: 'Reliability, spare questions and how many themes you really measure.',
+    },
+  },
+  {
+    id: 'cursos',
+    href: { es: '/lab/comparar-cursos/', en: '/en/lab/compare-courses/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Funcionó la nueva forma de enseñar?', en: 'Did the new way of teaching work?' },
+    text: {
+      es: 'Compara dos cursos aunque uno haya empezado mejor.',
+      en: 'Compare two courses even if one started ahead.',
+    },
+  },
+  {
+    id: 'aviso',
+    href: { es: '/lab/aviso-temprano/', en: '/en/lab/early-warning/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Quién necesita ayuda a tiempo?', en: 'Who needs help in time?' },
+    text: {
+      es: 'Qué estudiantes podrían abandonar, cuándo se sabe y a quién no ve el modelo.',
+      en: 'Which students may drop out, when you can know and whom the model misses.',
+    },
+  },
+  {
     id: 'nombres',
     href: { es: '/lab/unir-nombres/', en: '/en/lab/merge-names/' },
     kind: 'demo',
@@ -328,7 +375,7 @@ const areaList: Door[] = [
       es: ['Dónde hay más necesidad', 'Si una diferencia es real', 'Qué método corresponde'],
       en: ['Where need is greatest', 'Whether a difference is real', 'Which method fits'],
     },
-    works: ['impuesto', 'quito', 'pruebas'],
+    works: ['impuesto', 'cursos', 'cuestionario', 'quito', 'pruebas'],
   },
   {
     id: 'machine-learning',
@@ -341,7 +388,7 @@ const areaList: Door[] = [
       es: ['Qué pasará', 'A quién le pasará', 'Por qué lo dice el modelo'],
       en: ['What will happen', 'Who it will happen to', 'Why the model says so'],
     },
-    works: ['credito', 'futbol', 'pronosticos', 'clientes', 'quito'],
+    works: ['credito', 'aviso', 'futbol', 'pronosticos', 'clientes', 'quito'],
   },
   {
     id: 'deep-learning',
@@ -432,10 +479,10 @@ const professionList: Door[] = [
       en: 'Know whether a class worked, not only whether people liked it.',
     },
     questions: {
-      es: ['Si un método enseña mejor', 'Si el cambio es casualidad', 'A cuántos encuestar'],
-      en: ['Whether a method teaches better', 'Whether a change is chance', 'How many to survey'],
+      es: ['Si un examen está bien hecho', 'Si un método enseña mejor', 'Quién necesita ayuda'],
+      en: ['Whether an exam is well made', 'Whether a method teaches better', 'Who needs help'],
     },
-    works: ['pruebas', 'quito'],
+    works: ['examen', 'cursos', 'aviso', 'pruebas'],
   },
   {
     id: 'psicologia',
@@ -445,14 +492,18 @@ const professionList: Door[] = [
       en: 'Measure what cannot be seen, with the analysis that fits.',
     },
     questions: {
-      es: ['Si una terapia cambió algo', 'Cómo analizar una escala', 'Cuántas personas necesito'],
+      es: [
+        'Si un cuestionario es fiable',
+        'Si una terapia cambió algo',
+        'Cuántas personas necesito',
+      ],
       en: [
+        'Whether a questionnaire is reliable',
         'Whether a therapy changed anything',
-        'How to analyze a scale',
         'How many people I need',
       ],
     },
-    works: ['pruebas', 'impuesto'],
+    works: ['cuestionario', 'pruebas', 'impuesto'],
   },
   {
     id: 'salud',
@@ -534,7 +585,7 @@ const professionList: Door[] = [
       es: ['Qué prueba corresponde', 'Cuántos datos necesito', 'Cómo reportarlo'],
       en: ['Which test fits', 'How much data I need', 'How to report it'],
     },
-    works: ['pruebas', 'impuesto', 'quito'],
+    works: ['cuestionario', 'pruebas', 'impuesto', 'quito'],
   },
 ];
 

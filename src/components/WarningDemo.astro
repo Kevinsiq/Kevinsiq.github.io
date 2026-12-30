@@ -1,0 +1,151 @@
+---
+/** Aviso temprano: a cuántos estudiantes se llega según los cupos de tutoría y el momento. */
+import '../styles/demo.css';
+import { percent } from '../lib/format';
+import { groupRows, slots, START, trapBars, warningView } from '../lib/warning';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = warningView(lang, START);
+const t = {
+  es: {
+    title: '¿A quién llamo primero?',
+    badge: 'Datos reales, anónimos',
+    slot: 'Estudiantes que tu equipo puede atender, de cada 100:',
+    reach: 'De quienes abandonarían, a cuántos llegas',
+    trap: 'La trampa: los pagos',
+    trapText:
+      'Abandono según el estado de los pagos. Parece la mejor pista, pero los datos no dicen cuándo se registró. Quien ya se fue deja de pagar: sería avisar tarde.',
+    fair: '¿Avisa igual para todos?',
+    head: ['Grupo', 'Llega a quienes abandonan', 'Avisa de más'],
+    fairText: 'Con 30 cupos por cada 100, después del primer semestre.',
+  },
+  en: {
+    title: 'Who do I call first?',
+    badge: 'Real, anonymous data',
+    slot: 'Students your team can support, out of 100:',
+    reach: 'Of those who would drop out, how many you reach',
+    trap: 'The trap: tuition fees',
+    trapText:
+      'Dropout by payment status. It looks like the best clue, but the data does not say when it was recorded. Someone who already left stops paying: the warning would come too late.',
+    fair: 'Does it warn everyone equally?',
+    head: ['Group', 'Reaches those who drop out', 'Unneeded warnings'],
+    fairText: 'With 30 places per 100, after the first semester.',
+  },
+}[lang];
+---
+
+<section class="warning demo broad" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <form class="fields" autocomplete="off">
+    <label>
+      <span>
+        {t.slot} <output>{START}</output>
+      </span>
+      <input
+        type="range"
+        min={slots[0]}
+        max={slots.at(-1)}
+        step={slots[1]! - slots[0]!}
+        value={START}
+      />
+    </label>
+  </form>
+  <p class="insight" aria-live="polite">
+    {v.insight}
+  </p>
+  <dl class="kpis" set:html={v.kpis} />
+  <div class="cards">
+    <div class="card wide">
+      <h2>{t.reach}</h2>
+      <ul class="race" data-reach set:html={v.reach} />
+    </div>
+    <div class="card">
+      <h2>{t.trap}</h2>
+      <ul class="race">
+        {trapBars(lang).map(([name, p, main]) => (
+          <li class:list={{ first: main }}>
+            <span>{name}</span>
+            <span class="track">
+              <i style={`width:${p * 100}%`} />
+            </span>
+            <strong>{percent(p, lang)}</strong>
+          </li>
+        ))}
+      </ul>
+      <p class="small">{t.trapText}</p>
+    </div>
+    <div class="card">
+      <h2>{t.fair}</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              {t.head.map((h) => (
+                <th scope="col">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {groupRows(lang).map((r) => (
+              <tr>
+                <th scope="row">{r.name}</th>
+                <td>{r.reach}</td>
+                <td>{r.noise}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">{t.fairText}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { warningView } from '../lib/warning';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.warning')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const range = q<HTMLInputElement>('input');
+    range.addEventListener('input', () => {
+      const v = warningView(root.dataset.lang as Lang, Number(range.value));
+      q('output').textContent = range.value;
+      q('.insight').textContent = v.insight;
+      q('.kpis').innerHTML = v.kpis;
+      q('[data-reach]').innerHTML = v.reach;
+    });
+  }
+</script>
+
+<style>
+  .demo label {
+    color: var(--text);
+  }
+  output {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    margin: 0;
+    width: 100%;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  @media (max-width: 40rem) {
+    :is(th, td) {
+      padding-inline: var(--space-1);
+    }
+  }
+</style>

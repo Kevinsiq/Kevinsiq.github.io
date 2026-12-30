@@ -1,0 +1,38 @@
+---
+title: ¿Mi cuestionario mide lo que creo?
+summary: Pega las respuestas de tu encuesta y mira si las preguntas van juntas, cuál sobra y cuántos temas mides de verdad.
+translationKey: analisis-de-cuestionario
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [psicología, psicometría, tesis, encuestas, alfa de Cronbach]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Muchas tesis con encuestas reportan un **alfa de Cronbach** y siguen adelante. Un alfa aceptable no prueba que el cuestionario mida una sola cosa.
+
+<PasteDemo id="cuestionario" lang="es" />
+
+## Prueba esto en orden
+
+1. **Invierte la pregunta 3.** Está redactada al revés que las demás, un descuido muy común. El alfa sube de 0,58 a 0,73.
+2. **Quita la 6.** No va con ninguna otra. El alfa sube a 0,77.
+3. **Mira los temas.** Aunque 0,77 suena bien, el cuestionario mide **dos temas**. Por separado, cada uno llega a 0,83 y 0,81.
+
+Sumar los dos temas en un solo puntaje mezclaría cosas distintas, y el alfa no lo habría avisado.
+
+## Cómo está hecho
+
+- **Alfa**, con su intervalo de confianza (método de Feldt).
+- **Omega**, que no exige que todas las preguntas pesen igual.
+- **Número de temas**, con análisis paralelo: cuenta los que pesan más de lo que daría el azar.
+- **Reparto de preguntas**, con componentes principales y giro varimax.
+
+Los cálculos corren en tu navegador y dan lo mismo que el [código abierto en Python](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/analisis-cuestionario). Los datos del ejemplo son inventados.
+
+## Límites
+
+- Sirve para explorar. Para validar un cuestionario hacen falta además un análisis factorial confirmatorio, jueces expertos y una muestra suficiente.
+- Trata las respuestas del 1 al 5 como números. Con pocas opciones o respuestas muy cargadas a un lado, conviene usar correlaciones policóricas.
+- No quites una pregunta solo porque sube el alfa. Primero léela.

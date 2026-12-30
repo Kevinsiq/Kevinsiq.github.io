@@ -8,7 +8,7 @@ export const num = (n: number, lang: Lang, digits = 0) =>
     useGrouping: 'always',
   } as Intl.NumberFormatOptions);
 export const percent = (n: number, lang: Lang, digits = 0) =>
-  `${num(n * 100, lang, digits)}${lang === 'es' ? ' ' : ''}%`;
+  `${num(n * 100, lang, digits)}${lang === 'es' ? '\u00a0' : ''}%`;
 export const escapeHtml = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 export const kpi = (k: string, v: string, sub: string) =>
