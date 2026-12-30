@@ -64,15 +64,15 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
         <p class="small muted">{t.chartNote}</p>
       </figure>
       <div class="card">
-        <h3>{t.productsTitle}</h3>
+        <h2>{t.productsTitle}</h2>
         <ul class="rows" data-slot="products" set:html={p.products} />
       </div>
       <div class="card">
-        <h3>{t.customersTitle}</h3>
+        <h2>{t.customersTitle}</h2>
         <ul class="rows" data-slot="customers" set:html={p.customers} />
       </div>
       <div class="card wide">
-        <h3>{t.nextTitle}</h3>
+        <h2>{t.nextTitle}</h2>
         <p data-slot="outlook" set:html={p.outlook} />
       </div>
     </div>
@@ -357,7 +357,7 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
     }
   }
   figcaption,
-  h3 {
+  h2 {
     margin: 0 0 var(--space-3);
     font-size: var(--step-0);
     font-weight: 600;
