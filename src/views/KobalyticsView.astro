@@ -87,6 +87,8 @@ const t = {
       'Precios de referencia en dólares. Cada proyecto es distinto: te envío una cotización cerrada antes de empezar.',
     studentsTitle: 'Para estudiantes',
     studentsIntro: 'Precios más bajos para estudiantes de colegio y universidad.',
+    workshop: '¿Estás con la tesis?',
+    workshopLink: 'Mira el taller en vivo de cuatro clases',
     quote: 'Cotizar',
     socialTitle: 'Contenido',
     socialIntro:
@@ -151,6 +153,8 @@ const t = {
       'Reference prices in US dollars. Every project is different: I send you a fixed quote before starting.',
     studentsTitle: 'For students',
     studentsIntro: 'Lower prices for high school and university students.',
+    workshop: 'Working on your thesis?',
+    workshopLink: 'See the four-class live workshop (in Spanish)',
     quote: 'Get a quote',
     socialTitle: 'Content',
     socialIntro:
@@ -309,6 +313,9 @@ const demoRows: Row[] = demos.map((d) => ({
   <section id="estudiantes" class="block prose students" aria-labelledby="students-title">
     <h2 id="students-title">{t.studentsTitle}</h2>
     <p class="muted">{t.studentsIntro}</p>
+    <p>
+      {t.workshop} <a href="/kobalytics/taller-de-tesis/">{t.workshopLink}</a>
+    </p>
     <ul class="catalog">
       {prices.estudiantes.map((item) => (
         <li>

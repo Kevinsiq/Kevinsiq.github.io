@@ -74,6 +74,7 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - Red neuronal en vivo (Lab): `src/lib/net.ts` y `NetDemo.astro` entrenan en el navegador; `red-en-vivo/red.py` hace lo mismo con PyTorch.
 - Revisar un archivo (Lab): `auditar-archivo/auditar.py` y `src/lib/audit.ts` tienen las mismas reglas; si cambias una, cámbiala en los dos. La lectura de .xlsx/.csv es común: `src/lib/read-table.ts`.
 - Guía de tesis (`/aprende/que-prueba-uso/`): `guia-tesis/ejemplos.py` resuelve los ejemplos y `guia-tesis/pdf.py` arma los PDF de `public/guias/`. Textos en `src/data/guia-tesis-textos.json`.
+- Taller de tesis (`/kobalytics/taller-de-tesis/`, solo en español): precio, fechas y duración en `src/data/taller.json`, que Kevin edita en `/admin/`. Sin precio y fechas la página solo reúne interesados; nunca los inventes. El temario está en el repo privado (`taller/temario.md`).
 - Números y piezas comunes de los demos: `src/lib/format.ts` y `calibration.ts`; la clase `broad` de `demo.css` los hace anchos.
 - Testimonios: `src/data/testimonios.json`, solo reales y con permiso marcado; la sección aparece cuando hay al menos uno.
 - `/admin/` (`src/pages/admin/`, `src/admin/config.ts`): panel Sveltia CMS para que Kevin edite CV, precios y textos. Guarda commits directos en `main` con el token de Kevin (solo en su navegador). Si agregas un campo a `src/data/cv.json` o `precios.json`, agrégalo también en `src/admin/config.ts`.
