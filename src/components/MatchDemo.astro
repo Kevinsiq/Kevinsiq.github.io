@@ -1,0 +1,164 @@
+---
+/** Nombres repetidos: cuántas letras de diferencia aceptar, qué se une y qué debe revisar una persona. */
+import '../styles/demo.css';
+import { sampleNames } from '../lib/match';
+import { matchView, START } from '../lib/match-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = matchView(lang, sampleNames, START);
+if (typeof v === 'string') throw new Error(v);
+const t = {
+  es: {
+    title: 'Lista de proveedores',
+    badge: ['Nombres inventados', 'Tus datos'],
+    list: 'La lista, un nombre por línea. Cámbiala por la tuya: no sale de tu computadora.',
+    limit: 'Letras de diferencia que aceptas:',
+    reset: 'Volver al ejemplo',
+    save: 'Descargar la tabla',
+    file: 'nombres-unificados.csv',
+    joined: 'Lo que se une',
+    review: 'Lo que debe mirar una persona',
+  },
+  en: {
+    title: 'Supplier list',
+    badge: ['Invented names', 'Your data'],
+    list: 'The list, one name per line. Replace it with yours: it never leaves your computer.',
+    limit: 'Letters of difference you accept:',
+    reset: 'Back to the sample',
+    save: 'Download the table',
+    file: 'unified-names.csv',
+    joined: 'What gets merged',
+    review: 'What a person should check',
+  },
+}[lang];
+---
+
+<section class="match demo broad" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge" data-sample={t.badge[0]} data-own={t.badge[1]}>
+      {t.badge[0]}
+    </span>
+  </header>
+  <form class="fields" autocomplete="off">
+    <label>
+      {t.list}
+      <textarea name="names" spellcheck="false" set:text={sampleNames.join('\n')} />
+    </label>
+    <label class="limit">
+      <span>
+        {t.limit} <output>{START}</output>
+      </span>
+      <input type="range" name="limit" min="0" max="5" step="1" value={START} />
+    </label>
+    <p class="buttons">
+      <button type="button" class="btn" data-save={t.file}>
+        {t.save}
+      </button>
+      <button type="reset" class="btn" hidden>
+        {t.reset}
+      </button>
+    </p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" data-slot="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <dl class="kpis" data-slot="kpis" set:html={v.kpis} />
+    <div class="cards">
+      <div class="card">
+        <h2>{t.joined}</h2>
+        <ul class="rows" data-slot="joined" set:html={v.joined} />
+      </div>
+      <div class="card">
+        <h2>{t.review}</h2>
+        <ul class="rows" data-slot="review" set:html={v.review} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { sampleNames } from '../lib/match';
+  import { matchView, readNames } from '../lib/match-view';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.match')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const form = q<HTMLFormElement>('form');
+    const area = q<HTMLTextAreaElement>('textarea');
+    const range = q<HTMLInputElement>('[type=range]');
+    const badge = q<HTMLElement>('.badge');
+    const save = q<HTMLButtonElement>('[data-save]');
+    const sample = area.value;
+    let names = sampleNames;
+    let csv = '';
+
+    function update() {
+      const v = matchView(root.dataset.lang as Lang, names, Number(range.value));
+      const ok = typeof v !== 'string';
+      const own = names !== sampleNames;
+      q<HTMLElement>('.status').textContent = ok ? '' : v;
+      q<HTMLElement>('.results').hidden = !ok;
+      save.hidden = !ok;
+      q('output').textContent = range.value;
+      badge.textContent = own ? badge.dataset.own! : badge.dataset.sample!;
+      q<HTMLElement>('[type=reset]').hidden = !own;
+      if (!ok) return;
+      csv = v.csv();
+      q('[data-slot=insight]').textContent = v.insight;
+      for (const k of ['kpis', 'joined', 'review'] as const) q(`[data-slot=${k}]`).innerHTML = v[k];
+    }
+    let wait = 0;
+    area.addEventListener('input', () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => {
+        names = area.value === sample ? sampleNames : readNames(area.value);
+        update();
+      }, 250);
+    });
+    range.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () =>
+      setTimeout(() => {
+        names = sampleNames;
+        update();
+      }),
+    );
+    save.addEventListener('click', () => {
+      if (!csv) update();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = save.dataset.save!;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+</script>
+
+<style>
+  .demo .limit {
+    margin-top: var(--space-6);
+    color: var(--text);
+  }
+  output {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+  .demo .card h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+  }
+  .rows :global(b) {
+    font-weight: 600;
+  }
+  .demo .rows :global(.alert) {
+    color: var(--series-2);
+    font-weight: 600;
+  }
+</style>
