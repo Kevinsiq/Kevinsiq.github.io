@@ -1,0 +1,746 @@
+---
+/**
+ * Mapa interactivo de prioridad de inversión en Quito, con los resultados
+ * públicos de la tesis (scripts/quito-sectores.py). Las cifras iniciales salen
+ * del build; el mapa se dibuja en un canvas porque son 7175 sectores.
+ */
+import { readFileSync } from 'node:fs';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const map = JSON.parse(readFileSync('public/lab/datos/quito-sectores.json', 'utf8')) as {
+  parroquias: string[];
+  sectores: number[][];
+};
+const top = map.parroquias
+  .map((name, i) => ({
+    name,
+    i,
+    people: map.sectores.reduce((a, s) => a + (s[0] === i && s[1]! > 0 ? s[4]! : 0), 0),
+  }))
+  .sort((a, b) => b.people - a.people)
+  .slice(0, 6);
+const nf = (v: number, d = 0) =>
+  v.toLocaleString(lang === 'es' ? 'es-EC' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  });
+
+const t = {
+  es: {
+    title: 'Prioridad de inversión pública en Quito',
+    badge: 'Datos públicos',
+    zone: 'Zona',
+    city: 'Ciudad de Quito',
+    all: 'Todo el cantón',
+    parishes: 'Parroquias',
+    layer: 'Capa',
+    layers: {
+      nivel: 'Nivel de prioridad',
+      indice: 'Índice de necesidad',
+      nbi: 'NBI, medida oficial',
+      lisa: 'Agrupaciones espaciales',
+    },
+    insight:
+      'Todo el cantón: 313 de 7.175 sectores tienen prioridad alta. Son el 2,3 % de la población y 9 de cada 10 son rurales.',
+    kpis: ['Sectores en prioridad alta', 'Población en alta o media', 'Índice medio', 'NBI medio'],
+    mapLabel: 'Mapa de los sectores censales. Elige una parroquia en la lista para ver sus cifras.',
+    loading: 'Cargando el mapa…',
+    noscript: 'El mapa necesita JavaScript. Las cifras y la lista de parroquias se ven sin él.',
+    whyTitle: 'Qué distingue a la prioridad alta',
+    whyDesc: 'Distancia al promedio del cantón, en desviaciones estándar.',
+    why: [
+      ['Sin alcantarillado', 3.41],
+      ['Sin recolección de basura', 3.36],
+      ['Sin agua por red pública', 3.18],
+      ['Distancia al transporte', 3.04],
+      ['Distancia a una vía principal', 2.92],
+      ['Distancia a educación', 2.84],
+    ],
+    trustTitle: '¿Se puede confiar?',
+    trust: [
+      ['0,760', 'correlación con la medida oficial (NBI)'],
+      ['0,949', 'estabilidad de los niveles al repetir con otras muestras; 1 es idéntico'],
+      ['0,875', 'I de Moran: los sectores parecidos están juntos'],
+    ],
+    topTitle: 'Dónde vive más gente en prioridad alta o media',
+    people: 'personas',
+    credit:
+      'Resultados de la tesis de Esteban Guachamín, Kevin Iza y Brayan Morales (2026). Fuentes: INEC, Censo 2022; Municipio del DMQ; Copernicus DEM; © colaboradores de OpenStreetMap (ODbL).',
+    download: 'Descargar los datos del mapa (JSON)',
+  },
+  en: {
+    title: 'Public investment priority in Quito',
+    badge: 'Public data',
+    zone: 'Area',
+    city: 'City of Quito',
+    all: 'Whole canton',
+    parishes: 'Parishes',
+    layer: 'Layer',
+    layers: {
+      nivel: 'Priority level',
+      indice: 'Need index',
+      nbi: 'NBI, official measure',
+      lisa: 'Spatial clusters',
+    },
+    insight:
+      'Whole canton: 313 of 7,175 sectors are high priority. They hold 2.3% of the population, and 9 in 10 are rural.',
+    kpis: ['High-priority sectors', 'Population in high or medium', 'Mean index', 'Mean NBI'],
+    mapLabel: 'Map of census sectors. Choose a parish in the list to see its figures.',
+    loading: 'Loading the map…',
+    noscript: 'The map needs JavaScript. The figures and the parish list work without it.',
+    whyTitle: 'What sets high priority apart',
+    whyDesc: 'Distance from the canton average, in standard deviations.',
+    why: [
+      ['No sewerage', 3.41],
+      ['No waste collection', 3.36],
+      ['No piped public water', 3.18],
+      ['Distance to transport', 3.04],
+      ['Distance to a main road', 2.92],
+      ['Distance to education', 2.84],
+    ],
+    trustTitle: 'Can it be trusted?',
+    trust: [
+      ['0.760', 'correlation with the official measure (NBI)'],
+      ['0.949', 'stability of the levels when repeated on other samples; 1 is identical'],
+      ['0.875', 'Moran’s I: similar sectors are close together'],
+    ],
+    topTitle: 'Where most people live in high or medium priority',
+    people: 'people',
+    credit:
+      'Results from the thesis by Esteban Guachamín, Kevin Iza and Brayan Morales (2026). Sources: INEC, 2022 Census; Municipality of the DMQ; Copernicus DEM; © OpenStreetMap contributors (ODbL).',
+    download: 'Download the map data (JSON)',
+  },
+}[lang];
+
+// Vista inicial (ciudad), igual a la que recalcula el navegador.
+const city = map.sectores.filter((s) => s[6] === 1);
+const add = (f: (s: number[]) => number) => city.reduce((a, s) => a + f(s), 0);
+const unit = lang === 'es' ? '\u00a0%' : '%';
+const high = nf(add((s) => (s[1] === 2 ? 1 : 0)));
+const share = nf((add((s) => (s[1] ? s[4]! : 0)) / add((s) => s[4]!)) * 100, 1) + unit;
+const first = {
+  insight:
+    lang === 'es'
+      ? `${t.city}: ${high} de ${nf(city.length)} sectores tienen prioridad alta. El ${share} de su población vive en prioridad alta o media.`
+      : `${t.city}: ${high} of ${nf(city.length)} sectors are high priority. ${share} of its population lives in high or medium priority.`,
+  kpis: [
+    `${high} / ${nf(city.length)}`,
+    share,
+    nf(add((s) => s[2]!) / city.length / 10, 1),
+    nf(add((s) => s[3]!) / city.length / 10, 1) + unit,
+  ],
+};
+---
+
+<section class="qmap" data-lang={lang} data-canton={t.insight} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <p class="insight" aria-live="polite">
+    {first.insight}
+  </p>
+
+  <div class="cols">
+    <div class="card mapcard">
+      <form class="small">
+        <label>
+          {t.zone}
+          <select name="zone">
+            <option value="city">{t.city}</option>
+            <option value="all">{t.all}</option>
+            <optgroup label={t.parishes}>
+              {map.parroquias.map((p, i) => (
+                <option value={i}>{p}</option>
+              ))}
+            </optgroup>
+          </select>
+        </label>
+        <label>
+          {t.layer}
+          <select name="layer">
+            {Object.entries(t.layers).map(([k, v]) => (
+              <option value={k}>{v}</option>
+            ))}
+          </select>
+        </label>
+      </form>
+      <div class="stage">
+        <canvas role="img" aria-label={t.mapLabel}></canvas>
+        <p class="status small muted">{t.loading}</p>
+        <noscript>
+          <p class="small">{t.noscript}</p>
+        </noscript>
+      </div>
+      <ul class="legend small" role="list"></ul>
+    </div>
+
+    <div class="side">
+      <dl class="kpis">
+        {t.kpis.map((k, i) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{first.kpis[i]}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="card">
+        <p class="h">{t.whyTitle}</p>
+        <p class="small muted">{t.whyDesc}</p>
+        <ul class="bars small" role="list">
+          {t.why.map(([k, v]) => (
+            <li>
+              <span>{k}</span>
+              <span class="track">
+                <span style={`width:${(Number(v) / 3.5) * 100}%`} />
+              </span>
+              <span class="num">+{nf(Number(v), 1)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card">
+        <p class="h">{t.trustTitle}</p>
+        <ul class="trust small" role="list">
+          {t.trust.map(([v, k]) => (
+            <li>
+              <strong class="num">{v}</strong>
+              <span>{k}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card">
+        <p class="h">{t.topTitle}</p>
+        <ol class="top small" role="list">
+          {top.map((p) => (
+            <li>
+              <button type="button" data-zone={p.i}>
+                {p.name}
+              </button>
+              <span class="num">
+                {nf(p.people)} {t.people}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip small" hidden></div>
+  <p class="small muted credit">
+    {t.credit}
+    <br />
+    <a href="/lab/datos/quito-sectores.json" download>
+      {t.download}
+    </a>
+  </p>
+</section>
+
+<script>
+  type Sector = [number, number, number, number, number, number, number];
+  interface MapData {
+    parroquias: string[];
+    sectores: Sector[];
+    formas: number[][][];
+  }
+  type Layer = 'nivel' | 'indice' | 'nbi' | 'lisa';
+  const words = {
+    es: {
+      levels: ['Baja', 'Media', 'Alta'],
+      lisa: [
+        'Sin patrón claro',
+        'Necesidad alta agrupada',
+        'Necesidad baja agrupada',
+        'Alta entre bajas',
+        'Baja entre altas',
+      ],
+      priority: 'Prioridad',
+      index: 'Índice',
+      people: 'personas',
+      none: 'Sin parroquia asignada',
+      insight: (name: string, high: string, n: string, pct: string) =>
+        `${name}: ${high} de ${n} sectores tienen prioridad alta. El ${pct} de su población vive en prioridad alta o media.`,
+    },
+    en: {
+      levels: ['Low', 'Medium', 'High'],
+      lisa: [
+        'No clear pattern',
+        'High need, clustered',
+        'Low need, clustered',
+        'High among low',
+        'Low among high',
+      ],
+      priority: 'Priority',
+      index: 'Index',
+      people: 'people',
+      none: 'No assigned parish',
+      insight: (name: string, high: string, n: string, pct: string) =>
+        `${name}: ${high} of ${n} sectors are high priority. ${pct} of its population lives in high or medium priority.`,
+    },
+  };
+
+  async function setup(root: HTMLElement) {
+    const lang = root.dataset.lang as keyof typeof words;
+    const w = words[lang];
+    const nf = (v: number, d = 0) =>
+      v.toLocaleString(lang === 'es' ? 'es-EC' : 'en-US', {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+    const pct = (v: number) => `${nf(v, 1)}${lang === 'es' ? '\u00a0%' : '%'}`;
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const canvas = q<HTMLCanvasElement>('canvas');
+    const status = q<HTMLElement>('.status');
+    const tip = q<HTMLElement>('.tip');
+    const insight = q<HTMLElement>('.insight');
+    const canton = root.dataset.canton!;
+    const form = q<HTMLFormElement>('form');
+    const zoneSel = form.elements.namedItem('zone') as HTMLSelectElement;
+    const layerSel = form.elements.namedItem('layer') as HTMLSelectElement;
+
+    const res = await fetch('/lab/datos/quito-sectores.json');
+    if (!res.ok) throw new Error(String(res.status));
+    const data = (await res.json()) as MapData;
+    const shapes = data.formas.map((rings) => {
+      const path = new Path2D();
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (const r of rings) {
+        let x = 0;
+        let y = 0;
+        for (let i = 0; i < r.length; i += 2) {
+          x += r[i]!;
+          y += r[i + 1]!;
+          if (i === 0) path.moveTo(x, y);
+          else path.lineTo(x, y);
+          x0 = Math.min(x0, x);
+          x1 = Math.max(x1, x);
+          y0 = Math.min(y0, y);
+          y1 = Math.max(y1, y);
+        }
+        path.closePath();
+      }
+      return { path, box: [x0, y0, x1, y1] as const };
+    });
+    status.remove();
+
+    let view = { k: 1, dx: 0, dy: 0 };
+    let hover = -1;
+    const inZone = (s: Sector) =>
+      zoneSel.value === 'all' || (zoneSel.value === 'city' ? s[6] === 1 : s[0] === +zoneSel.value);
+    const step = (v: number, cuts: number[]) => cuts.filter((c) => v >= c).length;
+    const cuts = { indice: [10, 20, 30, 45], nbi: [10, 20, 40, 60] };
+    const token = (s: Sector, layer: Layer) => {
+      if (layer === 'nivel') return ['--m1', '--m3', '--m5'][s[1]]!;
+      if (layer === 'lisa') return ['--m0', '--hot', '--m3', '--hot2', '--m2'][s[5]]!;
+      return `--m${1 + step((layer === 'nbi' ? s[3] : s[2]) / 10, cuts[layer])}`;
+    };
+
+    const draw = () => {
+      const css = getComputedStyle(root);
+      const color = (name: string) => css.getPropertyValue(name).trim();
+      const layer = layerSel.value as Layer;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      const W = canvas.clientWidth;
+      const H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      data.sectores.forEach((s, i) => {
+        if (!inZone(s)) return;
+        const b = shapes[i]!.box;
+        x0 = Math.min(x0, b[0]);
+        y0 = Math.min(y0, b[1]);
+        x1 = Math.max(x1, b[2]);
+        y1 = Math.max(y1, b[3]);
+      });
+      const k = Math.min(W / (x1 - x0), H / (y1 - y0)) * 0.97;
+      view = { k, dx: W / 2 - ((x0 + x1) / 2) * k, dy: H / 2 - ((y0 + y1) / 2) * k };
+      const c = canvas.getContext('2d')!;
+      c.setTransform(dpr * k, 0, 0, dpr * k, dpr * view.dx, dpr * view.dy);
+      c.lineJoin = 'round';
+      const fills = new Map<string, string>();
+      data.sectores.forEach((s, i) => {
+        const b = shapes[i]!.box;
+        if (b[2] * k + view.dx < 0 || b[0] * k + view.dx > W) return;
+        if (b[3] * k + view.dy < 0 || b[1] * k + view.dy > H) return;
+        const name = token(s, layer);
+        if (!fills.has(name)) fills.set(name, color(name));
+        c.globalAlpha = inZone(s) ? 1 : 0.16;
+        c.fillStyle = fills.get(name)!;
+        c.fill(shapes[i]!.path);
+        c.strokeStyle = color('--bg');
+        c.lineWidth = 0.35 / k;
+        c.stroke(shapes[i]!.path);
+      });
+      c.globalAlpha = 1;
+      if (hover >= 0) {
+        c.strokeStyle = color('--text');
+        c.lineWidth = 2 / k;
+        c.stroke(shapes[hover]!.path);
+      }
+    };
+
+    const legend = () => {
+      const layer = layerSel.value as Layer;
+      const items: [string, string][] =
+        layer === 'nivel'
+          ? w.levels.map((l, i) => [['--m1', '--m3', '--m5'][i]!, l])
+          : layer === 'lisa'
+            ? [
+                ['--hot', w.lisa[1]!],
+                ['--m3', w.lisa[2]!],
+                ['--m0', w.lisa[0]!],
+              ]
+            : [0, ...cuts[layer]].map((v, i, a) => [
+                `--m${i + 1}`,
+                `${i === a.length - 1 ? `${v}+` : `${v}–${a[i + 1]}`}${layer === 'nbi' ? '\u00a0%' : ''}`,
+              ]);
+      q('.legend').replaceChildren(
+        ...items.map(([color, label]) => {
+          const li = document.createElement('li');
+          const sq = document.createElement('span');
+          sq.style.background = `var(${color})`;
+          li.append(sq, label);
+          return li;
+        }),
+      );
+    };
+
+    const figures = () => {
+      const sel = data.sectores.filter(inZone);
+      const pop = sel.reduce((a, s) => a + s[4], 0);
+      const high = sel.filter((s) => s[1] === 2).length;
+      const share = (sel.reduce((a, s) => a + (s[1] ? s[4] : 0), 0) / pop) * 100;
+      const mean = (k: 2 | 3) => sel.reduce((a, s) => a + s[k], 0) / sel.length / 10;
+      const values = [`${nf(high)} / ${nf(sel.length)}`, pct(share), nf(mean(2), 1), pct(mean(3))];
+      root.querySelectorAll('.kpis dd').forEach((dd, i) => (dd.textContent = values[i]!));
+      const name = zoneSel.selectedOptions[0]!.text;
+      insight.textContent =
+        zoneSel.value === 'all' ? canton : w.insight(name, nf(high), nf(sel.length), pct(share));
+    };
+
+    const update = () => {
+      hover = -1;
+      tip.hidden = true;
+      draw();
+      legend();
+      figures();
+    };
+    const find = (e: MouseEvent) => {
+      const box = canvas.getBoundingClientRect();
+      const x = (e.clientX - box.left - view.dx) / view.k;
+      const y = (e.clientY - box.top - view.dy) / view.k;
+      const c = canvas.getContext('2d')!;
+      c.save();
+      c.resetTransform();
+      const i = shapes.findIndex(
+        ({ box: b, path }) =>
+          x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && c.isPointInPath(path, x, y),
+      );
+      c.restore();
+      return i;
+    };
+    canvas.addEventListener('pointermove', (e) => {
+      const i = find(e);
+      if (i !== hover) {
+        hover = i;
+        draw();
+      }
+      tip.hidden = i < 0;
+      canvas.style.cursor = i < 0 ? 'default' : 'pointer';
+      if (i < 0) return;
+      const s = data.sectores[i]!;
+      tip.textContent = `${data.parroquias[s[0]] ?? w.none} · ${w.priority}: ${w.levels[s[1]]} · ${w.index}: ${nf(s[2] / 10, 1)} · NBI: ${pct(s[3] / 10)} · ${nf(s[4])} ${w.people}`;
+      const box = root.getBoundingClientRect();
+      tip.style.left = `${Math.max(4, Math.min(box.width - tip.offsetWidth - 4, e.clientX - box.left + 14))}px`;
+      tip.style.top = `${e.clientY - box.top + 18}px`;
+    });
+    canvas.addEventListener('pointerleave', () => {
+      hover = -1;
+      tip.hidden = true;
+      draw();
+    });
+    canvas.addEventListener('click', (e) => {
+      const parish = data.sectores[find(e)]?.[0] ?? -1;
+      if (parish < 0) return;
+      zoneSel.value = zoneSel.value === String(parish) ? 'all' : String(parish);
+      update();
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('change', update);
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-zone]'))
+      b.addEventListener('click', () => {
+        zoneSel.value = b.dataset.zone!;
+        update();
+        form.scrollIntoView({ block: 'nearest' });
+      });
+    new ResizeObserver(draw).observe(canvas);
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributeFilter: ['data-theme'],
+    });
+    update();
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.qmap'))
+    setup(root).catch(() => {
+      const status = root.querySelector<HTMLElement>('.status');
+      if (status)
+        status.textContent =
+          root.dataset.lang === 'es'
+            ? 'No se pudo cargar el mapa. Recarga la página para intentarlo otra vez.'
+            : 'The map could not be loaded. Reload the page to try again.';
+    });
+</script>
+
+<style>
+  .qmap {
+    /* Escala de un solo tono, de menor a mayor necesidad. */
+    --m0: #dfe6eb;
+    --m1: #cfe0f1;
+    --m2: #a3c4e4;
+    --m3: #5f97cf;
+    --m4: #2a65a6;
+    --m5: #0d3565;
+    --hot: #b4532e;
+    --hot2: #e0a48d;
+    position: relative;
+    width: max(100%, min(var(--wide), calc(100vw - 2 * var(--space-6) - 1rem)));
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    border: var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  :global([data-theme='dark']) .qmap {
+    --m0: #1b2f40;
+    --m1: #17395a;
+    --m2: #24578a;
+    --m3: #3d80c2;
+    --m4: #7db3ea;
+    --m5: #dcecfb;
+    --hot: #e5875f;
+    --hot2: #7d4a36;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .title,
+  .h {
+    margin: 0;
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.75rem;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+  }
+  .insight {
+    max-width: 52rem;
+    margin: var(--space-4) 0 var(--space-6);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .cols,
+  .side {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    min-width: 0;
+  }
+  .card,
+  .kpis div {
+    min-width: 0;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 12px;
+    padding: var(--space-4) var(--space-6);
+  }
+  .card p.small {
+    margin: 0 0 var(--space-3);
+  }
+  @media (min-width: 62rem) {
+    .cols {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+  .mapcard {
+    display: flex;
+    flex-direction: column;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+  }
+  select {
+    font: inherit;
+    max-width: 13rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 40rem;
+    margin: var(--space-3) 0;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    min-height: 1.6em;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .legend :global(li) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .legend :global(span) {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 3px;
+    outline: 1px solid var(--rule);
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+  }
+  dt {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .bars,
+  .trust,
+  .top {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: 12rem 1fr 2.5rem;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .track {
+    height: 0.8rem;
+  }
+  .track span {
+    display: block;
+    height: 100%;
+    background: var(--series-1);
+    border-radius: 0 4px 4px 0;
+  }
+  .bars .num {
+    text-align: right;
+  }
+  .trust {
+    margin-top: var(--space-2);
+  }
+  .trust li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .trust strong {
+    font-size: var(--step-0);
+  }
+  .top {
+    margin-top: var(--space-2);
+  }
+  .top li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .top button {
+    font: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .tip {
+    position: absolute;
+    z-index: 2;
+    max-width: 19rem;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    padding: var(--space-1) var(--space-2);
+    pointer-events: none;
+  }
+  .credit {
+    margin: var(--space-4) 0 0;
+  }
+  @media (max-width: 40rem) {
+    .qmap {
+      padding: var(--space-4);
+    }
+    .insight {
+      font-size: var(--step-1);
+    }
+    .card,
+    .kpis div {
+      padding: var(--space-3);
+    }
+    .kpis {
+      gap: var(--space-2);
+    }
+    .stage {
+      min-height: 30rem;
+    }
+    .bars li {
+      grid-template-columns: 8.5rem 1fr 2.5rem;
+      gap: var(--space-2);
+    }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+title: Mapa de prioridad de inversión en Quito
+summary: Mapa interactivo de 7.175 sectores que combina censo, geografía y machine learning para mostrar dónde hace más falta la inversión pública.
+translationKey: mapa-prioridad-quito
+date: 2026-12-29
+status: activo
+maturity: demostrado
+tags: [geoespacial, machine learning, clustering, política pública]
+---
+
+import QuitoMap from '../../../components/QuitoMap.astro';
+
+**Los datos y los resultados son reales y públicos.** Vienen de mi [tesis de maestría en grupo](/proyectos/modelo-territorial-quito/) con Esteban Guachamín y Brayan Morales, que está en espera de defensa. El mapa interactivo lo construí para este sitio.
+
+<QuitoMap lang="es" />
+
+Pasa el cursor por un sector para ver sus datos y haz clic para abrir su parroquia. En la lista «Capa» puedes comparar el índice con la medida oficial.
+
+## Por qué es difícil
+
+- **No hay una respuesta correcta para aprender.** Nadie ha etiquetado qué sectores son prioritarios. El modelo tiene que encontrar la estructura en los datos y después demostrar que tiene sentido.
+- **El espacio importa.** Los sectores vecinos se parecen, así que no se pueden tratar como casos independientes.
+- **Hay que unir fuentes muy distintas.** Censo, calles, servicios, transporte y relieve, llevados a la misma unidad.
+
+## Cómo funciona
+
+1. Dieciséis indicadores por sector, censales y geoespaciales.
+2. Un análisis de componentes principales calcula cuánto pesa cada indicador, en lugar de elegir los pesos a mano.
+3. K-means agrupa los sectores en tres niveles de prioridad.
+4. Tres pruebas revisan el resultado: contra la medida oficial, con otras muestras y en el espacio.
+
+## Límites
+
+- El mapa muestra **dónde hace falta inversión**. No califica a las personas que viven allí.
+- Los cortes entre niveles no son nítidos (silueta de 0,383): los casos cercanos a un corte merecen revisión.
+- Las distancias son en línea recta y subestiman la dificultad en zonas de montaña.
+- El censo es de 2022 y las capas geográficas son de 2026.
+- Las formas del mapa están simplificadas para que cargue rápido.
