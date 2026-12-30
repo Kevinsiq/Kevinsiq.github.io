@@ -1,0 +1,38 @@
+---
+title: ¿Quién gana el partido?
+summary: Elige dos equipos y mira la probabilidad de cada resultado. Después comprueba si el modelo cumple lo que dice.
+translationKey: quien-gana
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, deporte, fútbol, probabilidad, Poisson]
+---
+
+import FootballDemo from '../../../components/FootballDemo.astro';
+
+Un pronóstico deportivo serio no dice quién va a ganar. Dice **con qué probabilidad**, y después alguien comprueba si esas probabilidades se cumplen.
+
+<FootballDemo lang="es" />
+
+## Qué encontré
+
+- **Acierta la mitad: 50 %.** Decir siempre «gana el local» acierta 46 %. La mejora es real, pero pequeña: en el fútbol pesa mucho el azar.
+- **Sus probabilidades se cumplen.** Cuando dijo cerca de 57 %, ocurrió 58 %. Eso vale más que acertar una vez.
+- **Lo reciente importa.** Funcionó mejor cuando un partido pierde la mitad de su peso al cabo de un año.
+
+## Cómo está hecho
+
+Cada equipo tiene un ataque y una defensa, y jugar en casa suma. Con eso se calculan los goles esperados de cada uno y la probabilidad de cada marcador (distribución de Poisson). Son 4.560 partidos de las ligas inglesa y española, de 2020 a 2026.
+
+La memoria del modelo se eligió con dos temporadas. Se probó con otra, la 2025-26: cada semana se reajustó con lo jugado y pronosticó solo la siguiente.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-futbol).
+
+## Límites
+
+- Solo ve goles. No sabe de lesiones, expulsiones, fichajes ni cansancio.
+- Usa la fuerza de los equipos al terminar la temporada 2025-26: no se actualiza sola.
+- **No es una herramienta para apostar.** No la comparé con las cuotas de las casas de apuestas, que usan mucha más información.
+- Los resultados de Ecuador que encontré con licencia abierta están incompletos, por eso no está la liga nacional.
+
+Datos: [openfootball](https://github.com/openfootball/football.json), de dominio público (CC0).

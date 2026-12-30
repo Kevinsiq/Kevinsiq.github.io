@@ -1,0 +1,38 @@
+---
+title: How many suppliers do you really have?
+summary: A list of misspelled names becomes a clean one. Try it with yours.
+translationKey: unir-nombres
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [data quality, ETL, master data, text]
+---
+
+import MatchDemo from '../../../components/MatchDemo.astro';
+
+“Ferretería El Martillo”, “FERRETERIA EL MARTILLO S.A.” and “Ferreteria El Matrillo” are the same business. To a computer they are three. With that, no total per supplier is true.
+
+<MatchDemo lang="en" />
+
+## How it decides
+
+1. **It cleans.** It removes accents, capitals, dots and legal suffixes such as “S.A.”, and expands abbreviations.
+2. **It counts letters.** It checks how many must be corrected to turn one name into the other. Two swapped letters count as one.
+3. **It merges or asks.** If few are needed, it merges. If it is close to the limit, it leaves it to a person.
+
+## What I found
+
+- **Cleaning is not enough.** Removing accents, suffixes and capitals alone finds 28% of the duplicates.
+- **With one letter it was never wrong.** It finds 70%, and across the 20 test lists it merged no different businesses.
+- **With two letters it finds more and errs more.** It rises to 91%, but 5 in 100 merges are false: it joins “Pétalo Rojo” and “Pétalo Rosa”. That is why it starts at one and sends the rest to review: merging two different businesses is usually worse than leaving one repeated.
+
+## How it is built
+
+The names are invented, so the right answer is known. It was tested on 20 lists with different errors. Your list is checked in your browser, with the same rules as the [open Python code](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/unir-nombres).
+
+## Limits
+
+- My first test list was too easy and the result came out almost perfect. I made it harder: the figures on this page come from the demanding test.
+- It only looks at the name, with rules written for Spanish. A tax ID, phone or address makes the decision much better.
+- It cannot tell that a brand and its legal name are the same if they are written differently.
+- Real errors are more varied than the ones I invented: always review before deleting.

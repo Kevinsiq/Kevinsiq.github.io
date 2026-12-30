@@ -1,0 +1,207 @@
+---
+/** Fútbol: elige un partido, mira las probabilidades y comprueba si el modelo cumple. */
+import '../styles/demo.css';
+import { leagues, matchView, start, teams, testKpis, trustPlot } from '../lib/football';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = matchView(lang, start.league, start.home, start.away);
+if (typeof v === 'string') throw new Error(v);
+const t = {
+  es: {
+    title: '¿Quién gana?',
+    badge: 'Datos reales y públicos',
+    pick: '1. Arma un partido',
+    league: 'Liga',
+    names: { 'en.1': 'Inglaterra', 'es.1': 'España' },
+    home: 'Juega en casa',
+    away: 'Visita',
+    swap: 'Cambiar de cancha',
+    result: 'Resultado',
+    scores: 'Cada marcador, de cada 100 partidos',
+    trust: '2. ¿Se puede confiar?',
+    cal: 'Cuando dice 50 %, ¿pasa la mitad de las veces?',
+    real: 'Lo que pasó',
+    said: 'Lo que dijo el modelo',
+  },
+  en: {
+    title: 'Who wins?',
+    badge: 'Real, public data',
+    pick: '1. Set up a match',
+    league: 'League',
+    names: { 'en.1': 'England', 'es.1': 'Spain' },
+    home: 'Home',
+    away: 'Away',
+    swap: 'Swap grounds',
+    result: 'Result',
+    scores: 'Each score, out of 100 matches',
+    trust: '2. Can you trust it?',
+    cal: 'When it says 50%, does it happen half the time?',
+    real: 'What happened',
+    said: 'What the model said',
+  },
+}[lang];
+---
+
+<section class="football demo broad" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <form autocomplete="off">
+    <h2>{t.pick}</h2>
+    <div class="small">
+      <label>
+        {t.league}
+        <select name="league">
+          {leagues.map((l) => (
+            <option value={l} selected={l === start.league}>
+              {t.names[l]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {(['home', 'away'] as const).map((side) => (
+        <label>
+          {t[side]}
+          <select name={side}>
+            {teams(start.league).map((x) => (
+              <option value={x} selected={x === start[side]}>
+                {x}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+    <p class="buttons">
+      <button type="button" class="btn" data-swap>
+        {t.swap}
+      </button>
+    </p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" data-slot="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>{t.result}</h3>
+        <ul class="race" data-slot="bars" set:html={v.bars} />
+        <p class="small" data-slot="goals">
+          {v.goals}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{t.scores}</h3>
+        <div class="scores small" data-slot="table" set:html={v.table} />
+      </div>
+    </div>
+  </div>
+  <h2>{t.trust}</h2>
+  <dl class="kpis" set:html={testKpis(lang)} />
+  <figure>
+    <figcaption>{t.cal}</figcaption>
+    <p class="small">
+      <span class="key"></span>
+      {t.real}
+      <span class="key two round"></span>
+      {t.said}
+    </p>
+    <div class="plot" set:html={trustPlot(lang)} />
+  </figure>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { matchView, teams, type League } from '../lib/football';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.football')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const [league, home, away] = ['league', 'home', 'away'].map((n) =>
+      q<HTMLSelectElement>(`[name=${n}]`),
+    ) as [HTMLSelectElement, HTMLSelectElement, HTMLSelectElement];
+    function update() {
+      const v = matchView(
+        root.dataset.lang as Lang,
+        league.value as League,
+        home.value,
+        away.value,
+      );
+      const ok = typeof v !== 'string';
+      q('.status').textContent = ok ? '' : v;
+      q<HTMLElement>('.results').hidden = !ok;
+      if (!ok) return;
+      q('[data-slot=insight]').textContent = v.insight;
+      q('[data-slot=goals]').textContent = v.goals;
+      q('[data-slot=bars]').innerHTML = v.bars;
+      q('[data-slot=table]').innerHTML = v.table;
+    }
+    league.addEventListener('change', () => {
+      const names = teams(league.value as League);
+      for (const s of [home, away]) s.replaceChildren(...names.map((n) => new Option(n, n)));
+      away.selectedIndex = 1;
+    });
+    q('form').addEventListener('change', update);
+    q('[data-swap]').addEventListener('click', () => {
+      [home.value, away.value] = [away.value, home.value];
+      update();
+    });
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>
+
+<style>
+  .buttons {
+    margin-top: var(--space-4);
+  }
+  .race :global(i.home) {
+    background: var(--series-1);
+  }
+  .race :global(i.away) {
+    background: var(--series-2);
+  }
+  .race :global(i.draw) {
+    background: var(--muted);
+  }
+  .demo .race :global(li) {
+    grid-template-columns: minmax(0, 12rem) minmax(3rem, 1fr) 3.5rem;
+  }
+  .scores :global(table) {
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px;
+  }
+  .scores :global(caption) {
+    text-align: left;
+    color: var(--muted);
+    padding-bottom: var(--space-2);
+  }
+  .scores :global(:is(th, td)) {
+    padding: var(--space-2) 0;
+    border: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .scores :global(tbody td) {
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--series-1) var(--p), var(--bg));
+  }
+  .scores :global(.peak) {
+    outline: 2px solid var(--text);
+    font-weight: 600;
+  }
+  @media (max-width: 40rem) {
+    .demo .race :global(li) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

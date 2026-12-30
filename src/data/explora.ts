@@ -180,6 +180,42 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'nombres',
+    href: { es: '/lab/unir-nombres/', en: '/en/lab/merge-names/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: {
+      es: '¿Cuántos proveedores tienes de verdad?',
+      en: 'How many suppliers do you really have?',
+    },
+    text: {
+      es: 'Pega una lista con nombres mal escritos y recibe una limpia, con lo dudoso aparte.',
+      en: 'Paste a list of misspelled names and get a clean one, with doubtful cases set aside.',
+    },
+  },
+  {
+    id: 'impuesto',
+    href: { es: '/lab/impuesto-y-tabaco/', en: '/en/lab/tobacco-tax/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Funcionó la medida?', en: 'Did the measure work?' },
+    text: {
+      es: 'Un impuesto al tabaco, tres formas de medir su efecto y una sola que compara bien.',
+      en: 'A tobacco tax, three ways to measure its effect and only one that compares properly.',
+    },
+  },
+  {
+    id: 'futbol',
+    href: { es: '/lab/quien-gana/', en: '/en/lab/who-wins/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Quién gana el partido?', en: 'Who wins the match?' },
+    text: {
+      es: 'La probabilidad de cada marcador, probada en 760 partidos que el modelo no había visto.',
+      en: 'The probability of every score, tested on 760 matches the model had never seen.',
+    },
+  },
+  {
     id: 'granja',
     href: { es: '/proyectos/erp-granja-avicola/', en: '/en/projects/poultry-farm-erp/' },
     kind: 'sistema',
@@ -270,7 +306,7 @@ const areaList: Door[] = [
       es: ['Dónde hay más necesidad', 'Si una diferencia es real', 'Qué método corresponde'],
       en: ['Where need is greatest', 'Whether a difference is real', 'Which method fits'],
     },
-    works: ['quito', 'pruebas'],
+    works: ['impuesto', 'quito', 'pruebas'],
   },
   {
     id: 'machine-learning',
@@ -283,7 +319,7 @@ const areaList: Door[] = [
       es: ['Qué pasará', 'A quién le pasará', 'Por qué lo dice el modelo'],
       en: ['What will happen', 'Who it will happen to', 'Why the model says so'],
     },
-    works: ['credito', 'pronosticos', 'clientes', 'quito'],
+    works: ['credito', 'futbol', 'pronosticos', 'clientes', 'quito'],
   },
   {
     id: 'etl',
@@ -296,7 +332,7 @@ const areaList: Door[] = [
       es: ['Qué está repetido', 'Qué está mal escrito', 'Cuánto cuesta no limpiarlo'],
       en: ['What is duplicated', 'What is misspelled', 'What it costs not to clean it'],
     },
-    works: ['pipeline', 'calidad'],
+    works: ['pipeline', 'nombres', 'calidad'],
   },
   {
     id: 'pipelines',
@@ -338,7 +374,7 @@ const professionList: Door[] = [
       es: ['Qué vender más', 'A quién volver a llamar', 'Cuándo necesito un sistema'],
       en: ['What to sell more of', 'Who to call back', 'When I need a system'],
     },
-    works: ['diagnostico', 'granja', 'pronosticos'],
+    works: ['diagnostico', 'nombres', 'granja', 'pronosticos'],
   },
   {
     id: 'agronomia',
@@ -381,7 +417,20 @@ const professionList: Door[] = [
         'How many people I need',
       ],
     },
-    works: ['pruebas'],
+    works: ['pruebas', 'impuesto'],
+  },
+  {
+    id: 'salud',
+    title: { es: 'Salud', en: 'Health' },
+    lead: {
+      es: 'Saber si una medida ayudó a la gente, y a cuánta.',
+      en: 'Know whether a measure helped people, and how many.',
+    },
+    questions: {
+      es: ['Si una campaña funcionó', 'Con quién hay que comparar', 'Cuántos pacientes necesito'],
+      en: ['Whether a campaign worked', 'Who to compare with', 'How many patients I need'],
+    },
+    works: ['impuesto', 'pruebas'],
   },
   {
     id: 'deporte',
@@ -391,10 +440,10 @@ const professionList: Door[] = [
       en: 'From the club’s image to what happens on the pitch.',
     },
     questions: {
-      es: ['Cómo mostrar el club', 'Qué registrar en cada partido', 'Si un entrenamiento mejora'],
-      en: ['How to present the club', 'What to record each match', 'Whether training helps'],
+      es: ['Qué probabilidad hay de ganar', 'Si un entrenamiento mejora', 'Cómo mostrar el club'],
+      en: ['How likely a win is', 'Whether training helps', 'How to present the club'],
     },
-    works: ['club', 'pruebas'],
+    works: ['futbol', 'club', 'pruebas'],
   },
   {
     id: 'finanzas-credito',
@@ -420,7 +469,7 @@ const professionList: Door[] = [
       es: ['Dónde invertir primero', 'A cuánta gente llega', 'Cómo justificarlo'],
       en: ['Where to invest first', 'How many people it reaches', 'How to justify it'],
     },
-    works: ['quito', 'calidad'],
+    works: ['impuesto', 'quito', 'calidad'],
   },
   {
     id: 'tecnologia',
@@ -433,7 +482,7 @@ const professionList: Door[] = [
       es: ['Cómo se ordena por capas', 'Cómo se prueba un modelo', 'Qué falla en producción'],
       en: ['How layers are organized', 'How a model is tested', 'What fails in production'],
     },
-    works: ['pipeline', 'databricks', 'pronosticos'],
+    works: ['pipeline', 'databricks', 'nombres', 'pronosticos'],
   },
   {
     id: 'investigacion',
@@ -446,7 +495,7 @@ const professionList: Door[] = [
       es: ['Qué prueba corresponde', 'Cuántos datos necesito', 'Cómo reportarlo'],
       en: ['Which test fits', 'How much data I need', 'How to report it'],
     },
-    works: ['pruebas', 'quito', 'pronosticos'],
+    works: ['pruebas', 'impuesto', 'quito'],
   },
 ];
 

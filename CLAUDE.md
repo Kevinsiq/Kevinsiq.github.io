@@ -65,5 +65,7 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - `/explora/` (`src/data/explora.ts` y `src/views/ExploreView.astro`): los proyectos por área y por profesión. Agrega un proyecto en `works` y su id en las puertas donde aplique; una puerta sin proyectos no se muestra. El Lab no está en el menú: se entra desde Explora.
 - Pipeline (Lab): el real está en `pipeline-ventas/` (pandas, con pruebas); `src/lib/pipeline.ts` aplica las mismas reglas en el navegador. Si cambias una regla, cámbiala en los dos.
 - Riesgo de crédito (Lab): `riesgo-credito/modelo.py` entrena y escribe `src/data/credito-demo.json`; `src/lib/credit.ts` y `credit-view.ts` lo usan en el navegador.
+- Unir nombres (Lab): `unir-nombres/unir.py` y `src/lib/match.ts` tienen las mismas reglas; si cambias una, cámbiala en los dos. Causa y efecto: `causa-efecto/` y `src/lib/policy.ts`. Fútbol: `pronostico-futbol/` y `src/lib/football.ts`. Los tres escriben su JSON en `src/data/`. Los datos descargados no se suben.
+- Números y piezas comunes de los demos: `src/lib/format.ts` y `calibration.ts`; la clase `broad` de `demo.css` los hace anchos.
 - Testimonios: `src/data/testimonios.json`, solo reales y con permiso marcado; la sección aparece cuando hay al menos uno.
 - `/admin/` (`src/pages/admin/`, `src/admin/config.ts`): panel Sveltia CMS para que Kevin edite CV, precios y textos. Guarda commits directos en `main` con el token de Kevin (solo en su navegador). Si agregas un campo a `src/data/cv.json` o `precios.json`, agrégalo también en `src/admin/config.ts`.

@@ -1,0 +1,25 @@
+{
+  "estados_de_comparacion": 38,
+  "pesos": {
+    "Utah": 0.391,
+    "Montana": 0.227,
+    "Nevada": 0.207,
+    "Connecticut": 0.109,
+    "New Hampshire": 0.043,
+    "Colorado": 0.024
+  },
+  "error_antes": 1.66,
+  "efecto_promedio_1989_2000": -19.5,
+  "efecto_2000": -26.5,
+  "antes_y_despues": -55.9,
+  "diferencia_en_diferencias": -27.4,
+  "razon_california": 12.4,
+  "puesto": 3,
+  "de": 39,
+  "p_por_permutacion": 0.077,
+  "placebo_1980": -3.2,
+  "quitando_un_estado": [
+    -20.5,
+    -17.9
+  ]
+}

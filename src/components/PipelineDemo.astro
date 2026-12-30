@@ -36,7 +36,7 @@ const t = {
 }[lang];
 ---
 
-<section class="pipe demo" data-lang={lang} aria-label={t.title}>
+<section class="pipe demo broad" data-lang={lang} aria-label={t.title}>
   <header>
     <p class="title">{t.title}</p>
     <span class="badge">{t.badge}</span>
@@ -144,12 +144,6 @@ const t = {
 </script>
 
 <style>
-  .pipe {
-    width: max(100%, min(var(--wide), calc(100vw - 2 * var(--space-6) - 1rem)));
-  }
-  .demo h2 {
-    margin: var(--space-8) 0 var(--space-3);
-  }
   .stages {
     list-style: none;
     margin: 0 0 var(--space-4);
@@ -259,18 +253,6 @@ const t = {
   }
   .rules label:has(input:not(:checked)) {
     border-color: var(--series-2);
-  }
-  .key {
-    display: inline-block;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-right: 0.35rem;
-    border-radius: 3px;
-    background: var(--series-1);
-  }
-  .key.two {
-    margin-left: var(--space-3);
-    background: var(--series-2);
   }
   @media (max-width: 40rem) {
     .stages {

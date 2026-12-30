@@ -1,0 +1,38 @@
+---
+title: ¿Cuántos proveedores tienes de verdad?
+summary: Una lista con nombres mal escritos se convierte en una lista limpia. Pruébalo con la tuya.
+translationKey: unir-nombres
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [calidad de datos, ETL, datos maestros, texto]
+---
+
+import MatchDemo from '../../../components/MatchDemo.astro';
+
+«Ferretería El Martillo», «FERRETERIA EL MARTILLO S.A.» y «Ferreteria El Matrillo» son el mismo negocio. Para una computadora son tres. Con eso, ninguna suma por proveedor es cierta.
+
+<MatchDemo lang="es" />
+
+## Cómo decide
+
+1. **Limpia.** Quita tildes, mayúsculas, puntos y siglas como «S.A.», y completa abreviaturas.
+2. **Cuenta letras.** Mira cuántas hay que corregir para pasar de un nombre a otro. Dos letras cambiadas de lugar cuentan como una.
+3. **Une o pregunta.** Si son pocas, los une. Si está cerca del límite, lo deja para una persona.
+
+## Qué encontré
+
+- **Limpiar no basta.** Solo con quitar tildes, siglas y mayúsculas se encuentra el 28 % de los repetidos.
+- **Con una letra no se equivocó.** Encuentra el 70 %, y en las 20 listas de prueba no unió ningún negocio distinto.
+- **Con dos letras encuentra más y se equivoca más.** Sube al 91 %, pero 5 de cada 100 uniones son falsas: junta «Pétalo Rojo» con «Pétalo Rosa». Por eso empieza en una y manda lo demás a revisión: unir dos negocios distintos suele ser peor que dejar uno repetido.
+
+## Cómo está hecho
+
+Los nombres son inventados, así que se conoce la respuesta correcta. Se probó en 20 listas con errores distintos. Tu lista se revisa en tu navegador, con las mismas reglas del [código abierto en Python](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/unir-nombres).
+
+## Límites
+
+- Mi primera lista de prueba era demasiado fácil y el resultado salía casi perfecto. La hice más difícil: las cifras de esta página son las de la prueba exigente.
+- Solo mira el nombre. Con RUC, teléfono o dirección se decide mucho mejor.
+- No sabe que una marca y su razón social son lo mismo si se escriben distinto.
+- Los errores reales son más variados que los que inventé: revisa siempre antes de borrar.

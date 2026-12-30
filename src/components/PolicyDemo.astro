@@ -1,0 +1,149 @@
+---
+/** Causa y efecto: tres formas de medir el mismo impuesto y las pruebas de que no fue casualidad. */
+import '../styles/demo.css';
+import { percent } from '../lib/format';
+import { methods, methodText, methodView, mix, placeboPlot, policyKpis } from '../lib/policy';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const first = methodView(lang, 'antes');
+const t = {
+  es: {
+    title: '¿Cuánto bajó el impuesto el consumo?',
+    badge: 'Datos reales y públicos',
+    pick: '1. Elige con qué comparar',
+    chart: 'Cajetillas vendidas por persona al año',
+    real: 'California',
+    other: 'Sin el impuesto, según el método',
+    luck: '2. ¿Y si fue casualidad?',
+    luckText:
+      'Repetí el cálculo en 38 estados que no tuvieron una subida parecida. Si en ellos aparecieran caídas igual de bruscas, el resultado no valdría mucho.',
+    gaps: 'Distancia con su versión sintética, en cajetillas',
+    rest: 'Los otros 38 estados',
+    mix: 'De qué está hecha la California sintética',
+  },
+  en: {
+    title: 'How much did the tax cut smoking?',
+    badge: 'Real, public data',
+    pick: '1. Choose what to compare with',
+    chart: 'Packs sold per person per year',
+    real: 'California',
+    other: 'Without the tax, by this method',
+    luck: '2. What if it was chance?',
+    luckText:
+      'I repeated the calculation in 38 states with no comparable tax rise. If equally sharp drops showed up there, the result would not be worth much.',
+    gaps: 'Gap with its synthetic version, in packs',
+    rest: 'The other 38 states',
+    mix: 'What synthetic California is made of',
+  },
+}[lang];
+---
+
+<section class="policy demo broad" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <h2 id="pick">{t.pick}</h2>
+  <div class="choices" role="radiogroup" aria-labelledby="pick">
+    {methods.map((m, i) => (
+      <label>
+        <input type="radio" name="method" value={m} checked={i === 0} />
+        {methodText[lang][m][0]}
+      </label>
+    ))}
+  </div>
+  <p class="insight" data-slot="insight" aria-live="polite">
+    {first.insight}
+  </p>
+  <p class="about" data-slot="about">
+    {first.about}
+  </p>
+  <figure>
+    <figcaption>{t.chart}</figcaption>
+    <p class="small">
+      <span class="key"></span>
+      {t.real}
+      <span class="key two"></span>
+      {t.other}
+    </p>
+    <div class="plot" data-slot="plot" set:html={first.plot} />
+  </figure>
+  <h2>{t.luck}</h2>
+  <p class="about">{t.luckText}</p>
+  <dl class="kpis" set:html={policyKpis(lang)} />
+  <div class="cards">
+    <figure>
+      <figcaption>{t.gaps}</figcaption>
+      <p class="small">
+        <span class="key"></span>
+        {t.real}
+        <span class="key quiet"></span>
+        {t.rest}
+      </p>
+      <div class="plot large" set:html={placeboPlot(lang)} />
+    </figure>
+    <div class="card">
+      <h3>{t.mix}</h3>
+      <ul class="race small">
+        {mix(lang).map(([name, w]) => (
+          <li class="first">
+            <span>{name}</span>
+            <span class="track">
+              <i style={`width:${(w / 0.4) * 100}%`} />
+            </span>
+            <strong>{percent(w, lang)}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { methodView, type Method } from '../lib/policy';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.policy')) {
+    const slot = (n: string) => root.querySelector<HTMLElement>(`[data-slot=${n}]`)!;
+    const update = () => {
+      const m = root.querySelector<HTMLInputElement>('[name=method]:checked')!.value as Method;
+      const v = methodView(root.dataset.lang as Lang, m);
+      slot('insight').textContent = v.insight;
+      slot('about').textContent = v.about;
+      slot('plot').innerHTML = v.plot;
+    };
+    root.querySelector('.choices')!.addEventListener('change', update);
+    // El navegador puede recordar otra opción al volver atrás.
+    if (!root.querySelector<HTMLInputElement>('[name=method]')!.checked) update();
+    followTip(root, root.querySelector<HTMLElement>('.tip')!);
+  }
+</script>
+
+<style>
+  .about {
+    max-width: var(--measure);
+    margin-bottom: var(--space-4);
+  }
+  .demo .race li {
+    grid-template-columns: minmax(0, 9rem) minmax(3rem, 1fr) 3.5rem;
+    font-weight: 400;
+  }
+  @media (max-width: 40rem) {
+    .demo .race li {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .plot :global(.line.faint) {
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+  .plot :global(.line.main) {
+    stroke-width: 4;
+  }
+</style>
