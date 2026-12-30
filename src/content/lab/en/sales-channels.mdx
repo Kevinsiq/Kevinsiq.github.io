@@ -1,0 +1,34 @@
+---
+title: Which channel really brings sales?
+summary: Three channels and a report that rewards the wrong one. Change the rule, compare it with the truth and see how to check.
+translationKey: canales-de-venta
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [marketing, causality, experiments]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+The report says an ad brought thousands of sales. But **would those people not have bought anyway?**
+
+<FormDemo lang="en" id="canales" />
+
+## What I found
+
+- **The last contact takes credit for others’ work.** The most common rule gives 7,711 sales to the ad on your own name. Without that ad, 202 would have been lost.
+- **The decision comes out backwards.** By the report, each sale from that ad costs $0.78 and each from social media $4.29. In reality they cost $29.70 and $9.55.
+- **Changing the rule does not fix it.** Splitting equally or rewarding the first also hands out far more sales than were created.
+- **An experiment does show it, if it is large.** With 20,000 people the effect of social media and email is visible. The ad’s is so small that not even 50,000 tell it apart from zero.
+
+## How it is built
+
+I invented 200,000 people with different prior interest in buying. The ad on your own name mostly reaches those already looking for you. Since I wrote the rules, I can remove a channel and count how many sales vanish: that is the right answer. Then I applied the three common splits and worked out what an experiment would see by switching the channel off for a random half. Over 300 repetitions, its range contained the right answer between 94% and 96% of the time.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/canales-de-venta).
+
+## Limits
+
+- The data and costs are invented. In your business the ad on your name may do more, for example if a competitor buys that space.
+- The experiment assumes you can choose who sees the channel. On social media you often cannot; sometimes you test by city.
+- It measures short-term sales, not how much a channel helps people get to know you.

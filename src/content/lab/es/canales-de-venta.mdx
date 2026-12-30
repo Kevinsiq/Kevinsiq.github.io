@@ -1,0 +1,34 @@
+---
+title: ¿Qué canal trae ventas de verdad?
+summary: Tres canales y un reporte que premia al equivocado. Cambia la regla, compárala con la verdad y mira cómo comprobarlo.
+translationKey: canales-de-venta
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [marketing, causalidad, experimentos]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+El reporte dice que un anuncio trajo miles de ventas. Pero **¿esas personas no habrían comprado de todas formas?**
+
+<FormDemo lang="es" id="canales" />
+
+## Qué encontré
+
+- **El último contacto se lleva el mérito ajeno.** La regla más usada le da 7.711 ventas al anuncio con tu nombre. Sin ese anuncio se habrían perdido 202.
+- **La decisión sale al revés.** Según el reporte, cada venta de ese anuncio cuesta $0,78 y cada una de redes, $4,29. En realidad cuestan $29,70 y $9,55.
+- **Cambiar la regla no lo arregla.** Repartir por igual o premiar al primero también asigna muchas más ventas de las que se crearon.
+- **Un experimento sí lo muestra, si es grande.** Con 20.000 personas se nota el efecto de las redes y del correo. El del anuncio es tan pequeño que ni con 50.000 se distingue de cero.
+
+## Cómo está hecho
+
+Inventé 200.000 personas con distinto interés previo en comprar. El anuncio con tu nombre llega sobre todo a quienes ya te buscaban. Como yo escribí las reglas, puedo quitar un canal y contar cuántas ventas desaparecen: esa es la respuesta correcta. Después apliqué los tres repartos comunes y calculé qué vería un experimento que apaga el canal para la mitad, al azar. En 300 repeticiones, su margen contuvo la respuesta correcta entre el 94 % y el 96 % de las veces.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/canales-de-venta).
+
+## Límites
+
+- Los datos y los costos son inventados. En tu negocio el anuncio con tu nombre puede servir más, por ejemplo si un competidor compra ese espacio.
+- El experimento supone que puedes elegir quién ve el canal. En redes no siempre se puede; a veces se prueba por ciudades.
+- Mide ventas de corto plazo, no lo que un canal aporta a que te conozcan.
