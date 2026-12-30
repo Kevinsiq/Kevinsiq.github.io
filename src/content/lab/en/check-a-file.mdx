@@ -1,0 +1,34 @@
+---
+title: Can I trust this file?
+summary: Open your spreadsheet and see what could ruin a report. It finds duplicates, lost zeros and mixed dates, and gives you a fixed version.
+translationKey: revisar-un-archivo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [data quality, excel, cleaning]
+---
+
+import AuditDemo from '../../../components/AuditDemo.astro';
+
+A wrong report rarely fails in the formula. It fails earlier, in a file with **repeated rows, damaged codes or cities spelled three ways**. Check it first.
+
+<AuditDemo lang="en" />
+
+## What I found
+
+- **Excel damages codes without warning.** It drops leading zeros, turns “5-3” into a date and cuts long numbers. What was cut cannot be recovered: you have to ask for the original.
+- **Not everything should be fixed automatically.** The download fixes spaces, spellings of a name and identical rows. A blank, a doubtful date or an extreme value needs someone who knows the data.
+- **The rules find what they look for.** I planted 12 problems in each of 300 invented tables and it flagged them all (3,600). On the same tables, clean, it raised 2 false alarms.
+
+## How it is built
+
+These are 13 fixed rules, with no artificial intelligence, so I can say why each cell is flagged. It first decides whether a column holds codes, dates, numbers or text, then applies the rules for that type. The same rules exist in Python and in the browser, and give the same result.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/auditar-archivo).
+
+## Limits
+
+- The test tables contain errors I put there. A real file may bring others these rules do not look for.
+- It checks form, not truth: a mistyped but believable price goes unnoticed.
+- It recognises a code column by its header (code, id, SKU, invoice…). Under another name, its zeros are not checked.
+- From an Excel file it reads the sheet with the most rows, and assumes headers are in the first one.

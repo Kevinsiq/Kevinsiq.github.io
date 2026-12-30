@@ -1,0 +1,37 @@
+---
+title: ¿Qué opinan mis clientes?
+summary: Pega comentarios en español y mira cuáles son quejas y de qué tema hablan. Nada sale de tu computadora.
+translationKey: opiniones-de-clientes
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [texto, machine learning, clientes]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Leer cien comentarios toma una tarde. Lo que un negocio necesita saber es más corto: **de qué se quejan, y cuáles hay que leer primero**.
+
+<PasteDemo lang="es" id="opiniones" />
+
+## Qué encontré
+
+- **Un modelo pequeño alcanza.** En 1.278 opiniones que no había visto acertó el 92 %. Pesa 69 KB y corre en tu navegador.
+- **Decir «no estoy seguro» mejora el resultado.** Si aparta las dudosas (15 %), acierta el 96 % de las demás.
+- **El español cambia de un país a otro.** Entrenado solo con opiniones de Argentina, acierta el 84 % en las de España. Con las de los dos países, el 90 %.
+- **Las opiniones tibias son su punto débil.** De las neutras, solo el 42 % cae en «Mixta». Una de cada tres se marca como mala.
+
+## Cómo está hecho
+
+El tono sale de una regresión logística que mira palabras y pares de palabras (TF-IDF). La elegí porque se puede ver qué palabra pesó en cada decisión. Los temas no los aprende: son listas de palabras que escribí, y se buscan en cada frase por separado, para que «lindo diseño, pero la talla viene pequeña» cuente bien de una cosa y mal de la otra. Quité las opiniones repetidas antes de separar los datos de prueba.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/opiniones).
+
+## Límites
+
+- Aprendió con ropa y calzado. En un restaurante o una clínica acertará menos, y sus temas serán otros.
+- No entiende el sarcasmo ni los emojis.
+- La página de los datos no explica cómo se reunieron ni quién los clasificó. Es una razón para probarlo con tus comentarios antes de confiar.
+- No lo he medido con comentarios de Ecuador ni he medido el acierto de los temas.
+
+Datos: opiniones de indumentaria de [España](https://huggingface.co/datasets/alttal/SA_opiniones_indumentaria_ES_Espanya) y [Argentina](https://huggingface.co/datasets/alttal/SA_opiniones_indumentaria_ES_Argentina), de alttal en Hugging Face (CC BY 2.0). No publico los textos originales: los comentarios del ejemplo son inventados.

@@ -87,33 +87,15 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
     analyze,
     detect,
     fields,
-    parseCsv,
     sampleTable,
     toSales,
     type Mapping,
     type Table,
   } from '../lib/checkup';
   import { checkupText, render } from '../lib/checkup-view';
+  import { readTable } from '../lib/read-table';
   import { followTip } from '../lib/tip';
   import type { Lang } from '../i18n/ui';
-
-  /** Los CSV de Excel en español suelen venir en Windows-1252, no en UTF-8. */
-  function decode(buffer: ArrayBuffer) {
-    try {
-      return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
-    } catch {
-      return new TextDecoder('windows-1252').decode(buffer);
-    }
-  }
-
-  async function readTable(file: File): Promise<Table> {
-    const buffer = await file.arrayBuffer();
-    if (!/\.xlsx$/i.test(file.name)) return parseCsv(decode(buffer));
-    const { default: readExcel } = await import('read-excel-file/universal-single-thread');
-    const sheets = await readExcel(buffer);
-    // La hoja con más filas suele ser la de las ventas.
-    return sheets.map((s) => s.data as Table).sort((a, b) => b.length - a.length)[0] ?? [];
-  }
 
   for (const root of document.querySelectorAll<HTMLElement>('.checkup')) {
     const lang = root.dataset.lang as Lang;

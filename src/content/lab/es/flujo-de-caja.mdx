@@ -1,0 +1,33 @@
+---
+title: ¿Me alcanzará la caja?
+summary: Escribe cuánto vendes y gastas y mira en cuántos de 10.000 años posibles te quedas sin dinero, y qué cambio ayuda más.
+translationKey: flujo-de-caja
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [finanzas, simulación, riesgo]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Un negocio puede ganar dinero y aun así **no tener con qué pagar el mes**. El promedio no muestra eso. Por eso aquí se prueban 10.000 años posibles, buenos y malos.
+
+<FormDemo lang="es" id="caja" />
+
+## Qué encontré
+
+- **Ganar en promedio no basta.** El negocio del ejemplo gana $600 en un mes normal, y aun así se queda sin dinero en unos 16 de cada 100 escenarios.
+- **Las malas rachas son lo que hunde.** Si cada mes fuera independiente del anterior, el riesgo parecería de solo 4 de cada 100. Suponer eso es engañarse.
+- **Gastar un poco menos ayuda más que vender un poco más.** En el ejemplo, bajar 10 % los gastos fijos reduce el riesgo a cerca de 2 %. Vender 10 % más lo deja entre 4 y 5 %, porque también hay que comprar más mercadería.
+
+## Cómo está hecho
+
+Es una simulación de Monte Carlo. Las ventas de cada mes varían alrededor de lo normal (distribución lognormal) y arrastran parte del mes anterior (correlación de 0,5). Cada mes entra lo cobrado al contado y lo pendiente del anterior, y salen la mercadería y los gastos fijos. Comparé el resultado del navegador con el de Python usando 300.000 escenarios.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/flujo-de-caja).
+
+## Límites
+
+- El arrastre entre meses es un supuesto mío. Con el historial de tus ventas se puede medir.
+- No incluye temporadas, préstamos, impuestos ni clientes que nunca pagan.
+- Sirve para comparar decisiones, no como garantía de lo que va a pasar. El ejemplo es inventado.

@@ -1,0 +1,150 @@
+---
+/** Auditoría de un archivo .xlsx o .csv, sin subirlo. Reglas en src/lib/audit.ts. */
+import '../styles/demo.css';
+import { auditSample, auditView } from '../lib/audit';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = auditView(lang, auditSample());
+if (typeof v === 'string') throw new Error(v);
+const t = {
+  es: {
+    title: 'Revisa tu archivo',
+    badge: ['Archivo inventado', 'Tu archivo'],
+    intro:
+      'Elige un Excel o CSV con los títulos en la primera fila. Se lee aquí mismo: no sale de tu computadora.',
+    pick: 'Elegir archivo',
+    get: 'Descargar versión corregida (CSV)',
+    back: 'Volver al ejemplo',
+    reading: 'Leyendo…',
+    type: 'Solo leo archivos .xlsx, .csv o .txt.',
+    size: 'El archivo pasa de 10 MB o de 100.000 filas. Prueba con una parte.',
+    read: 'No pude leer el archivo. ¿Tiene contraseña o está dañado?',
+    file: 'archivo-corregido.csv',
+  },
+  en: {
+    title: 'Check your file',
+    badge: ['Invented file', 'Your file'],
+    intro:
+      'Choose an Excel or CSV file with headers in the first row. It is read right here: it never leaves your computer.',
+    pick: 'Choose file',
+    get: 'Download fixed version (CSV)',
+    back: 'Back to the sample',
+    reading: 'Reading…',
+    type: 'I only read .xlsx, .csv or .txt files.',
+    size: 'The file is over 10 MB or 100,000 rows. Try a part of it.',
+    read: 'I could not read the file. Is it password-protected or damaged?',
+    file: 'fixed-file.csv',
+  },
+}[lang];
+---
+
+<section class="audit demo broad" data-lang={lang} data-t={JSON.stringify(t)} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge[0]}</span>
+  </header>
+  <div class="start">
+    <div class="buttons">
+      <label class="btn primary">
+        {t.pick}
+        <input class="visually-hidden" type="file" accept=".xlsx,.csv,.txt" />
+      </label>
+      <button type="button" class="btn get">
+        {t.get}
+      </button>
+      <button type="button" class="btn back" hidden>
+        {t.back}
+      </button>
+    </div>
+    <p class="small">{t.intro}</p>
+    <p class="status" role="status"></p>
+  </div>
+  <div class="results">
+    <p class="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <p class="about">{v.about}</p>
+    <dl class="kpis" set:html={v.kpis} />
+    <div class="cards">
+      {v.cards.map((c) => (
+        <div class="card wide">
+          <h2>{c.title}</h2>
+          <div class="body" set:html={c.html} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { auditSample, auditView, fix, type Sheet } from '../lib/audit';
+  import type { Lang } from '../i18n/ui';
+
+  /** Todo como texto, tal como se ve: un número de Excel no trae ceros al inicio. */
+  const asText = (c: unknown) =>
+    c == null ? '' : c instanceof Date ? c.toISOString().slice(0, 10) : String(c);
+
+  for (const root of document.querySelectorAll<HTMLElement>('.audit')) {
+    const lang = root.dataset.lang as Lang;
+    const t = JSON.parse(root.dataset.t!);
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const input = q<HTMLInputElement>('input');
+    const get = q<HTMLButtonElement>('.get');
+    let sheet: Sheet = auditSample();
+
+    const say = (message: string) => {
+      q('.status').textContent = message;
+      q<HTMLElement>('.results').hidden = get.hidden = !!message;
+    };
+    function show(own: boolean) {
+      q('.badge').textContent = t.badge[own ? 1 : 0];
+      q<HTMLElement>('.back').hidden = !own;
+      const v = auditView(lang, sheet);
+      if (typeof v === 'string') return say(v);
+      say('');
+      q('.insight').textContent = v.insight;
+      q('.kpis').innerHTML = v.kpis;
+      root.querySelectorAll('.card .body').forEach((c, i) => (c.innerHTML = v.cards[i]!.html));
+    }
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      q<HTMLElement>('.back').hidden = false;
+      if (!/\.(xlsx|csv|txt)$/i.test(file.name)) return say(t.type);
+      if (file.size > 10 * 1024 * 1024) return say(t.size);
+      say(t.reading);
+      try {
+        const { readTable } = await import('../lib/read-table');
+        const table = (await readTable(file, false)).map((r) => r.map(asText));
+        const rows = table.filter((r) => r.some((c) => c.trim()));
+        if (rows.length > 100_000) return say(t.size);
+        const width = rows[0]?.length ?? 0;
+        sheet = rows.map((r) => Array.from({ length: width }, (_, j) => r[j] ?? ''));
+        show(true);
+      } catch {
+        say(t.read);
+      }
+    });
+    q('.back').addEventListener('click', () => {
+      sheet = auditSample();
+      show(false);
+    });
+    get.addEventListener('click', () => {
+      const sep = lang === 'es' ? ';' : ',';
+      const cell = (c: string) => (/["\n\r;,]/.test(c) ? `"${c.replaceAll('"', '""')}"` : c);
+      const text = fix(sheet)
+        .sheet.map((r) => r.map(cell).join(sep))
+        .join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([`\ufeff${text}`], { type: 'text/csv' }));
+      a.download = t.file;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+</script>

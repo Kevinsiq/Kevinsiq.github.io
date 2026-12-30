@@ -1,0 +1,36 @@
+---
+title: ¿Qué tipos de clientes tengo?
+summary: 3.360 clientes de una tienda real, separados en cuatro grupos. Qué hacer con cada uno y si volvieron a comprar.
+translationKey: tipos-de-clientes
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [marketing, clustering, clientes]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Tratar igual a todos los clientes es gastar de más en unos y descuidar a otros. Estos grupos salen de tres preguntas que cualquier negocio puede responder: **cuándo compró por última vez, cuántas veces y cuánto gastó**.
+
+<FormDemo lang="es" id="clientes" />
+
+## Qué encontré
+
+- **Pocos clientes sostienen la tienda.** El grupo de los fieles es el 13 % de los clientes y trajo el 58 % de las ventas.
+- **Los grupos sirven para mirar adelante.** En los tres meses siguientes volvió el 94 % de los fieles y el 38 % de los alejados.
+- **Alejado no es perdido.** Aun así, más de uno de cada tres volvió. Por eso les escribiría, pero sin gastar mucho.
+
+## Cómo está hecho
+
+Usé 522.504 líneas de venta de una tienda en línea del Reino Unido, sin anulaciones ni cargos que no son productos. Armé los grupos con nueve meses (K-means sobre las tres medidas en escala logarítmica) y guardé los tres siguientes para comprobar. Repetí el cálculo con 20 muestras al azar y los clientes cayeron casi siempre en el mismo grupo (índice de Rand ajustado de 0,93).
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-y-compras).
+
+## Límites
+
+- Cuatro grupos es una decisión mía. Dos separan mejor en lo estadístico (silueta de 0,45 frente a 0,38), pero dicen poco sobre qué hacer.
+- Los límites entre grupos no son naturales: un cliente en el borde puede estar en cualquiera de los dos.
+- Los consejos son mi criterio. Para saber si un mensaje funciona hay que probarlo con unos clientes sí y otros no.
+- Son ventas de 2010 y 2011, y la tienda vende también a mayoristas. Los números de tu negocio serán otros.
+
+Datos: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).

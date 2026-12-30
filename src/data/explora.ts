@@ -300,6 +300,72 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'archivo',
+    href: { es: '/lab/revisar-un-archivo/', en: '/en/lab/check-a-file/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Puedo confiar en este archivo?', en: 'Can I trust this file?' },
+    text: {
+      es: 'Abre tu Excel y encuentra repetidos, ceros perdidos y fechas mezcladas antes de usarlo.',
+      en: 'Open your spreadsheet and find duplicates, lost zeros and mixed dates before using it.',
+    },
+  },
+  {
+    id: 'caja',
+    href: { es: '/lab/flujo-de-caja/', en: '/en/lab/cash-flow/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Me alcanzará la caja?', en: 'Will my cash last?' },
+    text: {
+      es: 'En cuántos de 10.000 años posibles te quedas sin dinero, y qué cambio ayuda más.',
+      en: 'In how many of 10,000 possible years you run out of cash, and which change helps most.',
+    },
+  },
+  {
+    id: 'vigilar',
+    href: { es: '/lab/modelo-vigilado/', en: '/en/lab/model-monitoring/' },
+    kind: 'demo',
+    data: 'sinteticos',
+    title: { es: '¿Mi modelo sigue sirviendo?', en: 'Is my model still working?' },
+    text: {
+      es: 'Un modelo en uso empieza a fallar. Mira qué alarma lo nota y cuál se queda callada.',
+      en: 'A model in use starts to fail. See which alarm notices and which stays silent.',
+    },
+  },
+  {
+    id: 'tipos',
+    href: { es: '/lab/tipos-de-clientes/', en: '/en/lab/customer-types/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Qué tipos de clientes tengo?', en: 'What kinds of customers do I have?' },
+    text: {
+      es: 'Cuatro grupos, qué hacer con cada uno y si volvieron a comprar.',
+      en: 'Four groups, what to do with each and whether they bought again.',
+    },
+  },
+  {
+    id: 'juntos',
+    href: { es: '/lab/que-se-compra-junto/', en: '/en/lab/bought-together/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Qué se compra junto?', en: 'What is bought together?' },
+    text: {
+      es: 'Elige un producto y mira qué lo acompaña más de lo que explica la casualidad.',
+      en: 'Pick a product and see what goes with it more than chance explains.',
+    },
+  },
+  {
+    id: 'opiniones',
+    href: { es: '/lab/opiniones-de-clientes/', en: '/en/lab/customer-reviews/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Qué opinan mis clientes?', en: 'What do my customers think?' },
+    text: {
+      es: 'Pega comentarios en español y mira cuáles son quejas y de qué tema hablan.',
+      en: 'Paste comments in Spanish and see which are complaints and what they are about.',
+    },
+  },
+  {
     id: 'granja',
     href: { es: '/proyectos/erp-granja-avicola/', en: '/en/projects/poultry-farm-erp/' },
     kind: 'sistema',
@@ -338,7 +404,7 @@ const areaList: Door[] = [
       es: ['Qué explica el cambio del mes', 'Qué esperar el próximo', 'Dónde actuar primero'],
       en: ['What explains this month’s change', 'What to expect next', 'Where to act first'],
     },
-    works: ['ventas-kpi', 'diagnostico', 'pronosticos'],
+    works: ['ventas-kpi', 'juntos', 'diagnostico', 'pronosticos'],
   },
   {
     id: 'marketing',
@@ -351,7 +417,7 @@ const areaList: Door[] = [
       es: ['Quién está por irse', 'A quién conviene llamar', 'Cuánto vale retener a un cliente'],
       en: ['Who is about to leave', 'Who is worth calling', 'What keeping a customer is worth'],
     },
-    works: ['clientes', 'diagnostico'],
+    works: ['tipos', 'opiniones', 'clientes', 'diagnostico'],
   },
   {
     id: 'operaciones',
@@ -377,7 +443,7 @@ const areaList: Door[] = [
       es: ['Quién podría no pagar', 'Qué límite conviene', 'Cuánto se puede perder'],
       en: ['Who might not pay', 'Which cutoff makes sense', 'How much could be lost'],
     },
-    works: ['credito'],
+    works: ['caja', 'credito'],
   },
   {
     id: 'analisis',
@@ -403,7 +469,17 @@ const areaList: Door[] = [
       es: ['Qué pasará', 'A quién le pasará', 'Por qué lo dice el modelo'],
       en: ['What will happen', 'Who it will happen to', 'Why the model says so'],
     },
-    works: ['credito', 'aviso', 'futbol', 'pronosticos', 'clientes', 'quito'],
+    works: [
+      'credito',
+      'aviso',
+      'opiniones',
+      'tipos',
+      'vigilar',
+      'futbol',
+      'pronosticos',
+      'clientes',
+      'quito',
+    ],
   },
   {
     id: 'deep-learning',
@@ -429,7 +505,7 @@ const areaList: Door[] = [
       es: ['Qué está repetido', 'Qué está mal escrito', 'Cuánto cuesta no limpiarlo'],
       en: ['What is duplicated', 'What is misspelled', 'What it costs not to clean it'],
     },
-    works: ['pipeline', 'nombres', 'calidad'],
+    works: ['archivo', 'pipeline', 'nombres', 'calidad'],
   },
   {
     id: 'pipelines',
@@ -455,7 +531,7 @@ const areaList: Door[] = [
       es: ['Cómo dejar el papel', 'Qué guardar y cómo', 'Cómo mostrarlo al público'],
       en: ['How to move off paper', 'What to store and how', 'How to show it to the public'],
     },
-    works: ['granja', 'club'],
+    works: ['granja', 'vigilar', 'club'],
   },
 ];
 
@@ -471,7 +547,17 @@ const professionList: Door[] = [
       es: ['Qué vender más', 'A quién volver a llamar', 'Cuándo necesito un sistema'],
       en: ['What to sell more of', 'Who to call back', 'When I need a system'],
     },
-    works: ['diagnostico', 'nombres', 'granja', 'pronosticos'],
+    works: [
+      'caja',
+      'diagnostico',
+      'archivo',
+      'opiniones',
+      'tipos',
+      'juntos',
+      'nombres',
+      'granja',
+      'pronosticos',
+    ],
   },
   {
     id: 'agronomia',
@@ -561,7 +647,7 @@ const professionList: Door[] = [
       es: ['Quién podría no pagar', 'Por qué se rechaza', 'Qué límite conviene'],
       en: ['Who might not pay', 'Why someone is rejected', 'Which cutoff makes sense'],
     },
-    works: ['credito', 'clientes'],
+    works: ['credito', 'caja', 'clientes'],
   },
   {
     id: 'sector-publico',
@@ -587,7 +673,7 @@ const professionList: Door[] = [
       es: ['Cómo se ordena por capas', 'Cómo se prueba un modelo', 'Qué falla en producción'],
       en: ['How layers are organized', 'How a model is tested', 'What fails in production'],
     },
-    works: ['pipeline', 'databricks', 'nombres', 'pronosticos'],
+    works: ['vigilar', 'pipeline', 'databricks', 'archivo', 'nombres', 'pronosticos'],
   },
   {
     id: 'investigacion',

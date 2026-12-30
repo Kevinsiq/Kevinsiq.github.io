@@ -1,0 +1,34 @@
+---
+title: ¿Mi modelo sigue sirviendo?
+summary: Un modelo en uso empieza a fallar. Mira qué alarma lo nota, cuánto tarda y cuál se queda callada.
+translationKey: modelo-vigilado
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, monitoreo, mlops]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Un modelo se prueba, se pone a trabajar y nadie lo vuelve a mirar. Mientras tanto el mundo cambia. **¿Quién avisa, y cuándo?**
+
+<FormDemo lang="es" id="vigilar" />
+
+## Qué encontré
+
+- **Ninguna alarma ve todo.** Si los clientes cambian de costumbre, los datos de entrada se ven normales: la alarma de datos suena solo en 7 % de los casos y la de error en 97 %.
+- **Un cambio en los datos no siempre es un problema.** Si solo hace más calor, la alarma de datos suena casi siempre, pero el modelo acierta igual. Volver a entrenarlo sería trabajo perdido.
+- **Saber tarde la venta real sale caro.** Todo ese tiempo se suma a la demora de la alarma de error, y el modelo sigue decidiendo mal.
+- **Una alarma muy sensible deja de escucharse.** Con la sensibilidad alta, suena sin motivo en 41 % de los semestres.
+
+## Cómo está hecho
+
+Inventé las ventas diarias de una heladería, entrené una regresión con un año de datos y simulé 180 días con un cambio en el día 60. Cada alarma mira el promedio de los últimos 14 días. Los límites salen de 4.000 semestres tranquilos, y los porcentajes de otros 4.000 por cada situación.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/modelo-vigilado).
+
+## Límites
+
+- Los datos son inventados y el modelo es muy simple. Los días de demora no se trasladan a otro negocio.
+- Vigilo dos variables. Con cincuenta, las falsas alarmas se multiplican y hay que corregirlo.
+- La alarma avisa que algo cambió, no la causa. Eso lo averigua una persona.

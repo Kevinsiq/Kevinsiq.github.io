@@ -1,0 +1,35 @@
+---
+title: ¿Qué se compra junto?
+summary: Elige un producto y mira cuáles lo acompañan más de lo que explica la casualidad, comprobado en compras posteriores.
+translationKey: que-se-compra-junto
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [ventas, reglas de asociación, recomendación]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Lo más vendido aparece junto a todo, y por eso no dice nada. La pregunta útil es otra: **¿qué se compra más cuando este producto está en la compra?**
+
+<FormDemo lang="es" id="canasta" />
+
+## Qué encontré
+
+- **Mirar la compañía acierta más.** Con tres sugerencias por producto, al menos una estaba en la misma compra el 54 % de las veces. Sugiriendo lo más vendido, el 32 %.
+- **Las parejas se mantienen.** De 592 parejas fuertes, el 99 % siguió comprándose junto en los tres meses siguientes.
+- **Muchas parejas son versiones del mismo producto.** Quien lleva la taza rosada lleva la verde. Sirve para armar juegos y para decidir qué poner al lado.
+
+## Cómo está hecho
+
+Con 10.932 compras de nueve meses conté cuántas veces aparece cada par entre 204 productos, y lo comparé con lo esperado si no tuvieran relación (esa razón se llama *lift*). Exijo al menos 40 compras juntas para sugerir algo. Después lo probé en 5.850 compras posteriores. En la página muestro 12 productos con nombres traducidos por mí.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-y-compras).
+
+## Límites
+
+- Que se compren juntos no prueba que sugerirlo venda más. Eso se comprueba mostrando la sugerencia a unos clientes y a otros no.
+- Solo cuenta productos con ventas suficientes. De uno nuevo no sabe nada.
+- Son compras de 2010 y 2011 de una tienda de regalos que vende también a mayoristas.
+
+Datos: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).
