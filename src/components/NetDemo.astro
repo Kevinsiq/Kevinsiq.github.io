@@ -1,0 +1,321 @@
+---
+/** Una red neuronal pequeña que se entrena a la vista. Cálculo en src/lib/net.ts. */
+import '../styles/demo.css';
+import raw from '../data/red-demo.json';
+import { kpi, percent } from '../lib/format';
+import { table } from '../lib/paste';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = es
+  ? {
+      title: 'Entrena una red neuronal',
+      badge: 'Puntos inventados',
+      shape: '¿Qué debe separar?',
+      shapes: ['Dos lunas', 'Un centro y su anillo'],
+      size: 'Neuronas por capa',
+      sizes: ['1', '3', '10'],
+      error: 'Ejemplos con la respuesta equivocada',
+      errors: ['Ninguno', '15 de cada 100'],
+      train: 'Entrenar',
+      pause: 'Pausar',
+      reset: 'Empezar de nuevo',
+      map: 'Lo que la red cree en cada zona',
+      mapNote:
+        'Cada punto es un ejemplo. El fondo toma el color del grupo que la red supone allí. Los puntos con borde negro tienen la respuesta equivocada.',
+      curve: 'Aciertos mientras aprende',
+      seen: 'Los ejemplos que estudia',
+      unseen: 'Puntos nuevos',
+      start: 'Todavía no sabe nada. Pulsa Entrenar.',
+      learning: 'Está aprendiendo: prueba, mide su error y corrige un poco cada peso.',
+      good: 'Aprendió la forma: acierta casi igual en puntos que nunca vio.',
+      small: 'Se quedó corta: con tan pocas neuronas no puede dibujar esta frontera.',
+      memory: 'Memorizó: acierta en lo que estudió y falla más en lo nuevo.',
+      fair: 'Aprendió la idea general, aunque los ejemplos equivocados le estorban.',
+      rounds: 'Repasos',
+      weights: 'pesos por ajustar',
+      study: 'Aciertos en lo que estudió',
+      studySub: '60 ejemplos',
+      fresh: 'Aciertos en lo nuevo',
+      freshSub: '400 puntos que no vio',
+      many: 'No te fíes de una sola vez: promedio de 40 redes',
+      head: ['Neuronas por capa', 'Lo que estudió', 'Lo nuevo'],
+      manyNote: 'Dos lunas, con 15 de cada 100 ejemplos equivocados.',
+      canvas: 'Mapa de colores con la frontera que dibuja la red',
+    }
+  : {
+      title: 'Train a neural network',
+      badge: 'Invented points',
+      shape: 'What should it separate?',
+      shapes: ['Two moons', 'A centre and its ring'],
+      size: 'Neurons per layer',
+      sizes: ['1', '3', '10'],
+      error: 'Examples with the wrong answer',
+      errors: ['None', '15 in 100'],
+      train: 'Train',
+      pause: 'Pause',
+      reset: 'Start again',
+      map: 'What the network believes in each area',
+      mapNote:
+        'Each dot is an example. The background takes the colour of the group the network assumes there. Dots with a black outline have the wrong answer.',
+      curve: 'Hits while it learns',
+      seen: 'The examples it studies',
+      unseen: 'New points',
+      start: 'It knows nothing yet. Press Train.',
+      learning: 'It is learning: it tries, measures its error and nudges every weight.',
+      good: 'It learned the shape: it does almost as well on points it never saw.',
+      small: 'It fell short: with so few neurons it cannot draw this border.',
+      memory: 'It memorised: right on what it studied, worse on what is new.',
+      fair: 'It learned the general idea, although the wrong examples get in the way.',
+      rounds: 'Rounds',
+      weights: 'weights to adjust',
+      study: 'Hits on what it studied',
+      studySub: '60 examples',
+      fresh: 'Hits on what is new',
+      freshSub: '400 points it did not see',
+      many: 'Do not trust a single run: average of 40 networks',
+      head: ['Neurons per layer', 'What it studied', 'What is new'],
+      manyNote: 'Two moons, with 15 in 100 examples wrong.',
+      canvas: 'Colour map with the border the network draws',
+    };
+const groups = [
+  { name: 'shape', label: t.shape, values: ['lunas', 'anillo'], texts: t.shapes, on: 'lunas' },
+  { name: 'size', label: t.size, values: ['1', '3', '10'], texts: t.sizes, on: '10' },
+  { name: 'error', label: t.error, values: ['0', '0.15'], texts: t.errors, on: '0.15' },
+];
+const many = table(
+  t.head,
+  [1, 3, 10].map((k) => {
+    const [a, b] = raw[`lunas-0.15-${k}` as keyof typeof raw] as [number, number];
+    return { mark: k === 10, cells: [String(k), percent(a, lang), percent(b, lang)] };
+  }),
+);
+const kpis = [
+  kpi(t.rounds, '0', `151 ${t.weights}`),
+  kpi(t.study, '–', t.studySub),
+  kpi(t.fresh, '–', t.freshSub),
+].join('');
+---
+
+<section class="net demo broad" data-lang={lang} data-t={JSON.stringify(t)} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <form class="fields" autocomplete="off">
+    {groups.map((g) => (
+      <fieldset>
+        <legend>{g.label}</legend>
+        <span class="choices">
+          {g.values.map((v, i) => (
+            <label>
+              <input type="radio" name={g.name} value={v} checked={v === g.on} />
+              {g.texts[i]}
+            </label>
+          ))}
+        </span>
+      </fieldset>
+    ))}
+    <p class="buttons">
+      <button type="submit" class="btn primary">
+        {t.train}
+      </button>
+      <button type="button" class="btn again">
+        {t.reset}
+      </button>
+    </p>
+  </form>
+  <div class="results">
+    <p class="insight" aria-live="polite">
+      {t.start}
+    </p>
+    <dl class="kpis" set:html={kpis} />
+    <div class="cards">
+      <div class="card">
+        <h2>{t.map}</h2>
+        <canvas width="640" height="480" role="img" aria-label={t.canvas}></canvas>
+        <p class="small">{t.mapNote}</p>
+      </div>
+      <div class="card">
+        <h2>{t.curve}</h2>
+        <p class="small">
+          <span class="key"></span>
+          {t.seen}
+          <span class="key two"></span>
+          {t.unseen}
+        </p>
+        <div class="plot large"></div>
+      </div>
+      <div class="card wide">
+        <h2>{t.many}</h2>
+        <div class="body" set:html={many} />
+        <p class="small">{t.manyNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { kpi, num, percent } from '../lib/format';
+  import { Net, points, type Shape } from '../lib/net';
+  import type { Lang } from '../i18n/ui';
+
+  const TOTAL = 600;
+  const EVERY = 10;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.net')) {
+    const lang = root.dataset.lang as Lang;
+    const t = JSON.parse(root.dataset.t!);
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const form = q<HTMLFormElement>('form');
+    const train = q<HTMLButtonElement>('[type=submit]');
+    const canvas = q<HTMLCanvasElement>('canvas');
+    const ctx = canvas.getContext('2d')!;
+    const [W, H] = [canvas.width, canvas.height];
+    let seed = 11;
+    let frame = 0;
+    let net: Net;
+    let data: ReturnType<typeof points>;
+    let fresh: ReturnType<typeof points>;
+    let history: [number, number][] = [];
+
+    function draw() {
+      const css = getComputedStyle(root);
+      const colors = ['--series-1', '--series-2'].map((c) => css.getPropertyValue(c).trim());
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = css.getPropertyValue('--bg').trim();
+      ctx.fillRect(0, 0, W, H);
+      const cell = 10;
+      for (let i = 0; i < W; i += cell)
+        for (let j = 0; j < H; j += cell) {
+          const p = net.predict(((i + cell / 2) / W) * 4 - 2, 1.5 - ((j + cell / 2) / H) * 3);
+          ctx.globalAlpha = 0.08 + Math.abs(p - 0.5) * 0.7;
+          ctx.fillStyle = colors[p > 0.5 ? 1 : 0]!;
+          ctx.fillRect(i, j, cell, cell);
+        }
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < data.n; i++) {
+        ctx.beginPath();
+        ctx.arc(((data.x[2 * i]! + 2) / 4) * W, ((1.5 - data.x[2 * i + 1]!) / 3) * H, 9, 0, 7);
+        ctx.fillStyle = colors[data.y[i]!]!;
+        ctx.fill();
+        ctx.lineWidth = data.wrong.has(i) ? 4 : 2;
+        ctx.strokeStyle = css.getPropertyValue(data.wrong.has(i) ? '--text' : '--bg').trim();
+        ctx.stroke();
+      }
+    }
+    function chart() {
+      const [w, h, L, R, T, B] = [640, 480, 84, 20, 20, 56];
+      const x = (k: number) => L + ((k * EVERY) / TOTAL) * (w - L - R);
+      const y = (v: number) => T + (1 - Math.min(1, Math.max(0, (v - 0.4) / 0.6))) * (h - T - B);
+      const line = (k: 0 | 1) =>
+        history.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v[k]).toFixed(1)}`).join('');
+      q('.plot').innerHTML =
+        `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${t.curve}">${[0.4, 0.6, 0.8, 1].map((v) => `<line class="axis" x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 12}" y="${y(v) + 7}" text-anchor="end">${percent(v, lang)}</text>`).join('')}<path class="line" d="${line(0)}"/><path class="line second" d="${line(1)}"/><text x="${w - R}" y="${h - 14}" text-anchor="end">${TOTAL} ${t.rounds.toLowerCase()}</text></svg>`;
+    }
+    function tell() {
+      const [a, b] = history.at(-1)!;
+      const done = net.steps >= TOTAL;
+      const dirty = data.wrong.size > 0;
+      q('.kpis').innerHTML = [
+        kpi(t.rounds, num(net.steps, lang), `${net.weights} ${t.weights}`),
+        kpi(t.study, net.steps ? percent(a, lang) : '–', t.studySub),
+        kpi(t.fresh, net.steps ? percent(b, lang) : '–', t.freshSub),
+      ].join('');
+      const message = !net.steps
+        ? t.start
+        : !done
+          ? t.learning
+          : a - b > 0.08
+            ? t.memory
+            : b > 0.92
+              ? t.good
+              : dirty && b > 0.8
+                ? t.fair
+                : t.small;
+      if (q('.insight').textContent !== message) q('.insight').textContent = message;
+    }
+    function measure() {
+      history.push([net.score(data), net.score(fresh)]);
+    }
+    function show() {
+      draw();
+      chart();
+      tell();
+    }
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      train.textContent = t.train;
+    }
+    function reset() {
+      stop();
+      const v = new FormData(form);
+      const shape = v.get('shape') as Shape;
+      data = points(shape, 60, Number(v.get('error')), seed);
+      fresh = points(shape, 400, 0, seed + 5000);
+      net = new Net(Number(v.get('size')), seed);
+      history = [];
+      measure();
+      show();
+    }
+    function run(steps: number) {
+      for (let i = 0; i < steps && net.steps < TOTAL; i++) {
+        net.step(data);
+        if (net.steps % EVERY === 0) measure();
+      }
+    }
+    function loop() {
+      run(3);
+      show();
+      if (net.steps < TOTAL) frame = requestAnimationFrame(loop);
+      else stop();
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (frame) return stop();
+      if (net.steps >= TOTAL) reset();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        run(TOTAL);
+        show();
+        return;
+      }
+      train.textContent = t.pause;
+      loop();
+    });
+    form.addEventListener('change', reset);
+    q('.again').addEventListener('click', () => {
+      seed++;
+      reset();
+    });
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true });
+    reset();
+  }
+</script>
+
+<style>
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+  }
+  .plot {
+    aspect-ratio: 4 / 3;
+  }
+  .demo form fieldset + fieldset,
+  .demo form .buttons {
+    margin-top: var(--space-6);
+  }
+  .choices {
+    margin-top: var(--space-3);
+  }
+  .demo fieldset label {
+    margin-top: 0;
+  }
+</style>

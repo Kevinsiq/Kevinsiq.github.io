@@ -1,0 +1,33 @@
+---
+title: How does a model learn?
+summary: Train a neural network in your browser and see the moment it stops learning and starts memorising.
+translationKey: como-aprende-un-modelo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [deep learning, neural networks, overfitting]
+---
+
+import NetDemo from '../../../components/NetDemo.astro';
+
+A neural network is given no rules. It tries, measures how wrong it is and nudges every number inside it. **It repeats that hundreds of times.** Here you watch it happen.
+
+<NetDemo lang="en" />
+
+## What I found
+
+- **Bigger is not better.** With wrongly answered examples, the network with 10 neurons per layer gets 99% of what it studied and 83% of what is new. The one with 3 does worse on what it studied (88%) and better on what is new (87%).
+- **With correct examples, the problem almost vanishes.** The same large network gets 97% of what is new. Cleaning the data helped more than changing the model.
+- **Too small does not work either.** With one neuron per layer it cannot enclose a centre: it gets 65% of what is new.
+
+## How it is built
+
+The network has two inputs, two hidden layers and one output, between 7 and 151 weights. I wrote the training from scratch in TypeScript: it computes the error, spreads it backwards (*backpropagation*) and corrects the weights with Adam. I compared its results with PyTorch, starting from the same weights, and they agree to seven decimals. The figures above are the average of 40 networks per case.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/red-en-vivo).
+
+## Limits
+
+- These are invented points in two dimensions. Real models have millions of weights and cannot be drawn like this.
+- Each network starts from random numbers. A single one may do better or worse than the average: press “Start again” and see.
+- In practice you curb memorising with more data, by stopping earlier or by penalising large weights. I do not do that here, so that you can see it.

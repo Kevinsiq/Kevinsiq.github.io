@@ -1,0 +1,33 @@
+---
+title: ¿Cómo aprende un modelo?
+summary: Entrena una red neuronal en tu navegador y mira el momento en que deja de aprender y empieza a memorizar.
+translationKey: como-aprende-un-modelo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [deep learning, redes neuronales, sobreajuste]
+---
+
+import NetDemo from '../../../components/NetDemo.astro';
+
+Una red neuronal no recibe reglas. Prueba, mide cuánto se equivoca y corrige un poco cada número que lleva dentro. **Repite eso cientos de veces.** Aquí lo ves pasar.
+
+<NetDemo lang="es" />
+
+## Qué encontré
+
+- **Más grande no es mejor.** Con ejemplos mal respondidos, la red de 10 neuronas por capa acierta el 99 % de lo que estudió y el 83 % de lo nuevo. La de 3 acierta menos en lo estudiado (88 %) y más en lo nuevo (87 %).
+- **Con ejemplos correctos, el problema casi desaparece.** La misma red grande acierta el 97 % de lo nuevo. Limpiar los datos ayudó más que cambiar el modelo.
+- **Demasiado pequeña tampoco sirve.** Con una neurona por capa no puede encerrar un centro: acierta el 65 % de lo nuevo.
+
+## Cómo está hecho
+
+La red tiene dos entradas, dos capas ocultas y una salida, entre 7 y 151 pesos. Escribí el entrenamiento desde cero en TypeScript: calcula el error, lo reparte hacia atrás (*backpropagation*) y corrige los pesos con Adam. Comparé sus resultados con PyTorch, partiendo de los mismos pesos, y coinciden hasta siete decimales. Las cifras de arriba son el promedio de 40 redes por caso.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/red-en-vivo).
+
+## Límites
+
+- Son puntos inventados en dos dimensiones. Los modelos reales tienen millones de pesos y no se pueden dibujar así.
+- Cada red parte de números al azar. Una sola puede salir mejor o peor que el promedio: pulsa «Empezar de nuevo» y compruébalo.
+- En la práctica se frena la memorización con más datos, parando antes o castigando los pesos grandes. Aquí no lo aplico, para que se vea.
