@@ -117,12 +117,48 @@ const kobaHref = localizePath('/kobalytics/', lang);
 <style>
   /* Catálogo sobre el amanecer */
   .pricing {
+    /* A todo el ancho. El fondo aparece y desaparece poco a poco (--fade), sin borde. */
+    --fade: clamp(13rem, 9rem + 10vw, 20rem);
+    /* Tonos del amanecer entre el fondo claro y la noche. */
+    --dawn-1: #dce7ee;
+    --dawn-2: #a3b9ca;
+    --dawn-3: #4d6d87;
+    position: relative;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     padding-inline: calc(50vw - 50%);
+    color: #e8eff3;
+    isolation: isolate;
+  }
+  :global([data-theme='dark']) .pricing {
+    --dawn-1: #0a1724;
+    --dawn-2: #0c1b2a;
+    --dawn-3: #0f2131;
+  }
+  .pricing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     /* Amanecer hecho con degradados: cielo, sol, horizonte y reflejos en el agua. */
     background-color: #08131f;
     background:
+      linear-gradient(
+        to bottom,
+        var(--bg),
+        var(--dawn-1) calc(var(--fade) * 0.25),
+        var(--dawn-2) calc(var(--fade) * 0.5),
+        var(--dawn-3) calc(var(--fade) * 0.74),
+        transparent var(--fade)
+      ),
+      linear-gradient(
+        to top,
+        var(--bg),
+        var(--dawn-1) calc(var(--fade) * 0.25),
+        var(--dawn-2) calc(var(--fade) * 0.5),
+        var(--dawn-3) calc(var(--fade) * 0.74),
+        transparent var(--fade)
+      ),
       radial-gradient(
         circle at 32% 54%,
         #f4f9fc 0,
@@ -144,25 +180,25 @@ const kobaHref = localizePath('/kobalytics/', lang);
       );
     background-size:
       100% 100%,
+      100% 100%,
+      100% 100%,
       100% 45%,
       100% 100%;
     background-position:
       0 0,
+      0 0,
+      0 0,
       0 100%,
       0 0;
     background-repeat: no-repeat;
-    color: #e8eff3;
-    display: grid;
-    align-items: center;
-    isolation: isolate;
   }
   .pricing-inner {
-    padding-block: var(--space-24);
+    padding-block: var(--fade);
   }
   .pricing-title {
     margin: 0 0 var(--space-4);
     font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
-    line-height: 0.9;
+    line-height: 1.02;
     letter-spacing: -0.045em;
     text-transform: uppercase;
   }

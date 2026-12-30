@@ -10,6 +10,8 @@
   --space-12: 3rem; /* 48 */
   --space-16: 4rem; /* 64 */
   --space-24: 6rem; /* 96 */
+  /* Separación entre secciones: la misma en todo el sitio */
+  --section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 
   /* Tipografía: IBM Plex autoalojada (licencia OFL), con respaldo del sistema */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -25,6 +27,7 @@
   --wide: 72rem;
 
   --radius: 2px;
+  --radius-panel: clamp(18px, 1rem + 1vw, 32px);
   --border: 1px solid var(--rule);
   --focus: 2px solid var(--accent);
 

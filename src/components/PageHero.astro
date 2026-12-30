@@ -31,9 +31,8 @@ const { title, lead, variant = 'page' } = Astro.props;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     padding-inline: calc(50vw - 50%);
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-6);
     overflow: hidden;
-    border-bottom: var(--border);
   }
   :global([data-theme='dark']) .page-hero {
     --glow-1: var(--brand-steel);
@@ -45,16 +44,19 @@ const { title, lead, variant = 'page' } = Astro.props;
     inset: 0;
     z-index: -1;
     opacity: var(--glow-strength);
+    /* El brillo se desvanece arriba y abajo: sin línea ni corte con lo que sigue. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 50%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 50%, transparent);
     background:
-      radial-gradient(40% 75% at 92% 100%, var(--glow-1) 0%, transparent 72%),
-      radial-gradient(22% 45% at 100% 100%, var(--glow-2) 0%, transparent 78%);
+      radial-gradient(42% 80% at 90% 55%, var(--glow-1) 0%, transparent 72%),
+      radial-gradient(24% 55% at 100% 62%, var(--glow-2) 0%, transparent 78%);
   }
   .inner {
     padding-block: var(--space-16) var(--space-12);
   }
   h1 {
     font-size: clamp(2.5rem, 1.3rem + 5.2vw, 5.75rem);
-    line-height: 0.95;
+    line-height: 1.02;
     letter-spacing: -0.04em;
     text-transform: uppercase;
     margin: 0 0 var(--space-6);

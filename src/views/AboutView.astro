@@ -83,7 +83,6 @@ import { personLd } from '../lib/schema';
   .timeline {
     list-style: none;
     padding: 0;
-    border-top: var(--border);
   }
   .timeline li {
     display: grid;
@@ -91,6 +90,9 @@ import { personLd } from '../lib/schema';
     gap: var(--space-4);
     padding-block: var(--space-3);
     border-bottom: var(--border);
+  }
+  .timeline li:last-child {
+    border-bottom: 0;
   }
   .timeline strong {
     font-weight: 600;

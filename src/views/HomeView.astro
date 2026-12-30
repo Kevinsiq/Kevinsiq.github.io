@@ -179,7 +179,6 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     padding-inline: calc(50vw - 50%);
     margin-top: calc(-1 * var(--space-1));
     overflow: hidden;
-    border-bottom: var(--border);
   }
   :global([data-theme='dark']) .stage {
     --glow-1: var(--brand-steel);
@@ -191,6 +190,9 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     inset: 0;
     z-index: -1;
     opacity: var(--glow-strength);
+    /* El brillo se desvanece arriba y abajo: sin línea ni corte con lo que sigue. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 60%, transparent);
     /* En celular el brillo va arriba, detrás de la foto; en escritorio, abajo a la derecha. */
     background:
       radial-gradient(15rem 11rem at 50% 11rem, var(--glow-1) 0%, transparent 75%),
@@ -284,9 +286,9 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   @media (min-width: 56rem) {
     .glow {
       background:
-        radial-gradient(45% 60% at 74% 92%, var(--glow-1) 0%, transparent 70%),
-        radial-gradient(30% 40% at 66% 100%, var(--glow-2) 0%, transparent 75%),
-        radial-gradient(35% 45% at 88% 70%, var(--glow-1) 0%, transparent 70%);
+        radial-gradient(45% 62% at 74% 70%, var(--glow-1) 0%, transparent 70%),
+        radial-gradient(30% 45% at 66% 76%, var(--glow-2) 0%, transparent 75%),
+        radial-gradient(35% 50% at 90% 55%, var(--glow-1) 0%, transparent 70%);
     }
     .stage-inner {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -328,12 +330,17 @@ const about = sections.find((s) => s.key === 'nav.about')!;
     }
   }
   .showcase {
-    margin-top: var(--space-16);
+    margin-top: var(--section);
   }
   .block {
-    margin-top: var(--space-12);
+    margin-top: var(--section);
+  }
+  /* El desvanecido de Servicios ya separa: no hace falta más espacio. */
+  .showcase + .block {
+    margin-top: 0;
   }
   .block h2 {
+    margin-top: 0;
     font-size: var(--step-3);
     margin-bottom: var(--space-6);
   }

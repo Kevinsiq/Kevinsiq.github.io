@@ -67,7 +67,6 @@ const { rows, lang, emptyText } = Astro.props;
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: var(--border);
   }
   li {
     display: grid;
@@ -78,7 +77,14 @@ const { rows, lang, emptyText } = Astro.props;
     border-bottom: var(--border);
     transition: border-color 0.2s ease;
   }
-  li:hover {
+  /* Líneas solo entre filas: ni arriba ni al final. */
+  li:first-child {
+    padding-top: 0;
+  }
+  li:last-child {
+    border-bottom-color: transparent;
+  }
+  li:not(:last-child):hover {
     border-bottom-color: var(--accent);
   }
   .what {
