@@ -1,0 +1,394 @@
+{
+ "welch": {
+  "tabla": [
+   [
+    "Grupo",
+    "n",
+    "Media",
+    "Desv. est."
+   ],
+   [
+    "Con tutoría",
+    "35",
+    "7,44",
+    "1,31"
+   ],
+   [
+    "Sin tutoría",
+    "38",
+    "6,76",
+    "1,35"
+   ]
+  ],
+  "texto": "El grupo con tutoría obtuvo una nota más alta (M = 7,44, DE = 1,31) que el grupo sin tutoría (M = 6,76, DE = 1,35). La diferencia fue de 0,68 puntos, IC 95 % [0,06; 1,30], t(70,8) = 2,19, p = 0,032."
+ },
+ "mannwhitney": {
+  "tabla": [
+   [
+    "Jornada",
+    "n",
+    "Mediana",
+    "De acuerdo (4 o 5)"
+   ],
+   [
+    "Matutina",
+    "42",
+    "3",
+    "45 %"
+   ],
+   [
+    "Nocturna",
+    "45",
+    "3",
+    "36 %"
+   ]
+  ],
+  "texto": "No se encontró una diferencia estadísticamente significativa en la satisfacción entre la jornada matutina (Mdn = 3) y la nocturna (Mdn = 3), U = 1076,0, p = 0,254, correlación biserial de rangos = 0,14."
+ },
+ "anova": {
+  "tabla": [
+   [
+    "Abono",
+    "n",
+    "Media (kg)",
+    "Desv. est."
+   ],
+   [
+    "Químico",
+    "20",
+    "24,0",
+    "2,6"
+   ],
+   [
+    "Orgánico",
+    "20",
+    "23,8",
+    "2,1"
+   ],
+   [
+    "Ninguno",
+    "20",
+    "21,5",
+    "3,2"
+   ]
+  ],
+  "texto": "El rendimiento por parcela fue distinto según el abono, F(2, 57) = 5,42, p = 0,007, η² = 0,16. Según Tukey, las parcelas sin abono rindieron menos que las de abono químico (p = 0,013) y orgánico (p = 0,021). Entre estos dos no se encontró diferencia (p = 0,980)."
+ },
+ "kruskal": {
+  "tabla": [
+   [
+    "Carrera",
+    "n",
+    "Mediana",
+    "De acuerdo (4 o 5)"
+   ],
+   [
+    "Ingeniería",
+    "40",
+    "4",
+    "73 %"
+   ],
+   [
+    "Derecho",
+    "38",
+    "2",
+    "24 %"
+   ],
+   [
+    "Medicina",
+    "41",
+    "4",
+    "78 %"
+   ]
+  ],
+  "texto": "El acuerdo con las clases virtuales fue distinto según la carrera, H(2) = 21,96, p < 0,001. Según las comparaciones de Dunn con corrección de Holm, en Derecho fue menor que en Ingeniería (p < 0,001) y Medicina (p < 0,001). Entre estas dos no se encontró diferencia (p = 0,429)."
+ },
+ "chi2": {
+  "tabla": [
+   [
+    "",
+    "Aprobó",
+    "No aprobó",
+    "% que aprobó"
+   ],
+   [
+    "Trabaja",
+    "48",
+    "32",
+    "60 %"
+   ],
+   [
+    "No trabaja",
+    "72",
+    "18",
+    "80 %"
+   ]
+  ],
+  "texto": "Aprobó el 60 % de quienes trabajan y el 80 % de quienes no trabajan. Las dos variables están asociadas, χ²(1, N = 170) = 8,16, p = 0,004, V de Cramér = 0,22."
+ },
+ "pairedt": {
+  "tabla": [
+   [
+    "Momento",
+    "n",
+    "Media (mmHg)",
+    "Desv. est."
+   ],
+   [
+    "Antes",
+    "30",
+    "144,1",
+    "12,3"
+   ],
+   [
+    "Después",
+    "30",
+    "137,4",
+    "14,7"
+   ]
+  ],
+  "texto": "La presión sistólica bajó en promedio 6,7 mmHg después del programa, IC 95 % [3,8; 9,6], t(29) = 4,72, p < 0,001."
+ },
+ "wilcoxon": {
+  "tabla": [
+   [
+    "Cambio",
+    "Personas"
+   ],
+   [
+    "Bajó su estrés",
+    "18"
+   ],
+   [
+    "Subió",
+    "1"
+   ],
+   [
+    "Quedó igual",
+    "17"
+   ]
+  ],
+  "texto": "El estrés percibido bajó después del taller (Mdn antes = 4, Mdn después = 3), W = 9,0, p < 0,001, correlación biserial de rangos = 0,91. De 36 personas, en 18 bajó, en 1 subió y en 17 no cambió."
+ },
+ "rmanova": {
+  "tabla": [
+   [
+    "Momento",
+    "n",
+    "Media",
+    "Desv. est."
+   ],
+   [
+    "Inicio",
+    "28",
+    "46,2",
+    "7,1"
+   ],
+   [
+    "Mes 3",
+    "28",
+    "50,2",
+    "7,4"
+   ],
+   [
+    "Mes 6",
+    "28",
+    "51,7",
+    "7,4"
+   ]
+  ],
+  "texto": "El puntaje de lectura cambió entre los tres momentos, F(1,94; 52,26) = 12,58, p < 0,001, η² parcial = 0,32, con corrección de Greenhouse-Geisser. Con corrección de Holm, subió del inicio al mes 3 (p = 0,002) y al mes 6 (p < 0,001). Entre el mes 3 y el 6 no se encontró cambio (p = 0,183)."
+ },
+ "friedman": {
+  "tabla": [
+   [
+    "Momento",
+    "n",
+    "Mediana",
+    "De acuerdo (4 o 5)"
+   ],
+   [
+    "Semana 1",
+    "32",
+    "2",
+    "13 %"
+   ],
+   [
+    "Semana 4",
+    "32",
+    "3,5",
+    "50 %"
+   ],
+   [
+    "Semana 8",
+    "32",
+    "3,5",
+    "50 %"
+   ]
+  ],
+  "texto": "La confianza para hablar en inglés cambió durante el curso, χ²(2) = 30,32, p < 0,001, W de Kendall = 0,47. Según Wilcoxon con corrección de Holm, fue menor en la semana 1 que en la 4 (p < 0,001) y en la 8 (p < 0,001). Entre la 4 y la 8 no se encontró diferencia (p = 0,565)."
+ },
+ "mcnemar": {
+  "tabla": [
+   [
+    "",
+    "Después: sí",
+    "Después: no"
+   ],
+   [
+    "Antes: sí",
+    "34",
+    "6"
+   ],
+   [
+    "Antes: no",
+    "19",
+    "41"
+   ]
+  ],
+  "texto": "El uso del casco pasó del 40 % al 53 % después de la campaña. De las 25 personas que cambiaron, 19 empezaron a usarlo y 6 lo dejaron, McNemar exacta, p = 0,015, N = 100."
+ },
+ "cochran": {
+  "tabla": [
+   [
+    "Momento",
+    "n",
+    "Desayunó"
+   ],
+   [
+    "Marzo",
+    "60",
+    "37 %"
+   ],
+   [
+    "Junio",
+    "60",
+    "63 %"
+   ],
+   [
+    "Septiembre",
+    "60",
+    "72 %"
+   ]
+  ],
+  "texto": "El porcentaje de estudiantes que desayuna cambió entre marzo (37 %), junio (63 %) y septiembre (72 %), Q(2) = 19,00, p < 0,001, N = 60. Según McNemar con corrección de Holm, en marzo fue menor que en junio (p = 0,002) y septiembre (p < 0,001). Entre estos dos no se encontró diferencia (p = 0,424)."
+ },
+ "pearson": {
+  "tabla": [
+   [
+    "Variable",
+    "n",
+    "Media",
+    "Desv. est."
+   ],
+   [
+    "Horas de estudio",
+    "60",
+    "7,9",
+    "3,7"
+   ],
+   [
+    "Nota",
+    "60",
+    "6,5",
+    "1,2"
+   ]
+  ],
+  "texto": "Las horas de estudio y la nota tuvieron una relación positiva, r(58) = 0,68, IC 95 % [0,51; 0,80], p < 0,001."
+ },
+ "spearman": {
+  "tabla": [
+   [
+    "Variable",
+    "n",
+    "Mediana"
+   ],
+   [
+    "Minutos de espera",
+    "70",
+    "12"
+   ],
+   [
+    "Satisfacción (1 a 5)",
+    "70",
+    "4"
+   ]
+  ],
+  "texto": "A mayor tiempo de espera, menor satisfacción, ρ = −0,52, p < 0,001, N = 70."
+ },
+ "linear": {
+  "tabla": [
+   [
+    "Variable",
+    "Coeficiente",
+    "IC 95 %",
+    "p"
+   ],
+   [
+    "Horas de estudio",
+    "0,12",
+    "0,07 a 0,18",
+    "< 0,001"
+   ],
+   [
+    "Asistencia (%)",
+    "0,05",
+    "0,03 a 0,06",
+    "< 0,001"
+   ],
+   [
+    "Trabaja",
+    "−0,23",
+    "−0,60 a 0,14",
+    "0,216"
+   ]
+  ],
+  "texto": "El modelo explicó el 34 % de la variación de la nota (R² ajustado = 0,34), F(3, 116) = 21,87, p < 0,001. Con igual asistencia y situación laboral, cada hora semanal más de estudio se asoció con 0,12 puntos más, IC 95 % [0,07; 0,18], p < 0,001."
+ },
+ "ordinal": {
+  "tabla": [
+   [
+    "Variable",
+    "Odds ratio",
+    "IC 95 %",
+    "p"
+   ],
+   [
+    "Espera (cada 10 min)",
+    "0,68",
+    "0,58 a 0,80",
+    "< 0,001"
+   ],
+   [
+    "Turno digital",
+    "2,55",
+    "1,53 a 4,27",
+    "< 0,001"
+   ]
+  ],
+  "texto": "Con igual tipo de turno, cada 10 minutos más de espera se asociaron con menores posibilidades de dar una satisfacción más alta, OR = 0,68, IC 95 % [0,58; 0,80], p < 0,001, N = 200."
+ },
+ "logistic": {
+  "tabla": [
+   [
+    "Variable",
+    "Odds ratio",
+    "IC 95 %",
+    "p"
+   ],
+   [
+    "Horas de estudio",
+    "1,30",
+    "1,18 a 1,43",
+    "< 0,001"
+   ],
+   [
+    "Trabaja",
+    "0,60",
+    "0,32 a 1,14",
+    "0,122"
+   ]
+  ],
+  "texto": "Con igual situación laboral, cada hora semanal más de estudio se asoció con 1,30 veces las posibilidades (odds) de aprobar, IC 95 % [1,18; 1,43], p < 0,001. El modelo distinguió de forma aceptable entre quienes aprueban y quienes no (AUC = 0,75), N = 220."
+ }
+}

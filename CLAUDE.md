@@ -70,6 +70,7 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - Hojas de fréjol (Lab): `hojas-frejol/modelo.py` entrena y escribe `public/modelos/hojas.bin` y `src/data/hojas-demo.json`; `src/lib/leaf-net.ts` calcula la red en el navegador, sin librerías. Después de entrenar, corre también `pruebas.py` y `ejemplos.py`.
 - Pegar una tabla (Lab): `PasteDemo.astro` sirve a tres demos (`src/lib/paste-demos.ts`): examen (`exam.ts`, `analisis-examen/`), cuestionario (`scale.ts`, `analisis-cuestionario/`) y cursos (`courses.ts`, `comparar-cursos/`). Cada par TS y Python hace las mismas cuentas: si cambias una, cámbiala en los dos. Estadística común en `src/lib/stats.ts`.
 - Aviso temprano (Lab): `aviso-temprano/modelo.py` escribe `src/data/aviso-demo.json`; lo muestra `src/lib/warning.ts`.
+- Guía de tesis (`/aprende/que-prueba-uso/`): `guia-tesis/ejemplos.py` resuelve los ejemplos y `guia-tesis/pdf.py` arma los PDF de `public/guias/`. Textos en `src/data/guia-tesis-textos.json`.
 - Números y piezas comunes de los demos: `src/lib/format.ts` y `calibration.ts`; la clase `broad` de `demo.css` los hace anchos.
 - Testimonios: `src/data/testimonios.json`, solo reales y con permiso marcado; la sección aparece cuando hay al menos uno.
 - `/admin/` (`src/pages/admin/`, `src/admin/config.ts`): panel Sveltia CMS para que Kevin edite CV, precios y textos. Guarda commits directos en `main` con el token de Kevin (solo en su navegador). Si agregas un campo a `src/data/cv.json` o `precios.json`, agrégalo también en `src/admin/config.ts`.

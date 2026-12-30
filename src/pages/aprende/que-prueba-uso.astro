@@ -1,0 +1,262 @@
+---
+/** Guía de tesis en la web. Textos y ejemplos: los mismos JSON que arman el PDF (guia-tesis/). */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import t from '../../data/guia-tesis-textos.json';
+import examples from '../../data/guia-tesis.json';
+
+/** Un número no se separa de su símbolo al final de una línea. */
+const together = (s: string) =>
+  s
+    .replace(/ ([=<]) /g, '\u00a0$1\u00a0')
+    .replace(/ %/g, '\u00a0%')
+    .replace(/IC /g, 'IC\u00a0');
+
+type Id = keyof typeof examples;
+const groups = t.grupos.map((g) => ({
+  ...g,
+  tests: (g.pruebas as Id[]).map((id) => {
+    const [head, ...rows] = examples[id].tabla as string[][];
+    return { id, ...t.pruebas[id], head: head!, rows, text: together(examples[id].texto) };
+  }),
+}));
+---
+
+<Base
+  lang="es"
+  title={`Guía: ${t.titulo}`}
+  description="Guía gratuita para elegir la prueba estadística de tu tesis en tres preguntas, con un ejemplo resuelto de cada una y cómo escribir el resultado."
+>
+  <PageHero title={t.titulo} lead={t.bajada} variant="article">
+    <p class="get">
+      <a class="main" href="/guias/guia-que-prueba-uso.pdf">
+        Descargar la guía (PDF, 10 páginas)
+      </a>
+      <a href="/guias/hoja-arbol-de-pruebas.pdf">Solo el árbol (1 página)</a>
+    </p>
+  </PageHero>
+
+  <div class="guide">
+    <h2>Busca tu prueba</h2>
+    <p>
+      Elige qué quieres hacer. Si prefieres que te guíe la página,{' '}
+      <a href="/kobalytics/que-prueba-uso/">responde tres preguntas</a>.
+    </p>
+    <nav class="index" aria-label="Pruebas">
+      {groups.map((g) => (
+        <div>
+          <h3>{g.titulo}</h3>
+          <ul>
+            {g.tests.map((x) => (
+              <li>
+                <a href={`#${x.id}`}>{x.nombre}</a>
+                <span>{x.cuando}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <h2>Antes de elegir</h2>
+    <dl class="tips">
+      {t.antes.map(([a, b]) => (
+        <div>
+          <dt>{a}</dt>
+          <dd>{b}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.titulo}</h2>
+        {g.tests.map((x) => (
+          <article id={x.id}>
+            <h3>{x.nombre}</h3>
+            <p class="when">{x.cuando}</p>
+            <div class="two">
+              <div>
+                <h4>Ejemplo</h4>
+                <p>{x.ejemplo}</p>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>{x.head.map((h) => (h ? <th scope="col">{h}</th> : <td />))}</tr>
+                    </thead>
+                    <tbody>
+                      {x.rows.map(([first, ...rest]) => (
+                        <tr>
+                          <th scope="row">{first}</th>
+                          {rest.map((c) => (
+                            <td>{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>Revisa antes</h4>
+                <p>{x.revisa}</p>
+                <h4>Ojo</h4>
+                <p>{x.ojo}</p>
+              </div>
+            </div>
+            <div class="write">
+              <h4>Así se escribe</h4>
+              <p>{x.text}</p>
+            </div>
+            <p class="r">
+              En R: <code>{x.r}</code>
+            </p>
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <h2>Cómo leer el resultado</h2>
+    <dl class="tips">
+      {t.leer.map(([a, b]) => (
+        <div>
+          <dt>{a}</dt>
+          <dd>{b}</dd>
+        </div>
+      ))}
+    </dl>
+    <h2>Errores que un tribunal nota</h2>
+    <ul>
+      {t.errores.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+    <h2>Tu capítulo de resultados debe decir</h2>
+    <ul>
+      {t.lista.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+    <h2>Fuentes</h2>
+    <ul class="small">
+      {t.fuentes.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+    <p class="small">
+      {t.nota} Esta guía orienta; no reemplaza a tu tutor ni las normas de tu universidad.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .get {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .get .main {
+    padding: var(--space-3) var(--space-6);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .guide {
+    max-width: 58rem;
+  }
+  h2 {
+    margin-top: var(--space-12);
+  }
+  .index,
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-6);
+    margin: var(--space-6) 0 0;
+  }
+  .index h3 {
+    margin: 0 0 var(--space-2);
+  }
+  .index ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index li {
+    margin: 0;
+    padding: var(--space-2) 0;
+    border-top: var(--border);
+  }
+  .index a {
+    font-weight: 600;
+  }
+  .index span {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .tips dt {
+    font-weight: 600;
+  }
+  .tips dd {
+    margin: var(--space-1) 0 0;
+  }
+  article {
+    padding-block: var(--space-8);
+    border-top: var(--border);
+    scroll-margin-top: var(--space-16);
+  }
+  article h3 {
+    margin: 0;
+    font-size: var(--step-2);
+  }
+  .when {
+    margin: var(--space-1) 0 var(--space-4);
+    color: var(--muted);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4) var(--space-8);
+  }
+  h4 {
+    margin: 0 0 var(--space-1);
+    color: var(--accent);
+    font-size: var(--step--1);
+  }
+  .two p {
+    margin: 0 0 var(--space-4);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    margin: 0;
+    font-size: var(--step--1);
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  .write {
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .write p {
+    max-width: none;
+    margin: 0;
+  }
+  .r {
+    max-width: none;
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -5,7 +5,7 @@
 import type { Lang } from '../i18n/ui';
 
 type Text = Record<Lang, string>;
-type Kind = 'demo' | 'caso' | 'sistema';
+type Kind = 'demo' | 'caso' | 'sistema' | 'guia';
 type Data = 'reales' | 'sinteticos' | 'tuyos' | 'uso';
 
 export interface Work {
@@ -31,6 +31,7 @@ export const kinds: Record<Kind, Text> = {
   demo: { es: 'Interactivo', en: 'Interactive' },
   caso: { es: 'Caso', en: 'Case study' },
   sistema: { es: 'Sistema', en: 'System' },
+  guia: { es: 'Guía gratis', en: 'Free guide' },
 };
 export const dataLabels: Record<Data, Text> = {
   reales: { es: 'Datos reales y públicos', en: 'Real, public data' },
@@ -152,6 +153,20 @@ export const works: Work[] = [
     text: {
       es: 'Mapa de 7.175 sectores de Quito que combina censo, geografía y clustering.',
       en: 'A map of 7,175 Quito sectors that combines census, geography and clustering.',
+    },
+  },
+  {
+    id: 'guia-tesis',
+    href: { es: '/aprende/que-prueba-uso/', en: '/aprende/que-prueba-uso/' },
+    kind: 'guia',
+    data: 'sinteticos',
+    title: {
+      es: '¿Cómo escribo mi resultado?',
+      en: 'How do I write up my result? (in Spanish)',
+    },
+    text: {
+      es: '16 pruebas con un ejemplo resuelto y la frase para tu tesis. En web y PDF.',
+      en: '16 tests with a worked example and the sentence for your thesis. Web and PDF.',
     },
   },
   {
@@ -375,7 +390,7 @@ const areaList: Door[] = [
       es: ['Dónde hay más necesidad', 'Si una diferencia es real', 'Qué método corresponde'],
       en: ['Where need is greatest', 'Whether a difference is real', 'Which method fits'],
     },
-    works: ['impuesto', 'cursos', 'cuestionario', 'quito', 'pruebas'],
+    works: ['impuesto', 'cursos', 'cuestionario', 'quito', 'pruebas', 'guia-tesis'],
   },
   {
     id: 'machine-learning',
@@ -482,7 +497,7 @@ const professionList: Door[] = [
       es: ['Si un examen está bien hecho', 'Si un método enseña mejor', 'Quién necesita ayuda'],
       en: ['Whether an exam is well made', 'Whether a method teaches better', 'Who needs help'],
     },
-    works: ['examen', 'cursos', 'aviso', 'pruebas'],
+    works: ['examen', 'cursos', 'aviso', 'pruebas', 'guia-tesis'],
   },
   {
     id: 'psicologia',
@@ -503,7 +518,7 @@ const professionList: Door[] = [
         'How many people I need',
       ],
     },
-    works: ['cuestionario', 'pruebas', 'impuesto'],
+    works: ['cuestionario', 'pruebas', 'guia-tesis', 'impuesto'],
   },
   {
     id: 'salud',
@@ -585,7 +600,7 @@ const professionList: Door[] = [
       es: ['Qué prueba corresponde', 'Cuántos datos necesito', 'Cómo reportarlo'],
       en: ['Which test fits', 'How much data I need', 'How to report it'],
     },
-    works: ['cuestionario', 'pruebas', 'impuesto', 'quito'],
+    works: ['cuestionario', 'pruebas', 'guia-tesis', 'impuesto', 'quito'],
   },
 ];
 
