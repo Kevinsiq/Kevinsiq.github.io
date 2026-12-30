@@ -11,3 +11,4 @@ src/data/*.json
 src/content/
 pronostico-demanda-databricks/
 clientes-por-irse/
+src/data/clientes-demo.json

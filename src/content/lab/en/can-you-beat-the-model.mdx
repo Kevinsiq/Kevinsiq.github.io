@@ -1,0 +1,31 @@
+---
+title: Can you beat the model?
+summary: Guess which customer stopped buying and compete against a model trained on real sales. Then build your call list on a budget.
+translationKey: le-ganas-al-modelo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, classification, customers, explainability]
+---
+
+import ChurnGame from '../../../components/ChurnGame.astro';
+
+These are **2,787 real, anonymous customers** of a British online shop. The model learned from sales before 10 September 2011 and never saw what happened next. Neither did you.
+
+<ChurnGame lang="en" />
+
+## What is behind it
+
+- **The model** is a logistic regression on 14 buying habits. A more complex one performed almost the same, so I used the one that can be explained.
+- **The explanation** adds up how much each group of habits contributed to the decision. It is not a cause: it is what the model looked at.
+- **The list** sorts by risk multiplied by spend. The simple rule does the same with days since the last purchase.
+
+The full project, with three test dates and margins of error, is in [Customers about to leave](/en/projects/customer-churn/). The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-por-irse).
+
+## Limits
+
+- "Left" means no purchase in 90 days. Some may have returned later.
+- Knowing who will leave does not prove that a call keeps them. That needs an experiment.
+- It is a single company, with many wholesalers, from more than a decade ago.
+
+Data: *Online Retail II*, UCI (Chen, 2019, CC BY 4.0 licence).

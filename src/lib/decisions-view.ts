@@ -10,6 +10,7 @@ import {
   type Scale,
   type TestId,
 } from './decisions';
+import { arena, arenaForm } from './arena-view';
 import { fmt, pctAbs } from './lab-demo';
 import type { DemoId } from '../data/demos';
 import type { Lang } from '../i18n/ui';
@@ -39,6 +40,7 @@ const history = '4 6 5 9 3 12 8 5 6 7 4 10 11 5 6 4 8 7 13 9 4 5 6 6 8 12 10 5'
   .join('\n');
 
 export function formOf(id: QuickId, lang: Lang): Form {
+  if (id === 'pronostico') return arenaForm(lang);
   const es = lang === 'es';
   const num = (name: string, label: string, value: string, extra: Partial<Input> = {}): Input => ({
     name,
@@ -401,6 +403,7 @@ const card = (title: string, text: string) =>
 
 /** Devuelve el resultado, o un mensaje si falta o sobra algo en el formulario. */
 export function solve(id: QuickId, lang: Lang, v: Values): Result | string {
+  if (id === 'pronostico') return arena(lang, v);
   if (id === 'inventario') return stock(lang, v);
   if (id === 'promocion') return promo(lang, v);
   return thesis(lang, v);

@@ -4,7 +4,7 @@
  */
 import type { Lang } from '../i18n/ui';
 
-export type DemoId = 'ventas' | 'inventario' | 'promocion' | 'tesis';
+export type DemoId = 'ventas' | 'pronostico' | 'inventario' | 'promocion' | 'tesis';
 
 interface DemoText {
   path: string;
@@ -52,6 +52,32 @@ export const demos: Demo[] = [
       ctaTitle: 'Want this for your business, always up to date?',
       cta: 'This checkup is a snapshot. A dashboard connected to your data shows it every day, with your own questions. Tell me what you need to decide and I will send you a fixed quote.',
       name: 'the sales checkup',
+    },
+  },
+  {
+    id: 'pronostico',
+    offers: { group: 'negocios', at: [2] },
+    es: {
+      path: '/kobalytics/competencia-de-pronosticos/',
+      title: '¿Qué modelo predice mejor?',
+      description:
+        'Nueve modelos de pronóstico compiten con tus propios datos, en tu navegador: mira cuál falla menos, cuánto puedes vender y con qué margen de error.',
+      lead: 'Nueve modelos compiten con tus datos. Gana el que menos falla, no el más complicado.',
+      card: 'Nueve modelos compiten con tus datos: cuál falla menos y con qué margen.',
+      ctaTitle: '¿Quieres un pronóstico que se actualice solo?',
+      cta: 'Aquí compites con una sola serie. Con tus sistemas puedo pronosticar cientos de productos, sumar feriados, precios y promociones, y avisarte cuando el modelo empieza a fallar. Cuéntame qué decides con ese número y te envío una cotización cerrada.',
+      name: 'la competencia de pronósticos',
+    },
+    en: {
+      path: '/en/kobalytics/forecasting-contest/',
+      title: 'Which model predicts best?',
+      description:
+        'Nine forecasting models compete on your own data, in your browser: see which one misses least, how much you may sell and with what margin of error.',
+      lead: 'Nine models compete on your data. The one that misses least wins, not the most complex.',
+      card: 'Nine models compete on your data: which one misses least, and by how much.',
+      ctaTitle: 'Want a forecast that refreshes itself?',
+      cta: 'Here you test a single series. With your systems I can forecast hundreds of products, add holidays, prices and promotions, and warn you when the model starts to fail. Tell me what you decide with that number and I will send you a fixed quote.',
+      name: 'the forecasting contest',
     },
   },
   {

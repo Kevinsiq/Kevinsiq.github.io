@@ -1,0 +1,31 @@
+---
+title: ¿Le ganas al modelo?
+summary: Adivina qué cliente dejó de comprar y compite contra un modelo entrenado con ventas reales. Después arma tu lista de llamadas con un presupuesto.
+translationKey: le-ganas-al-modelo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, clasificación, clientes, explicabilidad]
+---
+
+import ChurnGame from '../../../components/ChurnGame.astro';
+
+Son **2.787 clientes reales y anónimos** de una tienda en línea británica. El modelo aprendió con ventas anteriores al 10 de septiembre de 2011 y nunca vio lo que pasó después. Tú tampoco.
+
+<ChurnGame lang="es" />
+
+## Qué hay detrás
+
+- **El modelo** es una regresión logística con 14 hábitos de compra. Uno más complejo rindió casi igual, así que usé el que se puede explicar.
+- **La explicación** suma cuánto aportó cada grupo de hábitos a la decisión. No es una causa: es lo que el modelo miró.
+- **La lista** ordena por riesgo multiplicado por gasto. La regla simple hace lo mismo con los días sin comprar.
+
+El proyecto completo, con tres fechas de prueba y márgenes de error, está en [Clientes por irse](/proyectos/clientes-por-irse/). El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-por-irse).
+
+## Límites
+
+- «Se fue» significa que no compró en 90 días. Algunos pudieron volver después.
+- Saber quién se irá no prueba que una llamada lo retenga. Para eso hace falta un experimento.
+- Es una sola empresa, con muchos mayoristas y de hace más de una década.
+
+Datos: *Online Retail II*, UCI (Chen, 2019, licencia CC BY 4.0).

@@ -26,3 +26,7 @@ El sistema registra **ventas, clientes e inventario**. Mi hermana anota cada mov
 - Productividad por lote.
 - Costo por huevo.
 - Registro de experimentos.
+
+## ¿Tu negocio sigue en el cuaderno?
+
+Puedo hacer uno parecido para una tienda, un taller o una finca: pequeño, con lo que de verdad anotas hoy, y con guía de uso. [Mira el precio y escríbeme](/kobalytics/#precios).

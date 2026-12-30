@@ -292,6 +292,53 @@
   .kpis .word {
     font-size: var(--step-1);
   }
+  .plot .line {
+    fill: none;
+    stroke: var(--series-1);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .plot .next {
+    stroke-dasharray: 6 4;
+    stroke-width: 2.5;
+  }
+  .plot .band {
+    fill: var(--series-1);
+    opacity: 0.18;
+  }
+  .plot .now {
+    stroke: var(--muted);
+    stroke-dasharray: 2 4;
+  }
+  .race {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .race li {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(3rem, 1fr) 4rem;
+    gap: var(--space-4);
+    align-items: center;
+    margin: 0;
+    padding-block: var(--space-2);
+  }
+  .race strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .race i {
+    display: block;
+    height: 0.6rem;
+    border-radius: 4px;
+    background: var(--rule);
+  }
+  .race .first {
+    font-weight: 600;
+  }
+  .race .first i {
+    background: var(--series-1);
+  }
   .plot .limit {
     stroke: var(--text);
     stroke-width: 2;
@@ -312,5 +359,15 @@
   .plot .strong {
     fill: var(--text);
     font-weight: 600;
+  }
+  @media (max-width: 40rem) {
+    .race li {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-1) var(--space-3);
+    }
+    .race .track {
+      grid-row: 2;
+      grid-column: span 2;
+    }
   }
 }

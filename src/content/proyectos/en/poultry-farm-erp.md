@@ -26,3 +26,7 @@ The system tracks **sales, customers and inventory**. My sister records each mov
 - Productivity per flock.
 - Cost per egg.
 - Experiment tracking.
+
+## Is your business still on paper?
+
+I can build a similar one for a shop, a workshop or a farm: small, with what you really write down today, and with a user guide. [See the price and write to me](/en/kobalytics/#precios).

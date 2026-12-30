@@ -101,7 +101,7 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       },
       {
         title: 'Sistema a medida (ERP pequeño)',
-        text: 'Ventas, clientes e inventario en un solo lugar, pensado para tu negocio.',
+        text: 'Ventas, clientes e inventario en un solo lugar, como el que usa a diario la granja de mi familia.',
         price: precios.sistema,
         from: true,
         unit: 'proyecto',
@@ -175,7 +175,7 @@ export const catalog: Record<Lang, { negocios: CatalogItem[]; estudiantes: Catal
       },
       {
         title: 'Custom system (small ERP)',
-        text: 'Sales, customers and inventory in one place, built for your business.',
+        text: 'Sales, customers and inventory in one place, like the one my family’s farm uses every day.',
         price: precios.sistema,
         from: true,
         unit: 'proyecto',

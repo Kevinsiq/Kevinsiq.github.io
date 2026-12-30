@@ -36,6 +36,8 @@ python modelo.py carpeta_con_los_csv
 
 Los CSV se preparan con [`preparar_datos.py`](../pronostico-demanda-databricks/preparar_datos.py). Los resultados completos quedan en `resultados.json`.
 
+`exportar_demo.py` genera los datos del [juego contra el modelo](https://kevinsiq.github.io/lab/le-ganas-al-modelo/).
+
 ## Datos
 
 Chen, D. (2019). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licencia CC BY 4.0.
