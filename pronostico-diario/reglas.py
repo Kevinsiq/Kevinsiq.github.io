@@ -35,11 +35,12 @@ def lo_normal(y):
 
 def medir(y, p, desde, hasta):
     e = (p - y).loc[desde:hasta].dropna()
+    entero = (p.round() - y).loc[desde:hasta].dropna()  # lo que vería la gente: grados sin decimales
     return {
         "dias": len(e),
         "error_medio": round(float(e.abs().mean()), 3),
-        "a_un_grado": round(float((e.abs().round(6) <= 1).mean()), 3),
-        "a_dos_grados": round(float((e.abs().round(6) <= 2).mean()), 3),
+        "a_un_grado": round(float((entero.abs() <= 1).mean()), 3),
+        "a_dos_grados": round(float((entero.abs() <= 2).mean()), 3),
         "sesgo": round(float(e.mean()), 3),
     }
 

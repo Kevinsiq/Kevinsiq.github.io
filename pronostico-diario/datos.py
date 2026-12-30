@@ -37,8 +37,8 @@ def grados(s):
 def reportes():
     """Un renglón por reporte, con la hora de Ecuador."""
     d = pd.concat(pd.read_csv(p, dtype=str) for p in sorted(CARPETA.glob("20*.csv")))
-    r = pd.DataFrame({"hora": pd.to_datetime(d.DATE) - pd.Timedelta(hours=5), "temp": grados(d.TMP)})
-    return r.dropna().drop_duplicates().sort_values("hora", ignore_index=True)
+    r = pd.DataFrame({"hora": pd.to_datetime(d.DATE) - pd.Timedelta(hours=5), "temp": grados(d.TMP), "rocio": grados(d.DEW)})
+    return r.dropna(subset=["temp"]).drop_duplicates().sort_values("hora", ignore_index=True)
 
 
 def dias(r):
