@@ -2,21 +2,78 @@
   "titulo": "¿Qué prueba uso en mi tesis?",
   "bajada": "Elige tu prueba estadística en tres preguntas. Con un ejemplo resuelto de cada una y la frase lista para escribir tu resultado.",
   "preguntas": [
-    ["¿Qué quieres hacer?", "Comparar grupos distintos, comparar a las mismas personas en varios momentos, ver si dos variables se relacionan o explicar un resultado con varias variables."],
-    ["¿Qué mides?", "Un número (nota, peso, ingreso), una pregunta de acuerdo del 1 al 5, o una categoría (sí o no, carrera, tipo)."],
-    ["¿Cuántos grupos o momentos tienes?", "Dos, o tres o más. Solo importa cuando comparas."]
+    [
+      "¿Qué quieres hacer?",
+      "Comparar grupos distintos, comparar a las mismas personas en varios momentos, ver si dos variables se relacionan o explicar un resultado con varias variables."
+    ],
+    [
+      "¿Qué mides?",
+      "Un número (nota, peso, ingreso), una pregunta de acuerdo del 1 al 5, o una categoría (sí o no, carrera, tipo)."
+    ],
+    [
+      "¿Cuántos grupos o momentos tienes?",
+      "Dos, o tres o más. Solo importa cuando comparas."
+    ]
   ],
   "antes": [
-    ["Escribe tu pregunta antes de mirar los datos", "La prueba sale de la pregunta. Probar varias hasta que una dé p < 0,05 aumenta mucho el riesgo de un hallazgo falso."],
-    ["Una pregunta del 1 al 5 no es lo mismo que una escala", "Una sola pregunta de acuerdo se trata como orden. Si sumas o promedias varias preguntas del mismo tema, el puntaje suele tratarse como número."],
-    ["Mira tus datos en un gráfico", "Un gráfico muestra valores extremos y errores de digitación que ninguna prueba avisa. Con muchos datos, las pruebas de normalidad rechazan por detalles sin importancia; con pocos, casi nunca avisan."],
-    ["Cada persona cuenta una vez", "Si mides a la misma persona dos veces, usa las pruebas para las mismas personas. Tratarlas como si fueran personas distintas es uno de los errores más comunes."]
+    [
+      "Escribe tu pregunta antes de mirar los datos",
+      "La prueba sale de la pregunta. Probar varias hasta que una dé p < 0,05 aumenta mucho el riesgo de un hallazgo falso."
+    ],
+    [
+      "Una pregunta del 1 al 5 no es lo mismo que una escala",
+      "Una sola pregunta de acuerdo se trata como orden. Si sumas o promedias varias preguntas del mismo tema, el puntaje suele tratarse como número."
+    ],
+    [
+      "Mira tus datos en un gráfico",
+      "Un gráfico muestra valores extremos y errores de digitación que ninguna prueba avisa. Con muchos datos, las pruebas de normalidad rechazan por detalles sin importancia; con pocos, casi nunca avisan."
+    ],
+    [
+      "Cada persona cuenta una vez",
+      "Si mides a la misma persona dos veces, usa las pruebas para las mismas personas. Tratarlas como si fueran personas distintas es uno de los errores más comunes."
+    ]
   ],
   "grupos": [
-    { "id": "comparar", "titulo": "Comparar grupos distintos", "pruebas": ["welch", "mannwhitney", "anova", "kruskal", "chi2"] },
-    { "id": "momentos", "titulo": "Comparar a las mismas personas", "pruebas": ["pairedt", "wilcoxon", "rmanova", "friedman", "mcnemar", "cochran"] },
-    { "id": "relacion", "titulo": "Ver si dos variables se relacionan", "pruebas": ["pearson", "spearman"] },
-    { "id": "explicar", "titulo": "Explicar un resultado", "pruebas": ["linear", "ordinal", "logistic"] }
+    {
+      "id": "comparar",
+      "titulo": "Comparar grupos distintos",
+      "pruebas": [
+        "welch",
+        "mannwhitney",
+        "anova",
+        "kruskal",
+        "chi2"
+      ]
+    },
+    {
+      "id": "momentos",
+      "titulo": "Comparar a las mismas personas",
+      "pruebas": [
+        "pairedt",
+        "wilcoxon",
+        "rmanova",
+        "friedman",
+        "mcnemar",
+        "cochran"
+      ]
+    },
+    {
+      "id": "relacion",
+      "titulo": "Ver si dos variables se relacionan",
+      "pruebas": [
+        "pearson",
+        "spearman"
+      ]
+    },
+    {
+      "id": "explicar",
+      "titulo": "Explicar un resultado",
+      "pruebas": [
+        "linear",
+        "ordinal",
+        "logistic"
+      ]
+    }
   ],
   "pruebas": {
     "welch": {
@@ -24,133 +81,123 @@
       "cuando": "Dos grupos distintos y un número.",
       "ejemplo": "¿Sacan mejor nota quienes recibieron tutoría?",
       "revisa": "Que no haya valores extremos fuertes, sobre todo con menos de 30 casos por grupo.",
-      "ojo": "Es mejor opción que la t de Student clásica: no exige que los dos grupos varíen igual.",
-      "r": "t.test(nota ~ grupo, data = datos)"
+      "ojo": "Es mejor opción que la t de Student clásica: no exige que los dos grupos varíen igual."
     },
     "mannwhitney": {
       "nombre": "U de Mann-Whitney",
       "cuando": "Dos grupos distintos y una pregunta del 1 al 5.",
       "ejemplo": "¿Están igual de satisfechas la jornada matutina y la nocturna?",
       "revisa": "Que los grupos sean independientes. Compara si uno tiende a valores más altos, no las medias.",
-      "ojo": "Aquí no hubo diferencia significativa. Eso no prueba que los grupos sean iguales: escribe «no se encontró».",
-      "r": "wilcox.test(satisfaccion ~ jornada, data = datos)"
+      "ojo": "Aquí no hubo diferencia significativa. Eso no prueba que los grupos sean iguales: escribe «no se encontró»."
     },
     "anova": {
       "nombre": "ANOVA de un factor",
       "cuando": "Tres o más grupos distintos y un número.",
       "ejemplo": "¿Rinde distinto el cultivo según el abono?",
       "revisa": "Residuos sin valores extremos y grupos que varíen parecido. Si varían distinto, usa el ANOVA de Welch.",
-      "ojo": "El ANOVA dice que algún grupo difiere. Para saber cuál necesitas las comparaciones de Tukey.",
-      "r": "TukeyHSD(aov(rendimiento ~ abono, data = datos))"
+      "ojo": "El ANOVA dice que algún grupo difiere. Para saber cuál necesitas las comparaciones de Tukey."
     },
     "kruskal": {
       "nombre": "Kruskal-Wallis",
       "cuando": "Tres o más grupos distintos y una pregunta del 1 al 5.",
       "ejemplo": "¿Cambia el acuerdo con las clases virtuales según la carrera?",
       "revisa": "Que los grupos sean independientes.",
-      "ojo": "Igual que el ANOVA, no dice cuál difiere. Usa las comparaciones de Dunn, con corrección.",
-      "r": "kruskal.test(acuerdo ~ carrera, data = datos)"
+      "ojo": "Igual que el ANOVA, no dice cuál difiere. Usa las comparaciones de Dunn, con corrección."
     },
     "chi2": {
       "nombre": "Chi cuadrado de independencia",
       "cuando": "Dos categorías: tu grupo y tu respuesta. Sirve para comparar grupos y para ver relación.",
       "ejemplo": "¿Aprueban por igual quienes trabajan y quienes no?",
       "revisa": "Que las frecuencias esperadas lleguen a 5 en casi todas las celdas. Si no, usa la prueba exacta de Fisher.",
-      "ojo": "Se calcula con conteos, nunca con porcentajes. Que trabajar y aprobar estén asociados no dice que uno cause el otro.",
-      "r": "chisq.test(table(datos$trabaja, datos$aprueba), correct = FALSE)"
+      "ojo": "Se calcula con conteos, nunca con porcentajes. Que trabajar y aprobar estén asociados no dice que uno cause el otro."
     },
     "pairedt": {
       "nombre": "t para muestras relacionadas",
       "cuando": "Las mismas personas en dos momentos y un número.",
       "ejemplo": "¿Bajó la presión después del programa de ejercicio?",
       "revisa": "Que las diferencias entre los dos momentos no tengan valores extremos fuertes.",
-      "ojo": "Sin un grupo de control puedes decir que bajó, no que bajó por el programa.",
-      "r": "t.test(datos$antes, datos$despues, paired = TRUE)"
+      "ojo": "Sin un grupo de control puedes decir que bajó, no que bajó por el programa."
     },
     "wilcoxon": {
       "nombre": "Wilcoxon de rangos con signo",
       "cuando": "Las mismas personas en dos momentos y una pregunta del 1 al 5.",
       "ejemplo": "¿Bajó el estrés después del taller?",
       "revisa": "Que los cambios sean más o menos simétricos.",
-      "ojo": "Quienes no cambian no entran en el cálculo. Informa cuántas personas fueron.",
-      "r": "wilcox.test(datos$antes, datos$despues, paired = TRUE)"
+      "ojo": "Quienes no cambian no entran en el cálculo. Informa cuántas personas fueron."
     },
     "rmanova": {
       "nombre": "ANOVA de medidas repetidas",
       "cuando": "Las mismas personas en tres o más momentos y un número.",
       "ejemplo": "¿Mejoró la lectura al mes 3 y al mes 6?",
       "revisa": "La esfericidad. Si no se cumple, usa la corrección de Greenhouse-Geisser, como en este ejemplo.",
-      "ojo": "Si alguien falta en un momento, sale de todo el análisis. Con muchas ausencias conviene un modelo mixto.",
-      "r": "afex::aov_ez(\"id\", \"puntaje\", datos, within = \"momento\")"
+      "ojo": "Si alguien falta en un momento, sale de todo el análisis. Con muchas ausencias conviene un modelo mixto."
     },
     "friedman": {
       "nombre": "Friedman",
       "cuando": "Las mismas personas en tres o más momentos y una pregunta del 1 al 5.",
       "ejemplo": "¿Creció la confianza para hablar en inglés durante el curso?",
       "revisa": "Que todas las personas tengan respuesta en todos los momentos.",
-      "ojo": "Dice que algún momento difiere, no cuál. Compara de dos en dos con corrección.",
-      "r": "friedman.test(as.matrix(datos[, c(\"s1\", \"s4\", \"s8\")]))"
+      "ojo": "Dice que algún momento difiere, no cuál. Compara de dos en dos con corrección."
     },
     "mcnemar": {
       "nombre": "McNemar",
       "cuando": "Las mismas personas en dos momentos y una respuesta de sí o no.",
       "ejemplo": "¿Usan más el casco después de la campaña?",
       "revisa": "Que la respuesta tenga solo dos opciones. Con pocos cambios, usa la versión exacta.",
-      "ojo": "Solo cuentan quienes cambiaron. No uses chi cuadrado aquí: son las mismas personas.",
-      "r": "binom.test(19, 19 + 6)"
+      "ojo": "Solo cuentan quienes cambiaron. No uses chi cuadrado aquí: son las mismas personas."
     },
     "cochran": {
       "nombre": "Q de Cochran",
       "cuando": "Las mismas personas en tres o más momentos y una respuesta de sí o no.",
       "ejemplo": "¿Cambió cuántos estudiantes desayunan durante el año?",
       "revisa": "Que la respuesta tenga solo dos opciones y nadie falte en ningún momento.",
-      "ojo": "Para saber qué momentos difieren, compara de dos en dos con McNemar y corrección.",
-      "r": "DescTools::CochranQTest(as.matrix(datos))"
+      "ojo": "Para saber qué momentos difieren, compara de dos en dos con McNemar y corrección."
     },
     "pearson": {
       "nombre": "Correlación de Pearson",
       "cuando": "Dos números cuya relación parece una línea.",
       "ejemplo": "¿Se relacionan las horas de estudio con la nota?",
       "revisa": "El gráfico de puntos: debe parecer una línea, sin puntos extremos que la inventen.",
-      "ojo": "Relación no es causa. Una r cercana a cero tampoco descarta una relación en curva.",
-      "r": "cor.test(datos$horas, datos$nota)"
+      "ojo": "Relación no es causa. Una r cercana a cero tampoco descarta una relación en curva."
     },
     "spearman": {
       "nombre": "Correlación de Spearman",
       "cuando": "Una pregunta del 1 al 5 con un número o con otra pregunta igual.",
       "ejemplo": "¿Baja la satisfacción cuando sube la espera?",
       "revisa": "Que la relación vaya siempre en la misma dirección, aunque no sea una línea.",
-      "ojo": "También sirve para dos números con valores extremos.",
-      "r": "cor.test(datos$espera, datos$satisfaccion, method = \"spearman\")"
+      "ojo": "También sirve para dos números con valores extremos."
     },
     "linear": {
       "nombre": "Regresión lineal múltiple",
       "cuando": "Explicar un número con varias variables a la vez.",
       "ejemplo": "¿Qué se asocia con la nota: horas, asistencia o trabajo?",
       "revisa": "Los residuos (forma y dispersión) y que las variables no se repitan entre sí (VIF).",
-      "ojo": "No quites una variable solo porque su p es alta. Se incluye por la teoría, no por el resultado.",
-      "r": "summary(lm(nota ~ horas + asistencia + trabaja, data = datos))"
+      "ojo": "No quites una variable solo porque su p es alta. Se incluye por la teoría, no por el resultado."
     },
     "ordinal": {
       "nombre": "Regresión logística ordinal",
       "cuando": "Explicar una pregunta del 1 al 5 con varias variables.",
       "ejemplo": "¿Qué se asocia con la satisfacción: la espera o el turno digital?",
       "revisa": "El supuesto de proporcionalidad y que haya casos en todas las respuestas.",
-      "ojo": "Un odds ratio menor que 1 indica menos posibilidades; mayor que 1, más. El 1 es «sin diferencia».",
-      "r": "MASS::polr(factor(satisfaccion) ~ espera + digital, data = datos)"
+      "ojo": "Un odds ratio menor que 1 indica menos posibilidades; mayor que 1, más. El 1 es «sin diferencia»."
     },
     "logistic": {
       "nombre": "Regresión logística",
       "cuando": "Explicar una respuesta de sí o no con varias variables.",
       "ejemplo": "¿Qué se asocia con aprobar: las horas de estudio o el trabajo?",
       "revisa": "Suficientes casos en la respuesta menos frecuente. Con más de dos categorías, usa la multinomial.",
-      "ojo": "Un odds ratio de 1,30 no significa «30 % más de probabilidad»: habla de posibilidades (odds), no de probabilidad.",
-      "r": "glm(aprueba ~ horas + trabaja, data = datos, family = binomial)"
+      "ojo": "Un odds ratio de 1,30 no significa «30 % más de probabilidad»: habla de posibilidades (odds), no de probabilidad."
     }
   },
   "leer": [
-    ["Qué dice el valor p", "Qué tan raro sería ver una diferencia así, o mayor, si en realidad no hubiera ninguna. No es la probabilidad de que tu hipótesis sea cierta."],
-    ["Qué no dice", "Si la diferencia importa. Para eso está el tamaño: puntos, porcentajes o un tamaño del efecto, siempre con su intervalo cuando se pueda."]
+    [
+      "Qué dice el valor p",
+      "Qué tan raro sería ver una diferencia así, o mayor, si en realidad no hubiera ninguna. No es la probabilidad de que tu hipótesis sea cierta."
+    ],
+    [
+      "Qué no dice",
+      "Si la diferencia importa. Para eso está el tamaño: puntos, porcentajes o un tamaño del efecto, siempre con su intervalo cuando se pueda."
+    ]
   ],
   "errores": [
     "Escribir «se acepta la hipótesis nula». Se escribe «no se encontró evidencia de una diferencia».",
