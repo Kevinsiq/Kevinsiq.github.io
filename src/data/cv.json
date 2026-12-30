@@ -4,8 +4,8 @@
     "en": "Statistical engineer · Data science, data engineering and BI"
   },
   "summary": {
-    "es": "Ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Construyo pipelines de datos end-to-end (ETL/ELT) con Python, SQL y Spark, modelos de forecasting y machine learning, y tableros en Power BI. Actualmente me formo en la nube con Azure.",
-    "en": "Statistical engineer with over 4 years of experience in data science, analytics and predictive modeling. I build end-to-end data pipelines (ETL/ELT) with Python, SQL and Spark, forecasting and machine learning models, and Power BI dashboards. Currently learning cloud with Azure."
+    "es": "Ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Construyo pipelines de datos end-to-end (ETL/ELT) con Python, SQL y Spark, modelos de forecasting y machine learning, y tableros en Power BI. Actualmente me formo en la nube (Azure) y MLOps.",
+    "en": "Statistical engineer with over 4 years of experience in data science, analytics and predictive modeling. I build end-to-end data pipelines (ETL/ELT) with Python, SQL and Spark, forecasting and machine learning models, and Power BI dashboards. Currently learning cloud (Azure) and MLOps."
   },
   "location": {
     "es": "Quito, Ecuador · disponible para trabajo remoto",
@@ -246,6 +246,19 @@
         "FastAPI",
         "Claude Code",
         "desarrollo asistido por LLM|LLM-assisted coding"
+      ]
+    },
+    {
+      "group": {
+        "es": "Habilidades blandas",
+        "en": "Soft skills"
+      },
+      "items": [
+        "comunicación|communication",
+        "trabajo en equipo|teamwork",
+        "capacitación|training others",
+        "resolución de problemas|problem solving",
+        "pensamiento analítico|analytical thinking"
       ]
     }
   ],
