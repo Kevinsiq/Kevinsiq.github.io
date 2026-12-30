@@ -9,7 +9,6 @@ import subprocess
 import sys
 import tempfile
 from base64 import b64encode
-from html import escape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -80,8 +79,7 @@ def prueba(k):
     return f'''<article><h3>{t["nombre"]}</h3><p class="cuando">{t["cuando"]}</p>
 <div class="dos"><div><p class="et">Ejemplo</p><p>{t["ejemplo"]}</p>{tabla}</div>
 <div><p class="et">Revisa antes</p><p>{t["revisa"]}</p><p class="et">Ojo</p><p>{t["ojo"]}</p></div></div>
-<div class="frase"><p class="et">Así se escribe</p><p>{juntos(e["texto"])}</p></div>
-<p class="r"><span>En R</span><code>{escape(t["r"])}</code></p></article>'''
+<div class="frase"><p class="et">Así se escribe</p><p>{juntos(e["texto"])}</p></div></article>'''
 
 
 def pagina(n, cuerpo, clase=""):
@@ -106,7 +104,6 @@ p+h3,ol+h3,ul+h3{margin-top:5mm}h3+p{margin-top:1mm}.txt{font-size:11pt}.txt h2+
 .et{font-size:8.5pt;font-weight:600;color:#36506a}.dos .et:not(:first-child){margin-top:1.6mm}
 table{border-collapse:collapse;width:100%;margin-top:1.5mm;font-size:9pt}th{text-align:left;color:#4a5c6b;font-weight:600}td,th{border-bottom:1px solid #cdd8e0;padding:.7mm 1.5mm .7mm 0}
 .frase{background:#e8eff3;border-radius:2.5mm;padding:2.2mm 3.5mm;margin-top:2.6mm}
-.r{margin-top:1.8mm;font-size:8.5pt;color:#4a5c6b}.r span{font-weight:600;margin-right:2mm}code{font-family:Mono,Consolas,monospace;color:#08131f}
 .portada{background:#08131f;color:#e8eff3;padding:30mm 20mm}.portada h1{font-size:50pt;line-height:1;letter-spacing:-.04em;max-width:150mm;margin-top:52mm}
 .portada .b1{font-size:15pt;line-height:1.4;max-width:135mm;margin-top:10mm;color:#aebdc9}.portada .quien{position:absolute;left:20mm;bottom:24mm;font-size:11.5pt;line-height:1.5}
 .portada footer{display:none}.portada:before{content:'';position:absolute;inset:0;background:radial-gradient(60% 45% at 95% 12%,#5f7f98aa,transparent 75%)}.portada>*{position:relative}.portada .quien{position:absolute}

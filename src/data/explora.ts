@@ -748,3 +748,5 @@ const open = (doors: Door[]) =>
 export const areas = open(areaList);
 export const professions = open(professionList);
 export const workOf = (id: string) => works.find((w) => w.id === id)!;
+/** Los tres de la cabecera de Explora, para quien no sabe por dónde empezar. */
+export const featured = ['quito', 'aprende', 'pruebas'].map(workOf);

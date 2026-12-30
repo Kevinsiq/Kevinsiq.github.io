@@ -2,7 +2,7 @@
 /** Explora: dos puertas (área o profesión) hacia los mismos proyectos. Catálogo en src/data/explora.ts. */
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { areas, dataLabels, kinds, professions, workOf } from '../data/explora';
+import { areas, dataLabels, featured, kinds, professions, workOf } from '../data/explora';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -15,6 +15,8 @@ const t = {
     lead: '¿Qué puede hacer la ciencia de datos en tu área? Elige una y pruébalo.',
     description:
       'Qué pueden hacer la estadística y la ciencia de datos en ventas, marketing, finanzas, agronomía, educación, psicología, deporte y más, con proyectos que puedes explorar.',
+    start: 'Empieza por estos tres',
+    all: 'O busca tu área',
     doors: 'Cómo quieres entrar',
     area: 'Por área',
     profession: 'Por profesión',
@@ -29,6 +31,8 @@ const t = {
     lead: 'What can data science do in your field? Pick one and try it.',
     description:
       'What statistics and data science can do in sales, marketing, finance, agronomy, education, psychology, sports and more, with projects you can explore.',
+    start: 'Start with these three',
+    all: 'Or find your field',
     doors: 'How do you want to start',
     area: 'By area',
     profession: 'By profession',
@@ -53,6 +57,23 @@ const path = { es: '/explora/', en: '/explore/' };
   alternate={localizePath(path[otherLang(lang)], otherLang(lang))}
 >
   <PageHero title={t.title} lead={t.lead} />
+  <section class="start" aria-labelledby="start-title">
+    <h2 id="start-title">{t.start}</h2>
+    <ul class="works">
+      {featured.map((w) => (
+        <li>
+          <a href={w.href[lang]}>
+            <span class="meta">
+              {kinds[w.kind][lang]} · {dataLabels[w.data][lang]}
+            </span>
+            <strong>{w.title[lang]}</strong>
+            <span>{w.text[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <h2 class="all">{t.all}</h2>
   <div class="explore">
     <div class="switch" role="group" aria-label={t.doors}>
       {groups.map((g, i) => (
@@ -159,6 +180,22 @@ const path = { es: '/explora/', en: '/explore/' };
 </script>
 
 <style>
+  .start .works {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .start .works a {
+    height: 100%;
+    align-content: start;
+  }
+  .start h2,
+  .all {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .all {
+    margin-top: var(--space-12);
+  }
   .explore {
     scroll-margin-top: var(--space-6);
     margin-bottom: var(--space-12);
