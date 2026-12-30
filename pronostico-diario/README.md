@@ -17,10 +17,10 @@ Fuente: NOAA, National Centers for Environmental Information, Global Hourly, est
 
 ## Las reglas
 
-| Error medio, en grados | Año para elegir | Año para probar |
-|---|---|---|
-| Igual que hoy | 1,78 | 1,51 |
-| Lo normal para la fecha | 2,15 | 1,59 |
+| Error medio, en grados  | Año para elegir | Año para probar |
+| ----------------------- | --------------- | --------------- |
+| Igual que hoy           | 1,78            | 1,51            |
+| Lo normal para la fecha | 2,15            | 1,59            |
 
 El primer año va del 25 de agosto de 2023 al 24 de agosto de 2024 (329 días) y el segundo termina el 24 de agosto de 2025 (328 días). En el segundo no se puede decir cuál regla es mejor: la diferencia es de −0,08 grados, con intervalo del 95 % entre −0,32 y 0,15.
 

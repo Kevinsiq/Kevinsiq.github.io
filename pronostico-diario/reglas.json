@@ -1,9 +1,6 @@
 {
   "elegir": {
-    "periodo": [
-      "2023-08-25",
-      "2024-08-24"
-    ],
+    "periodo": ["2023-08-25", "2024-08-24"],
     "igual_que_hoy": {
       "dias": 329,
       "error_medio": 1.778,
@@ -18,17 +15,10 @@
       "a_dos_grados": 0.489,
       "sesgo": -1.123
     },
-    "hoy_menos_normal": [
-      -0.37,
-      -0.667,
-      -0.078
-    ]
+    "hoy_menos_normal": [-0.37, -0.667, -0.078]
   },
   "probar": {
-    "periodo": [
-      "2024-08-25",
-      "2025-08-24"
-    ],
+    "periodo": ["2024-08-25", "2025-08-24"],
     "igual_que_hoy": {
       "dias": 328,
       "error_medio": 1.509,
@@ -43,10 +33,6 @@
       "a_dos_grados": 0.683,
       "sesgo": -0.044
     },
-    "hoy_menos_normal": [
-      -0.078,
-      -0.321,
-      0.145
-    ]
+    "hoy_menos_normal": [-0.078, -0.321, 0.145]
   }
 }
