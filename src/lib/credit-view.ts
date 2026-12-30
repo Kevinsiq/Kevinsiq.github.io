@@ -12,6 +12,8 @@ import {
   type Factor,
   type Group,
 } from './credit';
+import { calibrationPlot } from './calibration';
+import { kpi, num as int, percent as pct } from './format';
 import type { Lang } from '../i18n/ui';
 
 export const sample: Client = {
@@ -132,12 +134,6 @@ const groupText: Record<Lang, Record<Group, string>> = {
   },
 };
 
-const pct = (n: number, lang: Lang) => `${Math.round(n * 100)}${lang === 'es' ? ' ' : ''}%`;
-const int = (n: number, lang: Lang) =>
-  n.toLocaleString(lang === 'es' ? 'es-EC' : 'en-US', {
-    useGrouping: 'always',
-  } as Intl.NumberFormatOptions);
-
 export function clientView(lang: Lang, c: Client, cost: number) {
   const es = lang === 'es';
   const p = risk(c);
@@ -180,8 +176,6 @@ export function clientView(lang: Lang, c: Client, cost: number) {
 export function policyView(lang: Lang, cost: number) {
   const es = lang === 'es';
   const o = outcome(cost);
-  const kpi = (k: string, v: string, sub: string) =>
-    `<div><dt>${k}</dt><dd>${v}</dd><dd class="sub">${sub}</dd></div>`;
   const diff = o.gain - simpleGain(cost);
   const kpis = [
     kpi(
@@ -224,32 +218,19 @@ export function policyView(lang: Lang, cost: number) {
   };
 }
 
-/** De cada 100 clientes en cada tramo, cuántos no pagaron, frente a lo que dijo el modelo. */
-export function calibrationPlot(lang: Lang) {
-  const es = lang === 'es';
-  const W = 760;
-  const H = 300;
-  const B = 58;
-  const L = 74;
-  const max = 0.8;
-  const step = (W - L) / calibration.length;
-  const y = (v: number) => H - B - (v / max) * (H - B - 16);
-  const grid = [0, 0.4, 0.8]
-    .map(
-      (v) =>
-        `<line class="axis" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 10}" y="${y(v) + 5}" text-anchor="end">${pct(v, lang)}</text>`,
-    )
-    .join('');
-  const f = (n: number) => String(Math.round(n * 1000) / 10).replace('.', es ? ',' : '.');
-  const marks = calibration
-    .map(([a, b, n, said, real], i) => {
-      const x = L + i * step;
-      const name = i === 0 ? `<${f(b)}` : b === 1 ? `>${f(a)}` : `${f(a)}–${f(b)}`;
-      const tip = es
-        ? `${int(n, lang)} clientes: el modelo dijo ${f(said)} %, no pagó ${f(real)} %`
-        : `${int(n, lang)} clients: the model said ${f(said)}%, ${f(real)}% did not pay`;
-      return `<rect class="bar" x="${x + 6}" y="${y(real)}" width="${step - 12}" height="${H - B - y(real)}" rx="3"/><circle class="dot said" cx="${x + step / 2}" cy="${y(said)}" r="7"/><text x="${x + step / 2}" y="${H - B + 24}" text-anchor="middle">${name.replace('<', '&lt;').replace('>', '&gt;')}</text><rect class="hit" data-tip="${tip}" x="${x}" y="0" width="${step}" height="${H}"/>`;
-    })
-    .join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${es ? 'Riesgo calculado y clientes que no pagaron, por tramo' : 'Estimated risk and clients who did not pay, by band'}">${grid}${marks}<text x="${(L + W) / 2}" y="${H - 6}" text-anchor="middle">${es ? 'Riesgo que calculó el modelo (%)' : 'Risk estimated by the model (%)'}</text></svg>`;
-}
+export const trustPlot = (lang: Lang) =>
+  calibrationPlot(
+    lang,
+    calibration,
+    lang === 'es'
+      ? {
+          label: 'Riesgo calculado y clientes que no pagaron, por tramo',
+          axis: 'Riesgo que calculó el modelo (%)',
+          tip: (n, said, real) => `${n} clientes: el modelo dijo ${said}, no pagó ${real}`,
+        }
+      : {
+          label: 'Estimated risk and clients who did not pay, by band',
+          axis: 'Risk estimated by the model (%)',
+          tip: (n, said, real) => `${n} clients: the model said ${said}, ${real} did not pay`,
+        },
+  );

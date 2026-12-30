@@ -1,5 +1,6 @@
 /** Riesgo de crédito: puntos de la tarjeta y resultados de prueba (riesgo-credito/modelo.py). */
 import raw from '../data/credito-demo.json';
+import type { Band } from './calibration';
 
 export const factorIds = ['atraso', 'historial', 'pago', 'uso', 'limite'] as const;
 export type Factor = (typeof factorIds)[number];
@@ -46,4 +47,4 @@ export function outcome(cost: number, g: Group = 'todos') {
 }
 export const simpleGain = (cost: number) => raw.simple[0]! - cost * raw.simple[1]!;
 export const tested = totals.todos[0] + totals.todos[1];
-export const calibration = raw.calibracion as [number, number, number, number, number][];
+export const calibration = raw.calibracion as Band[];

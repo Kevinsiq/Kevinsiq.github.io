@@ -2,7 +2,7 @@
 /** Riesgo de crédito: un cliente, el porqué de la decisión y lo que pasa al aplicar la regla a todos. */
 import '../styles/demo.css';
 import { factorIds, options } from '../lib/credit';
-import { calibrationPlot, clientView, factorText, policyView, sample } from '../lib/credit-view';
+import { trustPlot, clientView, factorText, policyView, sample } from '../lib/credit-view';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -44,7 +44,7 @@ const t = {
 }[lang];
 ---
 
-<section class="credit demo" data-lang={lang} aria-label={t.title}>
+<section class="credit demo broad" data-lang={lang} aria-label={t.title}>
   <header>
     <p class="title">{t.title}</p>
     <span class="badge">{t.badge}</span>
@@ -94,10 +94,10 @@ const t = {
       <p class="small">
         <span class="key"></span>
         {t.real}
-        <span class="key two"></span>
+        <span class="key two round"></span>
         {t.said}
       </p>
-      <div class="plot" set:html={calibrationPlot(lang)} />
+      <div class="plot large" set:html={trustPlot(lang)} />
     </figure>
     <div class="card">
       <h3>{t.fair}</h3>
@@ -140,16 +140,6 @@ const t = {
 </script>
 
 <style>
-  .credit {
-    width: max(100%, min(var(--wide), calc(100vw - 2 * var(--space-6) - 1rem)));
-  }
-  .demo h2 {
-    margin: var(--space-8) 0 var(--space-3);
-  }
-  h3 {
-    margin: 0 0 var(--space-3);
-    font-size: var(--step-0);
-  }
   .why {
     list-style: none;
     margin: 0;
@@ -199,12 +189,6 @@ const t = {
     font-weight: 600;
     font-size: var(--step-1);
   }
-  .demo .cost input {
-    max-width: 40rem;
-    min-height: 2.75rem;
-    padding: 0;
-    accent-color: var(--accent);
-  }
   .groups-table :global(table) {
     width: 100%;
     margin: 0;
@@ -218,25 +202,6 @@ const t = {
   .groups-table :global(tr > :first-child) {
     text-align: left;
     font-weight: 400;
-  }
-  .demo .plot :global(text) {
-    font-size: 21px;
-  }
-  .plot :global(.dot.said) {
-    fill: var(--series-2);
-  }
-  .key {
-    display: inline-block;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-right: 0.35rem;
-    border-radius: 3px;
-    background: var(--series-1);
-  }
-  .key.two {
-    margin-left: var(--space-3);
-    border-radius: 50%;
-    background: var(--series-2);
   }
   @media (max-width: 40rem) {
     .why :global(li) {
