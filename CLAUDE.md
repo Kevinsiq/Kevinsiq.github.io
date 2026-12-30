@@ -58,4 +58,6 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - `src/components/`: Header, Nav, Footer, ThemeToggle, LanguageSwitch, Maturity.
 - `scripts/check-privacy.mjs` + `scripts/privacy.config.mjs`: chequeo de privacidad.
 - `.github/workflows/deploy.yml`: formato, lint, tipos, build, privacidad, Lighthouse (95+) y despliegue a Pages desde `main`.
+- `/kobalytics/diagnostico-ventas/`: `src/lib/checkup.ts` (cálculo puro), `checkup-view.ts` (textos y dibujo) y `SalesCheckup.astro`. Lee .xlsx/.csv en el navegador, sin subir nada; los nombres del archivo se escapan siempre. El ejemplo es sintético.
+- Testimonios: `src/data/testimonios.json`, solo reales y con permiso marcado; la sección aparece cuando hay al menos uno.
 - `/admin/` (`src/pages/admin/`, `src/admin/config.ts`): panel Sveltia CMS para que Kevin edite CV, precios y textos. Guarda commits directos en `main` con el token de Kevin (solo en su navegador). Si agregas un campo a `src/data/cv.json` o `precios.json`, agrégalo también en `src/admin/config.ts`.

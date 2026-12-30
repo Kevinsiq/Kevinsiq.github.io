@@ -8,6 +8,7 @@
  */
 import type { Lang } from '../i18n/ui';
 import data from './precios.json';
+import testimonios from './testimonios.json';
 
 const precios: Record<keyof typeof data, number | null> = data;
 
@@ -42,6 +43,18 @@ export type SocialKind = (typeof socials)[number]['kind'];
  * solo en /kobalytics/. Si cambia, actualiza también `allowed` en scripts/privacy.config.mjs.
  */
 export const whatsapp = '593984861148';
+
+export interface Testimonial {
+  text: Record<Lang, string>;
+  name: string;
+  /** Quién es, sin datos privados: «Tesista de maestría, Colombia». */
+  detail: Record<Lang, string>;
+  /** La persona aceptó por escrito que se publique (reglas R1 y R4). */
+  permission: boolean;
+}
+
+/** Testimonios reales, se editan en /admin/. Sin permiso marcado no se publican. */
+export const testimonials = (testimonios.items as Testimonial[]).filter((x) => x.permission);
 
 export type Unit = 'hora' | 'proyecto' | 'mes' | 'documento';
 

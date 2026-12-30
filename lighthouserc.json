@@ -16,7 +16,8 @@
         "/now/",
         "/buscar/",
         "/lab/tablero-proyeccion-por-lote/",
-        "/kobalytics/"
+        "/kobalytics/",
+        "/kobalytics/diagnostico-ventas/"
       ],
       "numberOfRuns": 3
     },

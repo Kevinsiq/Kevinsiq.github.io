@@ -16,3 +16,9 @@ export type Section = keyof typeof routes;
 export const sectionPath = (section: Section, lang: Lang) => routes[section][lang];
 export const entryPath = (section: Section, lang: Lang, slug: string) =>
   `${routes[section][lang]}${slug}/`;
+
+/** Diagnóstico de ventas: vive bajo /kobalytics/ porque lleva el botón de WhatsApp (regla R5). */
+export const checkupPath: Record<Lang, string> = {
+  es: '/kobalytics/diagnostico-ventas/',
+  en: '/en/kobalytics/sales-checkup/',
+};

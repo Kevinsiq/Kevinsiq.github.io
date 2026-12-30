@@ -1,0 +1,461 @@
+---
+/**
+ * Diagnóstico de ventas: abre con datos de ejemplo (sintéticos) y deja probar con
+ * un Excel propio. El archivo se lee en el navegador; no hay ninguna subida.
+ */
+import { analyze, detect, fields, sampleTable, toSales } from '../lib/checkup';
+import { checkupText, render } from '../lib/checkup-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = checkupText[lang];
+const table = sampleTable(lang);
+const { header, mapping } = detect(table);
+const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
+---
+
+<section class="checkup" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.sample}</span>
+  </header>
+
+  <div class="start">
+    <div class="buttons">
+      <label class="btn primary">
+        <input type="file" accept=".xlsx,.csv,.txt" class="visually-hidden" />
+        {t.upload}
+      </label>
+      <button type="button" class="btn template">
+        {t.template}
+      </button>
+      <button type="button" class="btn back" hidden>
+        {t.back}
+      </button>
+    </div>
+    <p class="small">
+      <strong>{t.privacy}</strong>
+      {` ${t.needs}`}
+    </p>
+    <p class="status small" role="status"></p>
+    <form class="small" hidden>
+      <p>{t.columns}</p>
+      <div>
+        {fields.map((f) => (
+          <label>
+            {t.fields[f]}
+            <select name={f} />
+          </label>
+        ))}
+      </div>
+    </form>
+  </div>
+
+  <div class="results">
+    <p class="insight" data-slot="insight" aria-live="polite" set:html={p.insight} />
+    <dl class="kpis" data-slot="kpis" set:html={p.kpis} />
+    <div class="cards">
+      <figure class="wide">
+        <figcaption>{t.chart}</figcaption>
+        <div class="plot" data-slot="trend" set:html={p.trend} />
+        <p class="small muted">{t.chartNote}</p>
+      </figure>
+      <div class="card">
+        <h3>{t.productsTitle}</h3>
+        <ul class="rows" data-slot="products" set:html={p.products} />
+      </div>
+      <div class="card">
+        <h3>{t.customersTitle}</h3>
+        <ul class="rows" data-slot="customers" set:html={p.customers} />
+      </div>
+      <div class="card wide">
+        <h3>{t.nextTitle}</h3>
+        <p data-slot="outlook" set:html={p.outlook} />
+      </div>
+    </div>
+    <p class="small muted" data-slot="quality" set:html={p.quality} />
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import {
+    analyze,
+    detect,
+    fields,
+    parseCsv,
+    sampleTable,
+    toSales,
+    type Mapping,
+    type Table,
+  } from '../lib/checkup';
+  import { checkupText, render } from '../lib/checkup-view';
+  import type { Lang } from '../i18n/ui';
+
+  /** Los CSV de Excel en español suelen venir en Windows-1252, no en UTF-8. */
+  function decode(buffer: ArrayBuffer) {
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+    } catch {
+      return new TextDecoder('windows-1252').decode(buffer);
+    }
+  }
+
+  async function readTable(file: File): Promise<Table> {
+    const buffer = await file.arrayBuffer();
+    if (!/\.xlsx$/i.test(file.name)) return parseCsv(decode(buffer));
+    const { default: readExcel } = await import('read-excel-file/universal-single-thread');
+    const sheets = await readExcel(buffer);
+    // La hoja con más filas suele ser la de las ventas.
+    return sheets.map((s) => s.data as Table).sort((a, b) => b.length - a.length)[0] ?? [];
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.checkup')) {
+    const lang = root.dataset.lang as Lang;
+    const t = checkupText[lang];
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const input = q<HTMLInputElement>('input[type=file]');
+    const form = q<HTMLFormElement>('form');
+    const status = q<HTMLElement>('.status');
+    const results = q<HTMLElement>('.results');
+    const back = q<HTMLButtonElement>('.back');
+    const tip = q<HTMLElement>('.tip');
+    let table: Table = [];
+    let header = 0;
+
+    const fail = (message: string) => {
+      status.textContent = message;
+      results.hidden = true;
+    };
+    function show(mapping: Mapping) {
+      const { date, amount, qty, price } = mapping;
+      if (date < 0 || (amount < 0 && (qty < 0 || price < 0))) return fail(t.errors.columns);
+      const { sales, ignored } = toSales(table, header, mapping);
+      if (!sales.length) return fail(t.errors.empty);
+      const p = render(lang, analyze(sales), ignored);
+      for (const el of root.querySelectorAll<HTMLElement>('[data-slot]'))
+        el.innerHTML = p[el.dataset.slot as keyof typeof p];
+      status.textContent = '';
+      results.hidden = false;
+    }
+    function load(next: Table, own: boolean) {
+      table = next;
+      const found = detect(table);
+      header = found.header;
+      for (const f of fields) {
+        const select = form.elements.namedItem(f) as HTMLSelectElement;
+        select.replaceChildren(
+          new Option(t.none, '-1'),
+          ...(table[header] ?? []).map((h, i) => new Option(String(h ?? `${i + 1}`), String(i))),
+        );
+        select.value = String(found.mapping[f]);
+      }
+      form.hidden = back.hidden = !own;
+      q<HTMLElement>('.badge').textContent = own ? t.yours : t.sample;
+      show(found.mapping);
+    }
+
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      form.hidden = true;
+      back.hidden = false;
+      if (!/\.(xlsx|csv|txt)$/i.test(file.name)) return fail(t.errors.type);
+      if (file.size > 10 * 1024 * 1024) return fail(t.errors.size);
+      status.textContent = t.reading;
+      try {
+        load(await readTable(file), true);
+      } catch {
+        fail(t.errors.read);
+      }
+    });
+    form.addEventListener('change', () => {
+      const data = new FormData(form);
+      show(Object.fromEntries(fields.map((f) => [f, Number(data.get(f))])) as Mapping);
+    });
+    back.addEventListener('click', () => load(sampleTable(lang), false));
+    q('.template').addEventListener('click', () => {
+      const rows = sampleTable(lang).slice(0, 11);
+      const sep = lang === 'es' ? ';' : ',';
+      const text = rows
+        .map((r) =>
+          r
+            .map((c) => (typeof c === 'number' && sep === ';' ? String(c).replace('.', ',') : c))
+            .join(sep),
+        )
+        .join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([`\ufeff${text}`], { type: 'text/csv' }));
+      a.download = t.file;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    root.addEventListener('pointermove', (e) => {
+      const el = (e.target as Element).closest<SVGElement>('[data-tip]');
+      tip.hidden = !el;
+      if (!el) return;
+      tip.textContent = el.dataset.tip!;
+      const box = root.getBoundingClientRect();
+      const left = Math.min(box.width - tip.offsetWidth - 4, e.clientX - box.left + 14);
+      tip.style.left = `${Math.max(4, left)}px`;
+      tip.style.top = `${e.clientY - box.top + 16}px`;
+    });
+    root.addEventListener('pointerleave', () => (tip.hidden = true));
+  }
+</script>
+
+<style>
+  .checkup {
+    position: relative;
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    border: var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  header,
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  header {
+    justify-content: space-between;
+  }
+  .title {
+    margin: 0;
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.75rem;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+  }
+  .start {
+    margin-top: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border);
+  }
+  .start p {
+    max-width: var(--measure);
+    margin: var(--space-3) 0 0;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .btn[hidden] {
+    display: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .btn:focus-within {
+    outline: var(--focus);
+    outline-offset: 2px;
+  }
+  form > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  form label {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--muted);
+  }
+  select {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .insight {
+    max-width: 52rem;
+    margin: var(--space-6) 0;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+  }
+  .kpis :global(div),
+  figure,
+  .card {
+    min-width: 0;
+    margin: 0;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 12px;
+    padding: var(--space-4) var(--space-6);
+  }
+  .kpis :global(dt),
+  .kpis :global(dd.sub) {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .kpis :global(dd) {
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .kpis :global(dd.sub) {
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 56rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wide {
+      grid-column: span 2;
+    }
+  }
+  figcaption,
+  h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  figure p,
+  .card p {
+    margin: var(--space-2) 0 0;
+  }
+  .plot :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .plot :global(text) {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+  .plot :global(.hit) {
+    fill: transparent;
+  }
+  .plot :global(.bar) {
+    fill: var(--series-1);
+  }
+  .plot :global(.partial) {
+    opacity: 0.4;
+  }
+  .plot :global(.guess) {
+    fill: var(--accent-soft);
+    stroke: var(--series-1);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+  .plot :global(.axis) {
+    stroke: var(--rule);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin: 0;
+    padding-block: var(--space-2);
+    border-bottom: var(--border);
+    overflow-wrap: anywhere;
+  }
+  .rows :global(li:last-child) {
+    border-bottom: 0;
+  }
+  .rows :global(small) {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .rows :global(strong) {
+    white-space: nowrap;
+  }
+  .rows :global(.none) {
+    color: var(--muted);
+  }
+  .tip {
+    position: absolute;
+    z-index: 2;
+    max-width: 20rem;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    padding: var(--space-1) var(--space-2);
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    .checkup {
+      padding: var(--space-4);
+    }
+    .insight {
+      font-size: var(--step-1);
+    }
+    .kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .kpis :global(div),
+    figure,
+    .card {
+      padding: var(--space-3);
+    }
+    .kpis :global(dd) {
+      font-size: var(--step-1);
+    }
+    .kpis :global(dd.sub) {
+      font-size: var(--step--1);
+    }
+    .plot :global(text) {
+      font-size: 22px;
+    }
+  }
+</style>

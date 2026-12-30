@@ -121,6 +121,27 @@ const prices = [
   price('clases_matematicas', 'Clases de matemáticas'),
 ];
 
+const testimonials = [
+  list(
+    'items',
+    'Testimonios',
+    [
+      both('text', 'Lo que dijo', { hint: 'Copia sus palabras, sin adornarlas.' }, long),
+      text('name', 'Nombre como quiere aparecer'),
+      both('detail', 'Quién es', { hint: 'Ejemplo: Tesista de maestría, Colombia' }),
+      {
+        name: 'permission',
+        label: 'Me dio permiso por escrito para publicarlo',
+        widget: 'boolean',
+        default: false,
+        hint: 'Si no está marcado, no aparece en la web.',
+      },
+    ],
+    '{{name}}',
+    optional,
+  ),
+];
+
 const day = (name: string, label: string, extra = {}) => ({
   name,
   label,
@@ -166,10 +187,11 @@ export const config = {
   collections: [
     {
       name: 'datos',
-      label: 'CV y precios',
+      label: 'CV, precios y testimonios',
       files: [
         file('cv', 'CV', 'src/data/cv.json', cv),
         file('precios', 'Precios de Kobalytics', 'src/data/precios.json', prices),
+        file('testimonios', 'Testimonios', 'src/data/testimonios.json', testimonials),
       ],
     },
     {

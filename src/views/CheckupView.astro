@@ -1,0 +1,114 @@
+---
+/** Página del diagnóstico de ventas: primero el ejemplo, luego tu archivo y al final cotizar. */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SalesCheckup from '../components/SalesCheckup.astro';
+import { catalog, email, priceLabel, whatsapp } from '../data/kobalytics';
+import { checkupPath } from '../lib/routes';
+import { localizePath, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = {
+  es: {
+    title: '¿Qué dicen tus ventas?',
+    description:
+      'Diagnóstico de ventas gratis: mira qué cayó, qué cliente no ha vuelto y qué esperar el próximo mes, con tu propio Excel y sin subirlo a internet.',
+    lead: 'Mira el ejemplo y, si te interesa, pruébalo con tu Excel. Es gratis y no pide registro.',
+    ctaTitle: '¿Quieres esto para tu negocio, siempre actualizado?',
+    cta: 'Este diagnóstico es una foto. Un tablero conectado a tus datos te lo muestra todos los días, con tus propias preguntas. Cuéntame qué necesitas decidir y te envío una cotización cerrada.',
+    whatsapp: 'Me interesa, quiero cotizar',
+    email: 'Prefiero el correo',
+    message: 'Hola Kevin, probé el diagnóstico de ventas de Kobalytics y quiero cotizar.',
+    subject: 'Kobalytics: probé el diagnóstico de ventas y quiero cotizar',
+    back: 'Ver todos los servicios',
+  },
+  en: {
+    title: 'What do your sales say?',
+    description:
+      'Free sales checkup: see what fell, which customer has not returned and what to expect next month, using your own Excel file without uploading it.',
+    lead: 'Look at the sample and, if you like it, try your own Excel file. It is free, with no sign-up.',
+    ctaTitle: 'Want this for your business, always up to date?',
+    cta: 'This checkup is a snapshot. A dashboard connected to your data shows it every day, with your own questions. Tell me what you need to decide and I will send you a fixed quote.',
+    whatsapp: 'I am interested, get a quote',
+    email: 'I prefer email',
+    message: 'Hi Kevin, I tried the Kobalytics sales checkup and would like a quote.',
+    subject: 'Kobalytics: I tried the sales checkup and would like a quote',
+    back: 'See all services',
+  },
+}[lang];
+const offers = [catalog[lang].negocios[0]!, catalog[lang].negocios[2]!];
+---
+
+<Base
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternate={checkupPath[otherLang(lang)]}
+>
+  <PageHero title={t.title} lead={t.lead} />
+  <SalesCheckup lang={lang} />
+  <section class="quote" aria-labelledby="quote-title">
+    <h2 id="quote-title">{t.ctaTitle}</h2>
+    <p>{t.cta}</p>
+    <ul>
+      {offers.map((o) => (
+        <li>
+          {o.title}: <strong>{priceLabel(o, lang)}</strong>
+        </li>
+      ))}
+    </ul>
+    <p class="actions">
+      <a
+        class="btn primary"
+        href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(t.message)}`}
+        rel="noopener"
+      >
+        {t.whatsapp}
+      </a>
+      <a class="btn" href={`mailto:${email}?subject=${encodeURIComponent(t.subject)}`}>
+        {t.email}
+      </a>
+    </p>
+    <p class="small">
+      <a href={localizePath('/kobalytics/', lang)}>{t.back} →</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .quote {
+    margin-top: var(--section);
+    max-width: var(--measure);
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-6);
+    border: var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+</style>

@@ -9,11 +9,19 @@ import '@fontsource/playfair-display/latin-400-italic.css';
 import Base from '../layouts/Base.astro';
 import KobalyticsLogo from '../components/KobalyticsLogo.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
-import { catalog, email, priceLabel, socials, whatsapp, type SocialKind } from '../data/kobalytics';
+import {
+  catalog,
+  email,
+  priceLabel,
+  socials,
+  testimonials,
+  whatsapp,
+  type SocialKind,
+} from '../data/kobalytics';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
 import { projectLinks } from '../lib/project-links';
-import { entryPath } from '../lib/routes';
+import { checkupPath, entryPath } from '../lib/routes';
 import { domainInfo } from '../lib/taxonomy';
 
 interface Props {
@@ -30,6 +38,11 @@ const t = {
       'Kobalytics, la consultoría de Kevin Iza: ciencia de datos, tableros, pronóstico y sistemas a medida para tomar mejores decisiones.',
     lead: 'Ciencia de datos y tecnología para tomar mejores decisiones.',
     body: 'Kobalytics es mi consultoría independiente. Ayudo a negocios y organizaciones a convertir sus datos en decisiones: desde ordenar la información y verla en un tablero, hasta pronosticar lo que viene y construir el sistema que lo sostiene. Hoy está en su etapa inicial y la llevo yo.',
+    tryTitle: 'Pruébalo con tus ventas',
+    tryText:
+      'Mira qué producto cae, qué cliente no ha vuelto y qué esperar el próximo mes. Hay un ejemplo listo y puedes probar con tu Excel, que no sale de tu computadora.',
+    tryLink: 'Abrir el diagnóstico gratis',
+    voicesTitle: 'Lo que dicen',
     servicesTitle: 'Qué hago',
     services: [
       {
@@ -87,6 +100,11 @@ const t = {
       'Kobalytics, Kevin Iza’s consultancy: data science, dashboards, forecasting and custom systems for better decisions.',
     lead: 'Data science and technology for better decisions.',
     body: 'Kobalytics is my independent consultancy. I help businesses and organizations turn their data into decisions: from organizing information and putting it on a dashboard to forecasting what comes next and building the system behind it. It is at an early stage and I run it myself.',
+    tryTitle: 'Try it with your sales',
+    tryText:
+      'See which product is falling, which customer has not returned and what to expect next month. There is a ready sample, and you can use your own Excel file, which never leaves your computer.',
+    tryLink: 'Open the free checkup',
+    voicesTitle: 'What people say',
     servicesTitle: 'What I do',
     services: [
       {
@@ -225,6 +243,16 @@ const demoRows: Row[] = demos.map((d) => ({
     </nav>
   </header>
 
+  <section class="block prose contact" aria-labelledby="try-title">
+    <h2 id="try-title">{t.tryTitle}</h2>
+    <p>{t.tryText}</p>
+    <p class="cta">
+      <a class="btn primary" href={checkupPath[lang]}>
+        {t.tryLink} →
+      </a>
+    </p>
+  </section>
+
   <section id="servicios" class="block prose" aria-labelledby="services-title">
     <h2 id="services-title">{t.servicesTitle}</h2>
     <ul class="services">
@@ -285,6 +313,22 @@ const demoRows: Row[] = demos.map((d) => ({
     <section id="casos" class="block" aria-labelledby="cases-title">
       <h2 id="cases-title">{t.casesTitle}</h2>
       <EntryList rows={caseRows} lang={lang} emptyText="" />
+    </section>
+  )}
+
+  {testimonials.length > 0 && (
+    <section class="block" aria-labelledby="voices-title">
+      <h2 id="voices-title">{t.voicesTitle}</h2>
+      <ul class="voices">
+        {testimonials.map((v) => (
+          <li>
+            <blockquote>{v.text[lang]}</blockquote>
+            <p class="small">
+              <strong>{v.name}</strong> <span class="muted">{v.detail[lang]}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
@@ -443,6 +487,27 @@ const demoRows: Row[] = demos.map((d) => ({
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
     background: var(--surface);
     border-radius: var(--radius-panel);
+  }
+  .voices {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-6);
+  }
+  .voices li {
+    margin: 0;
+    border-top: 2px solid var(--accent);
+    padding-top: var(--space-3);
+  }
+  .voices blockquote {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    border: 0;
+    font-size: var(--step-1);
+  }
+  .voices p {
+    margin: 0;
   }
   .contact > :last-child {
     margin-bottom: 0;
