@@ -40,6 +40,10 @@
           "en": "Analytics: Power BI dashboards for managers, with scheduled refresh."
         },
         {
+          "es": "Automatización: más de 90 % menos tiempo en la preparación de reportes.",
+          "en": "Automation: over 90% less time spent preparing reports."
+        },
+        {
           "es": "Calidad de datos: auditoría de registros y consolidación de datos maestros.",
           "en": "Data quality: record auditing and master data consolidation."
         }
