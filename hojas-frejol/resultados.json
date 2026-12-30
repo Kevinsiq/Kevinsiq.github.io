@@ -1,0 +1,53 @@
+{
+ "fotos": [
+  1034,
+  133,
+  128
+ ],
+ "aciertos": 0.961,
+ "ic95": [
+  0.922,
+  0.992
+ ],
+ "aciertos_validacion": 0.955,
+ "colores": 0.789,
+ "pistas": {
+  "completa": 0.906,
+  "solo_fondo": 0.797,
+  "solo_centro": 0.883
+ },
+ "confusion": [
+  [
+   41,
+   0,
+   1
+  ],
+  [
+   0,
+   42,
+   1
+  ],
+  [
+   0,
+   3,
+   40
+  ]
+ ],
+ "enferma_detectada": 1.0,
+ "sana_reconocida": 0.976,
+ "umbral": 0.55,
+ "parecido_minimo": 0.637,
+ "responde": 0.984,
+ "aciertos_si_responde": 0.968,
+ "temperatura": 0.6,
+ "final": {
+  "completa": 0.961,
+  "borde_cambiado": 0.898,
+  "solo_fondo": 0.57,
+  "solo_centro": 0.844
+ },
+ "ajenas": [
+  9,
+  9
+ ]
+}

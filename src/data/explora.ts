@@ -180,6 +180,28 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'hojas',
+    href: { es: '/lab/hojas-de-frejol/', en: '/en/lab/bean-leaves/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Qué tiene esta hoja?', en: 'What is wrong with this leaf?' },
+    text: {
+      es: 'Una red neuronal mira una hoja de fréjol y dice si está sana. También muestra dónde miró.',
+      en: 'A neural network looks at a bean leaf and says whether it is healthy. It also shows where it looked.',
+    },
+  },
+  {
+    id: 'control',
+    href: { es: '/lab/control-de-calidad/', en: '/en/lab/quality-control/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Puedo entregar los resultados de hoy?', en: 'Can I release today’s results?' },
+    text: {
+      es: 'Control de calidad de un laboratorio clínico: detecta cuándo un equipo empieza a medir mal.',
+      en: 'Quality control for a clinical laboratory: it spots when an analyser starts to drift.',
+    },
+  },
+  {
     id: 'nombres',
     href: { es: '/lab/unir-nombres/', en: '/en/lab/merge-names/' },
     kind: 'demo',
@@ -280,7 +302,7 @@ const areaList: Door[] = [
       es: ['Cuánto saldrá cada semana', 'Cuánto comprar', 'Qué tan confiable es el plan'],
       en: ['How much comes out each week', 'How much to buy', 'How reliable the plan is'],
     },
-    works: ['lote', 'databricks', 'granja'],
+    works: ['lote', 'control', 'databricks', 'granja'],
   },
   {
     id: 'finanzas',
@@ -320,6 +342,19 @@ const areaList: Door[] = [
       en: ['What will happen', 'Who it will happen to', 'Why the model says so'],
     },
     works: ['credito', 'futbol', 'pronosticos', 'clientes', 'quito'],
+  },
+  {
+    id: 'deep-learning',
+    title: { es: 'Deep learning', en: 'Deep learning' },
+    lead: {
+      es: 'Redes neuronales que aprenden de imágenes, y las pruebas para no creerles a ciegas.',
+      en: 'Neural networks that learn from images, and the tests that keep you from trusting them blindly.',
+    },
+    questions: {
+      es: ['Qué hay en una foto', 'En qué se fijó el modelo', 'Cuándo no debe responder'],
+      en: ['What is in a photo', 'What the model looked at', 'When it should not answer'],
+    },
+    works: ['hojas'],
   },
   {
     id: 'etl',
@@ -384,10 +419,10 @@ const professionList: Door[] = [
       en: 'Fields produce data every week. It helps plan the next one.',
     },
     questions: {
-      es: ['Cuánto rendirá un lote', 'Si un tratamiento funciona', 'Qué registrar a diario'],
-      en: ['How much a lot will yield', 'Whether a treatment works', 'What to record each day'],
+      es: ['Qué enfermedad tiene una hoja', 'Cuánto rendirá un lote', 'Si un tratamiento funciona'],
+      en: ['What disease a leaf has', 'How much a lot will yield', 'Whether a treatment works'],
     },
-    works: ['lote', 'granja', 'pruebas'],
+    works: ['hojas', 'lote', 'granja', 'pruebas'],
   },
   {
     id: 'educacion',
@@ -421,16 +456,20 @@ const professionList: Door[] = [
   },
   {
     id: 'salud',
-    title: { es: 'Salud', en: 'Health' },
+    title: { es: 'Salud y laboratorio', en: 'Health and laboratory' },
     lead: {
-      es: 'Saber si una medida ayudó a la gente, y a cuánta.',
-      en: 'Know whether a measure helped people, and how many.',
+      es: 'Resultados de laboratorio en los que se puede confiar, y saber si una medida ayudó.',
+      en: 'Laboratory results you can trust, and knowing whether a measure helped.',
     },
     questions: {
-      es: ['Si una campaña funcionó', 'Con quién hay que comparar', 'Cuántos pacientes necesito'],
-      en: ['Whether a campaign worked', 'Who to compare with', 'How many patients I need'],
+      es: ['Si un equipo mide bien', 'Si una campaña funcionó', 'Cuántos pacientes necesito'],
+      en: [
+        'Whether an analyser measures well',
+        'Whether a campaign worked',
+        'How many patients I need',
+      ],
     },
-    works: ['impuesto', 'pruebas'],
+    works: ['control', 'impuesto', 'pruebas'],
   },
   {
     id: 'deporte',

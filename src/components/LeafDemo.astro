@@ -1,0 +1,283 @@
+---
+/** Hojas de fréjol: una red neuronal en el navegador, dónde miró y cuánto depende del fondo. */
+import '../styles/demo.css';
+import { percent } from '../lib/format';
+import { clues, leafKpis, samples } from '../lib/leaf-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = {
+  es: {
+    title: '¿Qué tiene esta hoja?',
+    badge: ['Fotos reales del campo', 'Tu foto'],
+    pick: '1. Elige una hoja',
+    photo: 'Foto',
+    own: 'Usar mi foto',
+    privacy:
+      'Tu foto no sale de tu teléfono ni de tu computadora. Debe ser de una hoja de fréjol, de cerca.',
+    start: 'Elige una foto y la red neuronal la revisa aquí mismo (descarga 1 MB la primera vez).',
+    wait: 'Mirando la hoja…',
+    fail: 'No pude cargar el modelo. Revisa tu conexión y vuelve a intentar.',
+    badFile: 'No pude abrir esa imagen. Prueba con una foto JPG o PNG.',
+    result: 'Qué cree el modelo',
+    where: 'Ver dónde miró',
+    trust: '2. ¿Se puede confiar?',
+    clue: '¿Mira la hoja o el fondo?',
+    clueText:
+      'Aciertos en las mismas 128 fotos. Si solo mirara la hoja, cambiar el borde no importaría, y ver solo el borde daría lo mismo que el azar.',
+  },
+  en: {
+    title: 'What is wrong with this leaf?',
+    badge: ['Real field photos', 'Your photo'],
+    pick: '1. Choose a leaf',
+    photo: 'Photo',
+    own: 'Use my photo',
+    privacy:
+      'Your photo never leaves your phone or computer. It should be a close-up of a bean leaf.',
+    start:
+      'Choose a photo and the neural network checks it right here (it downloads 1 MB the first time).',
+    wait: 'Looking at the leaf…',
+    fail: 'The model could not be loaded. Check your connection and try again.',
+    badFile: 'That image could not be opened. Try a JPG or PNG photo.',
+    result: 'What the model thinks',
+    where: 'Show where it looked',
+    trust: '2. Can you trust it?',
+    clue: 'Does it look at the leaf or the background?',
+    clueText:
+      'Accuracy on the same 128 photos. If it only looked at the leaf, changing the edge would not matter, and seeing only the edge would be no better than chance.',
+  },
+}[lang];
+---
+
+<section
+  class="leaf demo broad"
+  data-lang={lang}
+  data-wait={t.wait}
+  data-fail={t.fail}
+  data-bad={t.badFile}
+  data-badge={t.badge.join('|')}
+  aria-label={t.title}
+>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge[0]}</span>
+  </header>
+  <h2>{t.pick}</h2>
+  <ul class="photos">
+    {samples.map((s, i) => (
+      <li>
+        <button type="button" data-photo={s.file} data-truth={s.truth} aria-pressed="false">
+          <img src={s.file} width="320" height="320" loading="lazy" alt={`${t.photo} ${i + 1}`} />
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="buttons">
+    <label class="btn">
+      {t.own}
+      <input type="file" accept="image/*" class="visually-hidden" />
+    </label>
+  </p>
+  <p class="small">{t.privacy}</p>
+  <p class="status" role="status">
+    {t.start}
+  </p>
+  <div class="results" hidden>
+    <p class="insight" aria-live="polite"></p>
+    <div class="cards">
+      <div class="card">
+        <div class="frame">
+          <canvas class="photo" width="224" height="224"></canvas>
+          <canvas class="heat" width="7" height="7" aria-hidden="true"></canvas>
+        </div>
+        <label class="where">
+          <input type="checkbox" checked />
+          {t.where}
+        </label>
+      </div>
+      <div class="card">
+        <h3>{t.result}</h3>
+        <ul class="race"></ul>
+        <p class="check"></p>
+      </div>
+    </div>
+  </div>
+  <h2>{t.trust}</h2>
+  <dl class="kpis" set:html={leafKpis(lang)} />
+  <div class="card">
+    <h3>{t.clue}</h3>
+    <ul class="race">
+      {clues(lang).map(([name, v], i) => (
+        <li class:list={{ first: i === 0 }}>
+          <span>{name}</span>
+          <span class="track">
+            <i style={`width:${v * 100}%`} />
+          </span>
+          <strong>{percent(v, lang)}</strong>
+        </li>
+      ))}
+    </ul>
+    <p class="small">{t.clueText}</p>
+  </div>
+</section>
+
+<script>
+  import { look, readNet, SIDE, type Net } from '../lib/leaf-net';
+  import { heat, readingView } from '../lib/leaf-view';
+  import type { Lang } from '../i18n/ui';
+
+  let net: Promise<Net> | undefined;
+  const load = () =>
+    (net ??= fetch('/modelos/hojas.bin')
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then(readNet)
+      .catch((e) => {
+        net = undefined;
+        throw e;
+      }));
+
+  /** Cuadrado central de la foto a 224 px. Reduce a mitades para no perder las manchas pequeñas. */
+  function shrink(img: ImageBitmap, out: HTMLCanvasElement) {
+    const square = Math.min(img.width, img.height);
+    let from: CanvasImageSource = img;
+    let [x, y, size] = [(img.width - square) / 2, (img.height - square) / 2, square];
+    while (size > SIDE * 2) {
+      const half = document.createElement('canvas');
+      half.width = half.height = Math.round(size / 2);
+      half.getContext('2d')!.drawImage(from, x, y, size, size, 0, 0, half.width, half.width);
+      [from, x, y, size] = [half, 0, 0, half.width];
+    }
+    const c = out.getContext('2d', { willReadFrequently: true })!;
+    c.fillStyle = '#fff';
+    c.fillRect(0, 0, SIDE, SIDE);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(from, x, y, size, size, 0, 0, SIDE, SIDE);
+    return c.getImageData(0, 0, SIDE, SIDE).data;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.leaf')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const status = q<HTMLElement>('.status');
+    const photos = [...root.querySelectorAll<HTMLButtonElement>('[data-photo]')];
+    const badge = q<HTMLElement>('.badge');
+    const heatmap = q<HTMLCanvasElement>('.heat');
+    let turn = 0;
+
+    async function read(source: Blob | string, truth?: number) {
+      const mine = ++turn;
+      status.textContent = root.dataset.wait!;
+      const stop = (why: string) => {
+        if (mine !== turn) return;
+        q<HTMLElement>('.results').hidden = true;
+        status.textContent = why;
+      };
+      let img: ImageBitmap;
+      let ready: Net;
+      try {
+        ready = await load();
+        if (typeof source === 'string') source = await (await fetch(source)).blob();
+      } catch {
+        return stop(root.dataset.fail!);
+      }
+      try {
+        img = await createImageBitmap(source);
+      } catch {
+        return stop(root.dataset.bad!);
+      }
+      // Deja pintar el aviso antes de calcular.
+      await new Promise((r) => setTimeout(r, 30));
+      if (mine !== turn) return;
+      const v = look(ready, shrink(img, q<HTMLCanvasElement>('.photo')));
+      const view = readingView(root.dataset.lang as Lang, v, truth);
+      heatmap
+        .getContext('2d')!
+        .putImageData(new ImageData(heat(v.zones[view.top]!, 7), 7, 7), 0, 0);
+      q('.insight').textContent = view.insight;
+      q('.results .race').innerHTML = view.bars;
+      q('.check').textContent = view.check;
+      q<HTMLElement>('.results').hidden = false;
+      badge.textContent = root.dataset.badge!.split('|')[truth === undefined ? 1 : 0]!;
+      status.textContent = '';
+    }
+    const press = (on?: HTMLButtonElement) =>
+      photos.forEach((p) => p.setAttribute('aria-pressed', String(p === on)));
+    for (const p of photos)
+      p.addEventListener('click', () => {
+        press(p);
+        void read(p.dataset.photo!, Number(p.dataset.truth));
+      });
+    const file = q<HTMLInputElement>('[type=file]');
+    file.addEventListener('change', () => {
+      const f = file.files?.[0];
+      if (!f) return;
+      press();
+      void read(f);
+      file.value = '';
+    });
+    q<HTMLInputElement>('.where input').addEventListener('change', (e) => {
+      heatmap.hidden = !(e.target as HTMLInputElement).checked;
+    });
+  }
+</script>
+
+<style>
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8rem, 30%), 1fr));
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+  }
+  .photos li {
+    margin: 0;
+  }
+  .photos button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+  }
+  .photos button:is(:hover, [aria-pressed='true']) {
+    border-color: var(--accent);
+  }
+  .photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .frame {
+    position: relative;
+    max-width: 22rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .frame canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .where {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+  }
+  .where input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .kpis + .card {
+    margin-top: var(--space-4);
+  }
+</style>

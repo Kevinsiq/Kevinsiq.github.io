@@ -1,0 +1,339 @@
+---
+/** Control de calidad de laboratorio: carta de Levey-Jennings y reglas de Westgard. */
+import '../styles/demo.css';
+import { sampleDays, sampleLevels } from '../lib/control';
+import { controlView, methodRows } from '../lib/control-view';
+import { num } from '../lib/format';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = controlView(lang, sampleDays, sampleLevels);
+if (typeof v === 'string') throw new Error(v);
+const t = {
+  es: {
+    title: '¿Puedo entregar los resultados de hoy?',
+    badge: ['Datos inventados', 'Tus datos'],
+    list: 'Los controles, un día por línea: día, control 1 y control 2. Cámbialos por los tuyos; no salen de tu computadora.',
+    control: 'Control',
+    mean: 'Media',
+    sd: 'Desviación estándar (DE)',
+    from: 'Calcular con los primeros 20 días',
+    reset: 'Volver al ejemplo',
+    line: 'Revisa la línea',
+    lineEnd: 'cada línea lleva el día y uno o dos números.',
+    filled:
+      'Calculé la media y la DE con tus primeros días. Si tu laboratorio ya las tiene, escríbelas.',
+    far: 'Más de 2 DE',
+    bad: 'Día rechazado',
+    what: 'Qué se rompió',
+    look: 'Qué mirar',
+    advice: [
+      ['Error suelto', 'Burbuja, coágulo, mal pipeteo o control mal preparado.'],
+      ['Corrimiento', 'Calibración, lote nuevo de reactivo, lámpara o temperatura.'],
+    ],
+    note: 'Es una guía. Manda el procedimiento de tu laboratorio.',
+    why: '¿Por qué no basta con ±2 DE?',
+    head: [
+      'Forma de revisar',
+      'Falsas alarmas cada 100 días',
+      'Ve un corrimiento el día 1',
+      'Lo ve en 5 días',
+    ],
+    sim: '40.000 equipos simulados, con dos controles diarios y un corrimiento de 1,5 DE.',
+  },
+  en: {
+    title: 'Can I release today’s results?',
+    badge: ['Invented data', 'Your data'],
+    list: 'The controls, one day per line: day, control 1 and control 2. Replace them with yours; they never leave your computer.',
+    control: 'Control',
+    mean: 'Mean',
+    sd: 'Standard deviation (SD)',
+    from: 'Calculate from the first 20 days',
+    reset: 'Back to the sample',
+    line: 'Check line',
+    lineEnd: 'each line needs the day and one or two numbers.',
+    filled:
+      'I calculated the mean and SD from your first days. If your laboratory already has them, type them in.',
+    far: 'Beyond 2 SD',
+    bad: 'Rejected day',
+    what: 'What was broken',
+    look: 'What to check',
+    advice: [
+      ['Single error', 'Bubble, clot, poor pipetting or a badly prepared control.'],
+      ['Shift', 'Calibration, new reagent lot, lamp or temperature.'],
+    ],
+    note: 'This is a guide. Your laboratory’s procedure comes first.',
+    why: 'Why is ±2 SD not enough?',
+    head: [
+      'How you check',
+      'False alarms per 100 days',
+      'Sees a shift on day 1',
+      'Sees it within 5 days',
+    ],
+    sim: '40,000 simulated analysers, with two controls a day and a shift of 1.5 SD.',
+  },
+}[lang];
+const text = sampleDays
+  .map((d) => [d.label, ...d.values.map((x) => num(x, lang, 1))].join('  '))
+  .join('\n');
+---
+
+<section
+  class="control demo broad"
+  data-lang={lang}
+  data-line={t.line}
+  data-line-end={t.lineEnd}
+  data-filled={t.filled}
+  aria-label={t.title}
+>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge" data-sample={t.badge[0]} data-own={t.badge[1]}>
+      {t.badge[0]}
+    </span>
+  </header>
+  <form class="fields" autocomplete="off">
+    <label>
+      {t.list}
+      <textarea name="days" spellcheck="false" set:text={text} />
+    </label>
+    <div class="groups">
+      {sampleLevels.map((l, k) => (
+        <fieldset>
+          <legend>
+            {t.control} {k + 1}
+          </legend>
+          <div class="pair">
+            <label>
+              {t.mean}
+              <input name="mean" inputmode="decimal" value={num(l.mean, lang, 1)} />
+            </label>
+            <label>
+              {t.sd}
+              <input name="sd" inputmode="decimal" value={num(l.sd, lang, 1)} />
+            </label>
+          </div>
+        </fieldset>
+      ))}
+    </div>
+    <p class="buttons">
+      <button type="button" class="btn" data-from>
+        {t.from}
+      </button>
+      <button type="reset" class="btn" hidden>
+        {t.reset}
+      </button>
+    </p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" data-slot="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <dl class="kpis" data-slot="kpis" set:html={v.kpis} />
+    {v.charts.map((c, k) => (
+      <figure data-chart>
+        <figcaption>
+          {t.control} {k + 1}
+        </figcaption>
+        <p class="small">
+          <span class="key two round" />
+          {t.far}
+          <span class="key shade" />
+          {t.bad}
+        </p>
+        <div class="plot" set:html={c} />
+      </figure>
+    ))}
+    <div class="cards">
+      <div class="card">
+        <h2>{t.what}</h2>
+        <ul class="rows" data-slot="rows" set:html={v.rows} />
+      </div>
+      <div class="card">
+        <h2>{t.look}</h2>
+        <ul class="rows">
+          {t.advice.map(([name, text]) => (
+            <li>
+              <span>
+                {name}
+                <small>{text}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="small">{t.note}</p>
+      </div>
+    </div>
+  </div>
+  <div class="card why">
+    <h2>{t.why}</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            {t.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {methodRows(lang).map((r) => (
+            <tr class:list={{ best: r.best }}>
+              <th scope="row">{r.name}</th>
+              <td>{r.false}</td>
+              <td>{r.first}</td>
+              <td>{r.fifth}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">{t.sim}</p>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { levelsFrom, readDays, readNumber, sampleDays, type Day } from '../lib/control';
+  import { controlView } from '../lib/control-view';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.control')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const all = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+    const lang = root.dataset.lang as Lang;
+    const form = q<HTMLFormElement>('form');
+    const area = q<HTMLTextAreaElement>('textarea');
+    const badge = q<HTMLElement>('.badge');
+    const means = all<HTMLInputElement>('[name=mean]');
+    const sds = all<HTMLInputElement>('[name=sd]');
+    const sample = area.value;
+    let days: Day[] = sampleDays;
+    let note = '';
+
+    function show(problem = '') {
+      const v =
+        problem ||
+        controlView(
+          lang,
+          days,
+          means.map((m, k) => ({ mean: readNumber(m.value), sd: readNumber(sds[k]!.value) })),
+        );
+      const ok = typeof v !== 'string';
+      const own = area.value !== sample;
+      q<HTMLElement>('.status').textContent = ok ? note : v;
+      q<HTMLElement>('.results').hidden = !ok;
+      badge.textContent = own ? badge.dataset.own! : badge.dataset.sample!;
+      const touched = [...means, ...sds].some((i) => i.value !== i.defaultValue);
+      q<HTMLElement>('[type=reset]').hidden = !own && !touched;
+      const count = days[0]?.values.length ?? 2;
+      all<HTMLElement>('fieldset').forEach((f, k) => (f.hidden = k >= count));
+      if (!ok) return;
+      for (const k of ['kpis', 'rows'] as const) q(`[data-slot=${k}]`).innerHTML = v[k];
+      q('[data-slot=insight]').textContent = v.insight;
+      all<HTMLElement>('[data-chart]').forEach((f, k) => {
+        f.hidden = !v.charts[k];
+        f.querySelector('.plot')!.innerHTML = v.charts[k] ?? '';
+      });
+    }
+    function fill() {
+      const text = (n: number) => {
+        const s = String(Number(n.toPrecision(5)));
+        return lang === 'es' ? s.replace('.', ',') : s;
+      };
+      levelsFrom(days).forEach((l, k) => {
+        means[k]!.value = text(l.mean);
+        sds[k]!.value = text(l.sd);
+      });
+    }
+    function read() {
+      const got = area.value === sample ? sampleDays : readDays(area.value);
+      note = '';
+      if (!Array.isArray(got))
+        return show(`${root.dataset.line} ${got.line}: ${root.dataset.lineEnd}`);
+      days = got;
+      if (days !== sampleDays && days.length > 1) {
+        fill();
+        note = root.dataset.filled!;
+      }
+      show();
+    }
+    let wait = 0;
+    area.addEventListener('input', () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(read, 300);
+    });
+    for (const i of [...means, ...sds])
+      i.addEventListener('input', () => {
+        note = '';
+        show();
+      });
+    q('[data-from]').addEventListener('click', () => {
+      if (days.length < 2) return;
+      fill();
+      show();
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () =>
+      setTimeout(() => {
+        days = sampleDays;
+        note = '';
+        show();
+      }),
+    );
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>
+
+<style>
+  fieldset[hidden] {
+    display: none;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-3);
+  }
+  .buttons {
+    margin-top: var(--space-4);
+  }
+  [data-chart] {
+    margin-bottom: var(--space-4);
+  }
+  .key.shade {
+    background: color-mix(in oklab, var(--series-2) 25%, var(--bg));
+  }
+  .plot :global(.bad) {
+    fill: var(--series-2);
+    opacity: 0.18;
+  }
+  .plot :global(.axis.mid) {
+    stroke: var(--muted);
+  }
+  .plot :global(.axis.edge) {
+    stroke: var(--series-2);
+    stroke-dasharray: 5 4;
+  }
+  .why {
+    margin-top: var(--space-4);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    margin: 0;
+    width: 100%;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  .best > * {
+    font-weight: 600;
+  }
+</style>
