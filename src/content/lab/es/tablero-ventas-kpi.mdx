@@ -1,0 +1,47 @@
+---
+title: Tablero de ventas y KPI
+summary: Tablero interactivo con datos sintéticos de una cadena de tiendas. Muestra ventas, presupuesto y margen, explica por qué cambiaron y señala dónde actuar primero.
+translationKey: tablero-ventas-kpi
+date: 2026-12-29
+status: activo
+maturity: demostrado
+tags: [BI, dashboard, KPI, datos sintéticos]
+---
+
+import SalesDemo from '../../../components/SalesDemo.astro';
+
+**La cadena de tiendas es inventada y todos los datos son sintéticos.** Construí este tablero para mostrar cómo trabajo un reporte de ventas de principio a fin.
+
+<SalesDemo lang="es" />
+
+Cambia la tienda, la categoría o el periodo: se actualizan la conclusión, los indicadores y las gráficas. Pasa el cursor por los meses para ver el detalle.
+
+## La pregunta
+
+Una gerencia comercial recibe muchas cifras y poco tiempo para leerlas. El tablero responde tres preguntas, en este orden:
+
+1. **¿Qué pasó?** Ventas, cumplimiento, margen y compra promedio.
+2. **¿Por qué?** El cambio frente al año anterior, separado en unidades y precio.
+3. **¿Dónde actúo primero?** Las tres mayores brechas contra el presupuesto, con su causa principal.
+
+## Qué encontré en estos datos
+
+- **Cocina en la tienda Sur** vende menos unidades desde junio. Conviene revisar inventario, exhibición y competencia.
+- **Textil en la tienda Centro** vende a un precio más bajo desde agosto. Conviene revisar los descuentos.
+- **La tienda en línea** crece más que las demás y compensa parte de la brecha.
+
+Puse los dos problemas a propósito al generar los datos, para comprobar que el tablero los encuentra.
+
+## Cómo se calcula
+
+- **Cumplimiento:** ventas divididas entre presupuesto. El presupuesto pide 5 % más unidades y 3 % más precio que en 2025.
+- **Efecto de las unidades:** cambio en unidades multiplicado por el precio de 2025.
+- **Efecto del precio:** lo que se vendió en 2026 menos lo que se habría vendido con los precios de 2025.
+- **Margen bruto:** ventas menos costo de los productos, dividido entre ventas.
+
+Los datos se descargan en CSV al pie del tablero, para repetir el análisis en Power BI o Excel.
+
+## Límites
+
+- Son datos simulados: sirven para mostrar el método, no para sacar conclusiones de un mercado.
+- El tablero señala dónde mirar. La causa real de una caída se confirma con el equipo de la tienda.

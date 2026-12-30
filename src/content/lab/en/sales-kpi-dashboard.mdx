@@ -1,0 +1,47 @@
+---
+title: Sales and KPI dashboard
+summary: An interactive dashboard with synthetic data from a retail chain. It shows sales, budget and margin, explains why they changed and points to where to act first.
+translationKey: tablero-ventas-kpi
+date: 2026-12-29
+status: activo
+maturity: demostrado
+tags: [BI, dashboard, KPI, synthetic data]
+---
+
+import SalesDemo from '../../../components/SalesDemo.astro';
+
+**The retail chain is made up and all the data is synthetic.** I built this dashboard to show how I handle a sales report from start to finish.
+
+<SalesDemo lang="en" />
+
+Change the store, category or period: the takeaway, the indicators and the charts all update. Hover over the months for details.
+
+## The question
+
+A sales leadership team gets many figures and little time to read them. The dashboard answers three questions, in this order:
+
+1. **What happened?** Sales, budget attainment, margin and average purchase.
+2. **Why?** The change vs. the previous year, split into units and price.
+3. **Where do I act first?** The three largest gaps against budget, with their main cause.
+
+## What I found in this data
+
+- **Kitchen at the South store** has sold fewer units since June. Stock, display and competition are worth reviewing.
+- **Textiles at the Downtown store** have sold at a lower price since August. Discounts are worth reviewing.
+- **The online store** grows faster than the rest and offsets part of the gap.
+
+I planted both problems on purpose when generating the data, to check that the dashboard finds them.
+
+## How it is calculated
+
+- **Budget attainment:** sales divided by budget. The budget asks for 5% more units and 3% higher prices than 2025.
+- **Units effect:** change in units multiplied by the 2025 price.
+- **Price effect:** 2026 sales minus what would have been sold at 2025 prices.
+- **Gross margin:** sales minus product cost, divided by sales.
+
+The data can be downloaded as CSV below the dashboard to repeat the analysis in Power BI or Excel.
+
+## Limits
+
+- This is simulated data: it shows the method and says nothing about a real market.
+- The dashboard points to where to look. The real cause of a drop is confirmed with the store team.
