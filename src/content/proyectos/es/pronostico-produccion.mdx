@@ -1,5 +1,5 @@
 ---
-title: Sistema de pronóstico de producción
+title: Sistema de forecasting de producción
 summary: Pronósticos de producción por línea de producto y sede para la planificación de una empresa agroindustrial, con series de tiempo y machine learning.
 translationKey: pronostico-produccion
 maturity: demostrado
@@ -23,9 +23,7 @@ links:
 tags: [series de tiempo, pronóstico, machine learning]
 ---
 
-import LineChart from '../../../components/LineChart.astro';
-import { syntheticForecast } from '../../../lib/synthetic';
-export const d = syntheticForecast();
+import ForecastChart from '../../../components/ForecastChart.astro';
 
 Proyecto de mi trabajo actual. La empresa y sus datos son confidenciales: aquí se cuenta el enfoque, la gráfica usa datos sintéticos.
 
@@ -35,19 +33,9 @@ La planificación necesita saber cuánto se va a producir, por línea de product
 
 ## Datos
 
-Historial de producción por línea y sede. Para mostrarlo aquí lo reemplacé por una serie semanal sintética con tendencia y estacionalidad, en unidades arbitrarias.
+Historial de producción por línea y sede. Para mostrarlo aquí lo reemplacé por datos sintéticos: son los mismos del tablero de ejemplo.
 
-<LineChart
-  lang="es"
-  title="Producción real y pronóstico (datos sintéticos)"
-  yLabel="Unidades (arbitrarias)"
-  xLabels={d.actual.map((_, i) => `S${i + 1}`)}
-  series={[
-    { name: 'Real', values: d.actual, color: '--series-1' },
-    { name: 'Pronóstico', values: d.forecast, color: '--series-2', dashed: true },
-  ]}
-  caption="Serie generada en el build con una semilla fija. No proviene de datos reales."
-/>
+<ForecastChart lang="es" />
 
 ## Método
 

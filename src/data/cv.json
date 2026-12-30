@@ -1,11 +1,11 @@
 {
   "headline": {
-    "es": "Ingeniero estadístico · Ciencia de datos, machine learning y analítica",
-    "en": "Statistical engineer · Data science, machine learning and analytics"
+    "es": "Ingeniero estadístico · Ciencia de datos, ingeniería de datos y BI",
+    "en": "Statistical engineer · Data science, data engineering and BI"
   },
   "summary": {
-    "es": "Ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Desarrollo pronósticos, modelos de machine learning, pipelines en Python, SQL y Spark, y tableros en Power BI.",
-    "en": "Statistical engineer with over 4 years of experience in data science, analytics and predictive modeling. I build forecasts, machine learning models, data pipelines in Python, SQL and Spark, and Power BI dashboards."
+    "es": "Ingeniero estadístico con más de 4 años de experiencia en ciencia de datos, análisis y modelos predictivos. Construyo pipelines de datos end-to-end (ETL/ELT) con Python, SQL y Spark, modelos de forecasting y machine learning, y tableros en Power BI. Actualmente me formo en la nube con Azure.",
+    "en": "Statistical engineer with over 4 years of experience in data science, analytics and predictive modeling. I build end-to-end data pipelines (ETL/ELT) with Python, SQL and Spark, forecasting and machine learning models, and Power BI dashboards. Currently learning cloud with Azure."
   },
   "location": {
     "es": "Quito, Ecuador · disponible para trabajo remoto",
@@ -28,24 +28,20 @@
       "start": 2025,
       "points": [
         {
-          "es": "Pronóstico: modelos de series de tiempo y machine learning que orientan las decisiones de la dirección, para más de 10 sedes.",
-          "en": "Forecasting: time series and machine learning models that guide leadership decisions across more than 10 sites."
+          "es": "Ingeniería de datos: plataforma end-to-end (ETL, SQL Server) con arquitectura medallion y controles de calidad.",
+          "en": "Data engineering: end-to-end platform (ETL, SQL Server) with a medallion architecture and quality checks."
         },
         {
-          "es": "Ingeniería de datos: plataforma con arquitectura medallion y pipelines en Python y SQL Server.",
-          "en": "Data engineering: a medallion data platform with Python and SQL Server pipelines."
+          "es": "Forecasting: modelos de series de tiempo y machine learning para la toma de decisiones de la empresa, en más de 10 sedes.",
+          "en": "Forecasting: time series and machine learning models that support company decision-making across more than 10 sites."
         },
         {
-          "es": "Analítica: tableros en Power BI para las gerencias, con actualización programada.",
-          "en": "Analytics: Power BI dashboards for managers, with scheduled refresh."
+          "es": "Analítica: tableros en Power BI con los KPI clave de producción, ventas y presupuesto.",
+          "en": "Analytics: Power BI dashboards with key production, sales and budget KPIs."
         },
         {
-          "es": "Automatización: cerca de 90 % menos tiempo en procesos manuales.",
-          "en": "Automation: about 90% less time on manual processes."
-        },
-        {
-          "es": "Calidad de datos: auditoría de registros y consolidación de datos maestros.",
-          "en": "Data quality: record auditing and master data consolidation."
+          "es": "Automatización: reduje cerca de 90 % el tiempo dedicado a procesos manuales, con Python y RPA.",
+          "en": "Automation: cut the time spent on manual processes by about 90% using Python and RPA."
         }
       ]
     },
@@ -90,7 +86,7 @@
       "start": 2024,
       "points": [
         {
-          "es": "Tableros y pronóstico de la demanda de un servicio municipal; capacitación en Power BI a unas 30 personas.",
+          "es": "Tableros y forecasting de la demanda de un servicio municipal; capacitación en Power BI a unas 30 personas.",
           "en": "Dashboards and demand forecasting for a municipal service; Power BI training for about 30 people."
         }
       ]
@@ -169,6 +165,35 @@
     },
     {
       "group": {
+        "es": "Ingeniería de datos",
+        "en": "Data engineering"
+      },
+      "items": [
+        "pipelines end-to-end|end-to-end pipelines",
+        "ETL/ELT",
+        "arquitectura medallion|medallion architecture",
+        "calidad de datos|data quality",
+        "Apache Spark",
+        "Databricks",
+        "SQL Server",
+        "CI/CD"
+      ]
+    },
+    {
+      "group": {
+        "es": "Análisis y BI",
+        "en": "Analytics and BI"
+      },
+      "items": [
+        "Power BI",
+        "Power Query",
+        "Excel",
+        "visualización de datos|data visualization",
+        "automatización de reportes|report automation"
+      ]
+    },
+    {
+      "group": {
         "es": "Machine learning",
         "en": "Machine learning"
       },
@@ -207,34 +232,6 @@
         "XGBoost",
         "TensorFlow",
         "StatsForecast"
-      ]
-    },
-    {
-      "group": {
-        "es": "Ingeniería de datos",
-        "en": "Data engineering"
-      },
-      "items": [
-        "pipelines ETL/ELT|ETL/ELT pipelines",
-        "Apache Spark",
-        "Databricks",
-        "SQL Server",
-        "modelado de datos|data modeling",
-        "calidad de datos|data quality",
-        "CI/CD"
-      ]
-    },
-    {
-      "group": {
-        "es": "Análisis y BI",
-        "en": "Analytics and BI"
-      },
-      "items": [
-        "Power BI",
-        "Power Query",
-        "Excel",
-        "visualización de datos|data visualization",
-        "automatización de reportes|report automation"
       ]
     },
     {
@@ -348,8 +345,8 @@
   ],
   "interests": [
     {
-      "es": "Pronóstico de series de tiempo y apoyo a la decisión",
-      "en": "Time series forecasting and decision support"
+      "es": "Forecasting y apoyo a la decisión",
+      "en": "Forecasting and decision support"
     },
     {
       "es": "Machine learning geoespacial para política pública",

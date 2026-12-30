@@ -8,13 +8,13 @@ I am a statistical engineer with over 4 years of experience in data science, ana
 
 Since 2020 I have been an independent data consultant at [Kobalytics](/en/kobalytics/), doing statistical analysis, experimental design and predictive models for theses and research.
 
-Since 2025 I have also been a planning analyst at an agribusiness company, where I built a production forecasting system, designed a medallion data platform and automated Power BI reporting. Before that I was a data analyst intern at a municipal government and, from 2022 to 2025, taught mathematics and physics.
+Since 2025 I have also been a planning analyst at an agribusiness company, where I built a production forecasting system, designed an end-to-end medallion data platform and automated reports and manual processes. Before that I was a data analyst intern at a municipal government and, from 2022 to 2025, taught mathematics and physics.
 
 I have completed the coursework of an MSc in Data Science and Machine Learning, with an Artificial Intelligence track, at Universidad Internacional del Ecuador. The thesis, written as a group, proposes a [territorial model](/en/projects/territorial-model-quito/) to prioritize public investment in Quito.
 
 ## What interests me
 
-- Time series forecasting and decision support.
+- Forecasting and decision support.
 - Geospatial machine learning for public policy.
 - Computer vision.
 

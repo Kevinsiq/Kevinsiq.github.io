@@ -6,7 +6,7 @@ export const ui = {
   es: {
     'site.title': 'Kevin Iza',
     'site.description':
-      'Ingeniero estadístico. Ciencia de datos, machine learning y pronóstico aplicados a decisiones reales.',
+      'Ingeniero estadístico. Ciencia de datos, ingeniería de datos y forecasting aplicados a decisiones reales.',
     skip: 'Saltar al contenido',
     'nav.label': 'Navegación principal',
     'nav.home': 'Inicio',
@@ -34,7 +34,7 @@ export const ui = {
   en: {
     'site.title': 'Kevin Iza',
     'site.description':
-      'Statistical engineer. Data science, machine learning and forecasting applied to real decisions.',
+      'Statistical engineer. Data science, data engineering and forecasting applied to real decisions.',
     skip: 'Skip to content',
     'nav.label': 'Main navigation',
     'nav.home': 'Home',

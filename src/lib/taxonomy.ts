@@ -18,7 +18,7 @@ export type Domain = (typeof domains)[number];
 /** Nombre y slug de URL de cada dominio por idioma. */
 export const domainInfo: Record<Domain, Record<Lang, { label: string; slug: string }>> = {
   pronostico: {
-    es: { label: 'Pronóstico', slug: 'pronostico' },
+    es: { label: 'Forecasting', slug: 'pronostico' },
     en: { label: 'Forecasting', slug: 'forecasting' },
   },
   geoespacial: {
