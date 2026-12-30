@@ -1,0 +1,38 @@
+---
+title: Investment priority map of Quito
+summary: An interactive map of 7,175 sectors that combines census data, geography and machine learning to show where public investment is needed most.
+translationKey: mapa-prioridad-quito
+date: 2026-12-29
+status: activo
+maturity: demostrado
+tags: [geospatial, machine learning, clustering, public policy]
+---
+
+import QuitoMap from '../../../components/QuitoMap.astro';
+
+**The data and results are real and public.** They come from my [group master’s thesis](/en/projects/territorial-model-quito/) with Esteban Guachamín and Brayan Morales, which is awaiting its defense. I built the interactive map for this site.
+
+<QuitoMap lang="en" />
+
+Hover over a sector to see its data and click to open its parish. Use the “Layer” list to compare the index with the official measure.
+
+## Why it is hard
+
+- **There is no correct answer to learn from.** Nobody has labeled which sectors are a priority. The model has to find structure in the data and then prove that it makes sense.
+- **Space matters.** Neighboring sectors are alike, so they cannot be treated as independent cases.
+- **Very different sources have to be joined.** Census, streets, services, transport and terrain, brought to the same unit.
+
+## How it works
+
+1. Sixteen census and geospatial indicators per sector.
+2. Principal component analysis computes how much each indicator weighs, instead of choosing the weights by hand.
+3. K-means groups the sectors into three priority levels.
+4. Three tests check the result: against the official measure, on other samples, and across space.
+
+## Limits
+
+- The map shows **where investment is needed**. It does not rate the people who live there.
+- The cuts between levels are not sharp (silhouette of 0.383): cases near a cut deserve a review.
+- Distances are straight lines and underestimate difficulty in mountain areas.
+- The census is from 2022 and the geographic layers are from 2026.
+- Map shapes are simplified so that it loads quickly.

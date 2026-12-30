@@ -21,7 +21,13 @@ metrics:
   - { label: 'Estabilidad de los grupos (ARI, bootstrap)', value: '0,950' }
   - { label: Autocorrelación espacial (I de Moran), value: '0,875' }
   - { label: Separación de los grupos (silhouette), value: '0,383' }
-  - { label: Sectores de alta prioridad, value: '314', note: '61.864 personas' }
+  - { label: Sectores de alta prioridad, value: '313', note: '61.688 personas' }
+links:
+  - {
+      kind: demo,
+      href: /lab/mapa-prioridad-quito/,
+      label: 'Abrir el mapa interactivo',
+    }
 tags: [geoespacial, política pública, clustering, tesis]
 ---
 
@@ -57,7 +63,7 @@ El análisis de componentes principales resume los indicadores en tres factores.
 
 ## Resultado
 
-El modelo identifica **314 sectores de alta prioridad**, donde viven **61.864 personas**.
+El modelo identifica **313 sectores de alta prioridad**, donde viven **61.688 personas**.
 
 El índice se alinea con la medida oficial (ρ = 0,760, IC 95 %: 0,747–0,771) sin ser idéntico a ella: coinciden en lo esencial, pero no miden exactamente lo mismo. Los grupos son muy estables entre remuestreos (ARI = 0,950), y la necesidad está fuertemente agrupada en el espacio (I de Moran = 0,875), lo que sugiere pensar las intervenciones por zonas y no sector por sector.
 
