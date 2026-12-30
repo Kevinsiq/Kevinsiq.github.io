@@ -29,7 +29,7 @@ El primer año va del 25 de agosto de 2023 al 24 de agosto de 2024 (329 días) y
 
 ## Los modelos
 
-A las 18:00 se conocen la máxima y la mínima de hoy, la temperatura y la humedad de la tarde, las máximas de los días previos y la época del año. Con eso se pronostica mañana. Cada mes se entrena de nuevo, solo con días anteriores.
+A las 18:00 se conocen la máxima y la mínima de hoy, la temperatura y la humedad de la tarde, las máximas de los días previos y la época del año. Con eso se pronostica mañana. Para comparar, cada mes se entrenó de nuevo, solo con días anteriores.
 
 | Año para probar (328 días) | Error medio | Acierta a 1 grado | El rango del 80 % acertó |
 | -------------------------- | ----------- | ----------------- | ------------------------ |
@@ -63,4 +63,4 @@ El modelo no se cambia hasta tener 60 días en vivo. Entonces se entrena otro y 
 - No usa satélites ni modelos de la atmósfera. No reemplaza a un servicio meteorológico.
 - Mide en el aeropuerto, no en la ciudad de Quito.
 
-El año para probar se usó una sola vez. Si se cambia el modelo por lo que salió ahí, deja de ser una prueba.
+El año para probar se usó una sola vez para decidir. Después se repitió el cálculo por un arreglo (no usar reportes posteriores a las 18:10) y el error no cambió. Si se cambia el modelo por lo que salió ahí, deja de ser una prueba.
