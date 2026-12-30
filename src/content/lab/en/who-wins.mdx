@@ -1,0 +1,38 @@
+---
+title: Who wins the match?
+summary: Pick two teams and see the probability of each result. Then check whether the model keeps its word.
+translationKey: quien-gana
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, sports, football, probability, Poisson]
+---
+
+import FootballDemo from '../../../components/FootballDemo.astro';
+
+A serious sports forecast does not say who will win. It says **with what probability**, and then someone checks whether those probabilities hold.
+
+<FootballDemo lang="en" />
+
+## What I found
+
+- **It gets half right: 50%.** Always saying “home win” gets 46%. The gain is real but small: chance weighs heavily in football.
+- **Its probabilities hold.** When it said about 57%, it happened 58% of the time. That is worth more than being right once.
+- **Recent matches matter.** It worked best when a match loses half its weight after a year.
+
+## How it is built
+
+Each team has an attack and a defence, and playing at home helps. That gives the expected goals for each side and the probability of every score (Poisson distribution). It uses 4,560 matches from the English and Spanish leagues, 2020 to 2026.
+
+The model’s memory was chosen on two seasons. It was tested on another, 2025-26: each week it was refitted on what had been played and forecast only the next one.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-futbol).
+
+## Limits
+
+- It only sees goals. It knows nothing about injuries, red cards, transfers or fatigue.
+- It uses each team’s strength at the end of the 2025-26 season: it does not update itself.
+- **It is not a betting tool.** I did not compare it with bookmakers’ odds, which use far more information.
+- The openly licensed results I found for Ecuador are incomplete, so the national league is missing.
+
+Data: [openfootball](https://github.com/openfootball/football.json), public domain (CC0).
