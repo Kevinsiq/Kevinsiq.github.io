@@ -1,5 +1,5 @@
 ---
-title: 'Pronóstico de series de tiempo y apoyo a la decisión'
+title: 'Forecasting y apoyo a la decisión'
 summary: 'Cómo convertir un pronóstico en una decisión mejor, y cómo medir si de verdad lo fue.'
 translationKey: linea-pronostico
 kind: linea

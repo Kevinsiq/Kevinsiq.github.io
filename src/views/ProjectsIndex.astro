@@ -35,6 +35,7 @@ const rows: Row[] = shown.map((p) => ({
   example: p.data.example,
   role: p.data.role,
   links: projectLinks(p.data, lang),
+  thumb: p.data.translationKey,
 }));
 
 const other = otherLang(lang);

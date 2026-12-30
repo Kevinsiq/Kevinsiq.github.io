@@ -1,0 +1,198 @@
+---
+/**
+ * Cómo se presenta un forecasting: historia, proyección, rango del 80 % y
+ * presupuesto. Datos SINTÉTICOS, los mismos del tablero del Lab. SVG en el build.
+ */
+import { HISTORY, WEEKS, aggregate, allFilter, compact, generate, isoWeek } from '../lib/lab-demo';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = {
+  es: {
+    title: 'Producción semanal y proyección a 12 semanas',
+    desc: 'Línea con 30 semanas de historia, 12 semanas proyectadas con su rango del 80 % y el presupuesto como referencia.',
+    real: 'Real',
+    proj: 'Proyección',
+    band: 'Rango 80 %',
+    budget: 'Presupuesto',
+    today: 'Hoy',
+    week: 'S',
+    note: 'Datos sintéticos: no provienen de ninguna empresa.',
+  },
+  en: {
+    title: 'Weekly production and 12-week forecast',
+    desc: 'Line with 30 weeks of history, a 12-week forecast with its 80% range, and the budget as a reference.',
+    real: 'Actual',
+    proj: 'Forecast',
+    band: '80% range',
+    budget: 'Budget',
+    today: 'Today',
+    week: 'W',
+    note: 'Synthetic data: it does not come from any company.',
+  },
+}[lang];
+
+const a = aggregate(generate(), allFilter);
+const W = 720;
+const H = 340;
+const pad = { top: 28, right: 18, bottom: 32, left: 72 };
+const today = HISTORY - 1;
+const band = a.band.flatMap((b, i) => (b && i >= today ? [{ i, lo: b[0], hi: b[1] }] : []));
+const step = 50_000;
+const max =
+  Math.ceil(Math.max(...a.real, ...a.presupuesto, ...band.map((b) => b.hi)) / step) * step;
+const x = (i: number) => pad.left + (i * (W - pad.left - pad.right)) / (WEEKS - 1);
+const y = (v: number) => H - pad.bottom - (v * (H - pad.top - pad.bottom)) / max;
+const pts = (values: number[], from = 0) =>
+  values.map((v, k) => `${x(from + k).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+const area = [
+  ...band.map((b) => `${x(b.i).toFixed(1)},${y(b.hi).toFixed(1)}`),
+  ...band.toReversed().map((b) => `${x(b.i).toFixed(1)},${y(b.lo).toFixed(1)}`),
+].join(' ');
+const ticks = Array.from({ length: max / step + 1 }, (_, k) => k * step);
+// La proyección parte del último valor real.
+const projection = [a.real[today]!, ...a.calibrada.slice(HISTORY)];
+---
+
+<figure class="forecast">
+  <figcaption>{t.title}</figcaption>
+  <ul class="small">
+    <li>
+      <span class="key" style="--c: var(--series-1)"></span>
+      {t.real}
+    </li>
+    <li>
+      <span class="key dash" style="--c: var(--series-2)"></span>
+      {t.proj}
+    </li>
+    <li>
+      <span class="key area"></span>
+      {t.band}
+    </li>
+    <li>
+      <span class="key dots" style="--c: var(--muted)"></span>
+      {t.budget}
+    </li>
+  </ul>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t.title}. ${t.desc}`}>
+    {ticks.map((v) => (
+      <g>
+        <line class="grid" x1={pad.left} x2={W - pad.right} y1={y(v)} y2={y(v)} />
+        <text x={pad.left - 8} y={y(v)} dy="0.32em" text-anchor="end">
+          {compact(lang, v)}
+        </text>
+      </g>
+    ))}
+    {[0, 8, 16, 24, 32, 40].map((i) => (
+      <text x={x(i)} y={H - 10} text-anchor="middle">
+        {t.week}
+        {isoWeek(i).week}
+      </text>
+    ))}
+    <polygon points={area} class="band" />
+    <polyline points={pts(a.presupuesto)} class="budget" />
+    <polyline points={pts(a.real)} class="real" />
+    <polyline points={pts(projection, today)} class="proj" />
+    <line class="today" x1={x(today)} x2={x(today)} y1={pad.top - 8} y2={H - pad.bottom} />
+    <text class="strong" x={x(today) + 6} y={pad.top}>
+      {t.today}
+    </text>
+    <circle cx={x(today)} cy={y(a.real[today]!)} r="5" class="dot" />
+  </svg>
+  <p class="small muted">{t.note}</p>
+</figure>
+
+<style>
+  .forecast {
+    margin: 0;
+  }
+  figcaption {
+    font-weight: 600;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .key {
+    width: 1.25rem;
+    border-top: 3px solid var(--c);
+  }
+  .key.dash {
+    border-top-style: dashed;
+  }
+  .key.dots {
+    border-top-style: dotted;
+  }
+  .key.area {
+    height: 0.75rem;
+    border: 0;
+    background: color-mix(in oklab, var(--series-2) 24%, transparent);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  polyline {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .real {
+    stroke: var(--series-1);
+  }
+  .proj {
+    stroke: var(--series-2);
+    stroke-dasharray: 7 5;
+  }
+  .budget {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 1 5;
+  }
+  .band {
+    fill: color-mix(in oklab, var(--series-2) 20%, transparent);
+  }
+  .dot {
+    fill: var(--series-1);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  .grid {
+    stroke: var(--grid);
+  }
+  .today {
+    stroke: var(--muted);
+    stroke-dasharray: 3 4;
+  }
+  text {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .strong {
+    fill: var(--text);
+    font-weight: 600;
+  }
+  p {
+    margin: var(--space-2) 0 0;
+  }
+  @media (max-width: 40rem) {
+    text {
+      font-size: 18px;
+    }
+  }
+</style>

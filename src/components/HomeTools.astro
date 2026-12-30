@@ -17,7 +17,9 @@ const t = {
   en: { title: 'Tools and methods', cv: 'See the full CV' },
 }[lang];
 
+// Las habilidades blandas van en el CV, no en el muro de herramientas.
 const items = skills
+  .filter((s) => s.group.en !== 'Soft skills')
   // Un grupo con un único ítem genérico («fundamentos») se muestra con su nombre.
   .flatMap((g) =>
     g.items.length === 1 && g.items[0]!.startsWith('fundamentos')

@@ -1,0 +1,213 @@
+---
+/**
+ * Miniatura de cada proyecto en los listados: un dibujo del tipo de resultado
+ * (no son datos). Se elige por `translationKey`; sin dibujo propio usa el genérico.
+ */
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const known = {
+  'pronostico-produccion': 'forecast',
+  'pronostico-demanda-databricks': 'bars',
+  'modelo-territorial-quito': 'map',
+  'plataforma-datos-medallion': 'layers',
+  'bi-automatizacion-reportes': 'dashboard',
+  'calidad-datos-maestros': 'match',
+  'erp-granja-avicola': 'app',
+  'web-ruminahui-sc': 'web',
+} as const;
+const kind = known[name as keyof typeof known] ?? 'layers';
+
+// Mapa: hexágonos en tres niveles, más intensos hacia una zona.
+const hexes = Array.from({ length: 5 }, (_, r) =>
+  Array.from({ length: 9 }, (_, c) => {
+    const cx = 32 + c * 22 + (r % 2) * 11;
+    const cy = 28 + r * 19;
+    const d = Math.hypot(cx - 150, cy - 90) + ((c * 7 + r * 5) % 4) * 9;
+    const level = d < 45 ? 3 : d < 88 ? 2 : 1;
+    const points = Array.from({ length: 6 }, (_, k) => {
+      const angle = (Math.PI / 3) * k + Math.PI / 6;
+      return `${(cx + 11.5 * Math.cos(angle)).toFixed(1)},${(cy + 11.5 * Math.sin(angle)).toFixed(1)}`;
+    }).join(' ');
+    return { points, level };
+  }),
+).flat();
+---
+
+<svg class="thumb" viewBox="0 0 240 132" aria-hidden="true" focusable="false">
+  {kind === 'forecast' && (
+    <>
+      <path class="a-soft" d="M140 70 C165 48 190 34 224 20 V74 C190 74 165 76 140 70Z" />
+      <path class="line b" d="M16 84 C36 50 54 52 74 78 S112 106 140 70" />
+      <path class="line a dash" d="M140 70 C165 60 190 54 224 46" />
+      <circle class="b-fill" cx="140" cy="70" r="5" />
+    </>
+  )}
+  {kind === 'bars' && (
+    <>
+      {[104, 128, 150, 176, 200].map((w, i) => (
+        <rect
+          class={i === 0 ? 'a-fill' : 'b-mid'}
+          x="20"
+          y={18 + i * 20}
+          width={w}
+          height="12"
+          rx="3"
+        />
+      ))}
+    </>
+  )}
+  {kind === 'map' && hexes.map((h) => <polygon class={`l${h.level}`} points={h.points} />)}
+  {kind === 'layers' && (
+    <>
+      {[0, 1, 2].map((i) => (
+        <polygon
+          class={`l${i + 1}`}
+          points={[
+            [120, 50 - i * 24 + 30],
+            [204, 80 - i * 24 + 22],
+            [120, 110 - i * 24 + 14],
+            [36, 80 - i * 24 + 22],
+          ]
+            .map((p) => p.join(','))
+            .join(' ')}
+        />
+      ))}
+    </>
+  )}
+  {kind === 'dashboard' && (
+    <>
+      {[16, 88, 160].map((x) => (
+        <rect class="panel" x={x} y="14" width="64" height="28" rx="4" />
+      ))}
+      {[26, 98, 170].map((x) => (
+        <rect class="b-fill" x={x} y="24" width="28" height="8" rx="2" />
+      ))}
+      <rect class="panel" x="16" y="50" width="136" height="68" rx="4" />
+      <path class="line b" d="M28 100 L52 84 L76 92 L100 70 L140 62" />
+      <rect class="panel" x="160" y="50" width="64" height="68" rx="4" />
+      {[20, 34, 46].map((h, i) => (
+        <rect
+          class={i === 2 ? 'a-fill' : 'b-mid'}
+          x={172 + i * 15}
+          y={110 - h}
+          width="10"
+          height={h}
+          rx="2"
+        />
+      ))}
+    </>
+  )}
+  {kind === 'match' && (
+    <>
+      {[26, 58, 90].map((y) => (
+        <>
+          <path class="line thin" d={`M92 ${y + 8} C125 ${y + 8} 120 66 150 66`} />
+          <rect class="b-mid" x="20" y={y} width="72" height="16" rx="4" />
+        </>
+      ))}
+      <rect class="a-fill" x="150" y="54" width="70" height="24" rx="4" />
+      <path class="tick" d="M176 66 l6 6 l12 -12" />
+    </>
+  )}
+  {kind === 'app' && (
+    <>
+      <rect class="panel" x="20" y="14" width="200" height="104" rx="6" />
+      <rect class="l1" x="20" y="14" width="48" height="104" rx="6" />
+      {[30, 46, 62].map((y) => (
+        <rect class="b-mid" x="30" y={y} width="28" height="6" rx="2" />
+      ))}
+      {[30, 50, 70, 90].map((y, i) => (
+        <>
+          <rect class="b-mid" x="82" y={y} width={[70, 54, 64, 48][i]} height="8" rx="2" />
+          <rect class={i === 1 ? 'a-fill' : 'b-fill'} x="178" y={y} width="28" height="8" rx="2" />
+        </>
+      ))}
+    </>
+  )}
+  {kind === 'web' && (
+    <>
+      <rect class="panel" x="20" y="14" width="200" height="104" rx="6" />
+      {[32, 42, 52].map((x) => (
+        <circle class="b-mid" cx={x} cy="24" r="3" />
+      ))}
+      <rect class="l3" x="20" y="34" width="200" height="40" />
+      <rect class="light" x="34" y="46" width="76" height="8" rx="2" />
+      <rect class="light" x="34" y="58" width="44" height="6" rx="2" />
+      {[34, 96, 158].map((x) => (
+        <rect class="l1" x={x} y="82" width="48" height="26" rx="3" />
+      ))}
+    </>
+  )}
+</svg>
+
+<style>
+  .thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+    border-radius: 10px;
+  }
+  .line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .thin {
+    stroke: var(--brand-steel);
+    stroke-width: 2;
+  }
+  .dash {
+    stroke-dasharray: 2 7;
+  }
+  .a {
+    stroke: var(--series-2);
+  }
+  .b {
+    stroke: var(--accent);
+  }
+  .a-fill {
+    fill: var(--series-2);
+  }
+  .a-soft {
+    fill: color-mix(in oklab, var(--series-2) 22%, transparent);
+  }
+  .b-fill {
+    fill: var(--accent);
+  }
+  .b-mid {
+    fill: color-mix(in oklab, var(--brand-steel) 60%, var(--surface));
+  }
+  .panel {
+    fill: var(--bg);
+    stroke: var(--rule);
+  }
+  .light {
+    fill: var(--bg);
+  }
+  .l1,
+  .l2,
+  .l3 {
+    stroke: var(--surface);
+    stroke-width: 1.5;
+  }
+  .l1 {
+    fill: color-mix(in oklab, var(--brand-steel) 28%, var(--surface));
+  }
+  .l2 {
+    fill: color-mix(in oklab, var(--brand-steel) 80%, var(--surface));
+  }
+  .l3 {
+    fill: var(--accent);
+  }
+  .tick {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
