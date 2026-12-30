@@ -121,6 +121,23 @@ const prices = [
   price('clases_matematicas', 'Clases de matemáticas'),
 ];
 
+const workshop = [
+  {
+    name: 'precio',
+    label: 'Precio por las cuatro clases',
+    widget: 'number',
+    value_type: 'float',
+    min: 0,
+    required: false,
+    hint: 'En dólares. Con precio y fechas, el botón cambia a «Quiero inscribirme».',
+  },
+  text('fechas', 'Fechas y hora', {
+    ...optional,
+    hint: 'Escribe días, hora y zona horaria. Vacío = «Por definir».',
+  }),
+  text('duracion', 'Duración de cada clase', { ...optional, hint: 'Vacío = no se muestra.' }),
+];
+
 const testimonials = [
   list(
     'items',
@@ -191,6 +208,7 @@ export const config = {
       files: [
         file('cv', 'CV', 'src/data/cv.json', cv),
         file('precios', 'Precios de Kobalytics', 'src/data/precios.json', prices),
+        file('taller', 'Taller de tesis', 'src/data/taller.json', workshop),
         file('testimonios', 'Testimonios', 'src/data/testimonios.json', testimonials),
       ],
     },

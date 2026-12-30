@@ -137,6 +137,13 @@ const groups = t.grupos.map((g) => ({
         <li>{x}</li>
       ))}
     </ul>
+    <div class="write join">
+      <h3 class="ask">¿Prefieres hacerlo acompañado?</h3>
+      <p>
+        Preparo un taller en vivo de cuatro clases para avanzar esta parte con tus propios datos.{' '}
+        <a href="/kobalytics/taller-de-tesis/">Mira el taller</a>.
+      </p>
+    </div>
     <h2>Fuentes</h2>
     <ul class="small">
       {t.fuentes.map((x) => (
@@ -247,6 +254,12 @@ const groups = t.grupos.map((g) => ({
     padding: var(--space-4) var(--space-6);
     border-radius: 12px;
     background: var(--surface);
+  }
+  .write.join {
+    margin-top: var(--space-12);
+  }
+  .ask {
+    margin: 0 0 var(--space-2);
   }
   .write p {
     max-width: none;

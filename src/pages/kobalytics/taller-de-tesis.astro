@@ -1,0 +1,276 @@
+---
+/**
+ * Taller «Estadística para tu tesis». Precio, fechas y duración se editan en /admin/
+ * (src/data/taller.json). Sin precio y fechas, la página solo reúne interesados.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import data from '../../data/taller.json';
+import { email, whatsapp } from '../../data/kobalytics';
+
+/** El panel puede guardar un campo vacío como null, '' o quitarlo: todo cuenta como «por definir». */
+const workshop: { precio?: number | null; fechas?: string; duracion?: string } = data;
+const open = Boolean(workshop.precio && workshop.fechas);
+const message = open
+  ? 'Hola Kevin, quiero inscribirme en el taller de estadística para tesis.'
+  : 'Hola Kevin, me interesa el taller de estadística para tesis. Avísame cuando haya fecha.';
+const wa = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+const facts = [
+  ['Formato', 'Cuatro clases en vivo, en línea y en español'],
+  ...(workshop.duracion ? [['Duración', workshop.duracion]] : []),
+  ['Fechas', workshop.fechas || 'Por definir'],
+  ['Precio', workshop.precio ? `$${workshop.precio} por las cuatro clases` : 'Por definir'],
+  ['Grupo', 'Se abre cuando haya 10 personas'],
+] as [string, string][];
+const classes = [
+  {
+    title: 'De tu pregunta a tu tabla de datos',
+    text: 'Escribes tu pregunta de forma que los datos puedan responderla, defines qué mides y ordenas tu archivo.',
+    result: 'Tu pregunta, tu lista de variables y tu tabla limpia.',
+  },
+  {
+    title: 'Describir y elegir la prueba',
+    text: 'Miras tus datos antes de calcular y eliges la prueba con tres preguntas. Si usas un cuestionario, revisas si sus preguntas van juntas.',
+    result: 'Tu prueba elegida y el párrafo que la justifica.',
+  },
+  {
+    title: 'Hacer el análisis y leerlo',
+    text: 'Corres tu análisis en un programa gratuito y lees qué dice el valor p, qué tan grande es la diferencia y qué no puedes afirmar.',
+    result: 'Tu análisis hecho, con el archivo guardado.',
+  },
+  {
+    title: 'Escribir resultados y defenderlos',
+    text: 'Redactas tus resultados, armas tus tablas y practicas las preguntas que suele hacer un jurado.',
+    result: 'Un borrador de tu capítulo de resultados.',
+  },
+];
+const yes = [
+  'Ya tienes tema y vas a usar datos: una encuesta, notas, mediciones o registros.',
+  'Tu tutor te pidió corregir la parte estadística y no sabes por dónde empezar.',
+  'No recuerdas nada de estadística. Se empieza desde cero.',
+];
+const no = [
+  'Tu tesis es solo cualitativa, por ejemplo entrevistas sin nada que contar o medir.',
+  'Buscas que alguien escriba la tesis por ti. No lo hago, y tampoco invento datos.',
+];
+const questions = [
+  [
+    '¿Y si todavía no tengo mis datos?',
+    'Puedes venir igual. Es mejor elegir la prueba antes de recoger los datos, y en clase hay ejemplos para practicar.',
+  ],
+  [
+    '¿Tengo que saber programar?',
+    'No. Usamos un programa gratuito en el que se trabaja con menús.',
+  ],
+  [
+    '¿Mis datos quedan expuestos?',
+    'Trabajas en tu computadora. Quita antes nombres, cédulas y cualquier dato que identifique a alguien. En clase solo se muestra tu archivo si tú quieres.',
+  ],
+  [
+    '¿Me aseguras que voy a aprobar?',
+    'No, nadie puede. Vas a entender tu análisis y a saber explicarlo. Las normas las pone tu universidad.',
+  ],
+] as const;
+---
+
+<Base
+  lang="es"
+  title="Taller: Estadística para tu tesis"
+  description="Cuatro clases en vivo para avanzar la parte estadística de tu tesis con tus propios datos: de la pregunta a los resultados escritos."
+>
+  <PageHero
+    title="Estadística para tu tesis"
+    lead="Taller en vivo de cuatro clases. Avanzas con tus propios datos y sales con un borrador de tus resultados."
+    variant="article"
+  >
+    <p class="actions">
+      <a class="btn primary" href={wa} rel="noopener">
+        {open ? 'Quiero inscribirme' : 'Avísame cuando haya fecha'}
+      </a>
+      <a class="btn" href="/aprende/que-prueba-uso/">
+        Ver la guía gratuita
+      </a>
+    </p>
+  </PageHero>
+
+  <div class="workshop">
+    <dl class="facts">
+      {facts.map(([a, b]) => (
+        <div>
+          <dt>{a}</dt>
+          <dd>{b}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>Qué haces en cada clase</h2>
+    <ol class="classes">
+      {classes.map((c) => (
+        <li>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <p class="result">
+            <strong>Te llevas:</strong> {c.result}
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="two">
+      <div>
+        <h2>Es para ti si</h2>
+        <ul>
+          {yes.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>No es para ti si</h2>
+        <ul>
+          {no.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <h2>Quién lo dicta</h2>
+    <p>
+      Soy Kevin Iza, Ingeniero Estadístico. Escribí la{' '}
+      <a href="/aprende/que-prueba-uso/">guía de pruebas para tesis</a> y los demos que usamos en
+      clase, como el que <a href="/lab/revisar-un-archivo/">revisa un archivo</a> y el que{' '}
+      <a href="/lab/analisis-de-cuestionario/">analiza un cuestionario</a>. Pruébalos: así explico.{' '}
+      <a href="/sobre-mi/">Más sobre mí</a>.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <dl class="questions">
+      {questions.map(([a, b]) => (
+        <div>
+          <dt>{a}</dt>
+          <dd>{b}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>{open ? 'Inscríbete' : '¿Te interesa?'}</h2>
+    <p>
+      {open
+        ? 'Escríbeme y te cuento cómo pagar y qué preparar para la primera clase.'
+        : 'Todavía no hay fecha ni precio. Escríbeme de qué es tu tesis y te aviso cuando se abra el grupo. No te compromete a nada.'}
+    </p>
+    <p class="actions">
+      <a class="btn primary" href={wa} rel="noopener">
+        Escríbeme por WhatsApp
+      </a>
+      <a
+        class="btn"
+        href={`mailto:${email}?subject=${encodeURIComponent('Taller de estadística para tesis')}`}
+      >
+        Prefiero el correo
+      </a>
+    </p>
+    <p class="small">
+      ¿Necesitas ayuda antes o a solas? Mira la revisión de tesis y las clases particulares en{' '}
+      <a href="/kobalytics/#estudiantes">Kobalytics</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .workshop {
+    max-width: 58rem;
+  }
+  h2 {
+    margin-top: var(--space-12);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-6);
+    border: var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-4) var(--space-6);
+    margin: 0;
+    padding: var(--space-6);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  dt {
+    font-weight: 600;
+  }
+  .facts dt {
+    color: var(--accent);
+    font-size: var(--step--1);
+  }
+  dd {
+    margin: var(--space-1) 0 0;
+  }
+  .classes {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    counter-reset: class;
+  }
+  .classes li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    margin: 0;
+    padding-block: var(--space-6);
+    border-top: var(--border);
+    counter-increment: class;
+  }
+  .classes li > * {
+    grid-column: 2;
+    margin: 0;
+  }
+  .classes li::before {
+    content: counter(class);
+    grid-row: 1 / span 3;
+    color: var(--accent);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .classes li > p {
+    margin-top: var(--space-2);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    column-gap: var(--space-8);
+  }
+  .questions {
+    margin: 0;
+  }
+  .questions div {
+    padding-block: var(--space-4);
+    border-top: var(--border);
+  }
+  .questions dd {
+    max-width: var(--measure);
+  }
+</style>
