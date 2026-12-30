@@ -1,0 +1,113 @@
+---
+/** Demos con formulario (pronósticos y tesis): un formulario con ejemplo y su resultado al instante. */
+import '../styles/demo.css';
+import { formOf, solve, type QuickId, type Result } from '../lib/decisions-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  id: QuickId;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+const form = formOf(id, lang);
+const inputs = form.groups.flatMap((g) => g.inputs);
+const r = solve(id, lang, Object.fromEntries(inputs.map((i) => [i.name, i.value]))) as Result;
+const badge = lang === 'es' ? ['Ejemplo', 'Tus datos'] : ['Sample', 'Your data'];
+const reset = lang === 'es' ? 'Volver al ejemplo' : 'Back to the sample';
+---
+
+<section class="quick demo" data-id={id} data-lang={lang} aria-label={form.title}>
+  <header>
+    <p class="title">{form.title}</p>
+    <span class="badge" data-own={badge[1]} data-sample={badge[0]}>
+      {badge[0]}
+    </span>
+  </header>
+  <form class="fields small" autocomplete="off">
+    <p>{form.note}</p>
+    <div class="groups">
+      {form.groups.map((g) => (
+        <fieldset>
+          <legend>{g.title}</legend>
+          {g.inputs.map((i) => (
+            <label>
+              {i.label}
+              {i.type === 'area' ? (
+                <textarea name={i.name} spellcheck="false" inputmode="decimal" set:text={i.value} />
+              ) : i.type === 'select' ? (
+                <select name={i.name}>
+                  {i.options!.map(([value, label]) => (
+                    <option value={value} selected={value === i.value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="number"
+                  name={i.name}
+                  value={i.value}
+                  min={i.min}
+                  max={i.max}
+                  step={i.step ?? '1'}
+                  inputmode="decimal"
+                />
+              )}
+            </label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <p class="buttons">
+      <button type="reset" class="btn" hidden>
+        {reset}
+      </button>
+    </p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" data-slot="insight" aria-live="polite" set:html={r.insight} />
+    <dl class="kpis" data-slot="kpis" set:html={r.kpis} />
+    {r.plot && (
+      <figure>
+        <figcaption>{form.chart}</figcaption>
+        <div class="plot" data-slot="plot" set:html={r.plot} />
+      </figure>
+    )}
+    <div class="cards" data-slot="details" set:html={r.details} />
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { solve, type QuickId } from '../lib/decisions-view';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.quick')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const form = q<HTMLFormElement>('form');
+    const status = q<HTMLElement>('.status');
+    const badge = q<HTMLElement>('.badge');
+    const groups = form.querySelector<HTMLSelectElement>('[name=groups]')?.closest('label');
+
+    function update(own: boolean) {
+      const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+      const r = solve(root.dataset.id as QuickId, root.dataset.lang as Lang, values);
+      const ok = typeof r !== 'string';
+      status.textContent = ok ? '' : r;
+      q<HTMLElement>('.results').hidden = !ok;
+      if (ok)
+        for (const el of root.querySelectorAll<HTMLElement>('[data-slot]'))
+          el.innerHTML = r[el.dataset.slot as keyof typeof r];
+      // «¿Cuántos grupos?» solo importa al comparar.
+      if (groups) groups.hidden = values.goal === 'relate' || values.goal === 'predict';
+      badge.textContent = own ? badge.dataset.own! : badge.dataset.sample!;
+      q<HTMLElement>('[type=reset]').hidden = !own;
+    }
+    form.addEventListener('input', () => update(true));
+    form.addEventListener('reset', () => setTimeout(() => update(false)));
+    form.addEventListener('submit', (e) => e.preventDefault());
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>

@@ -1,0 +1,251 @@
+---
+/** Riesgo de crédito: un cliente, el porqué de la decisión y lo que pasa al aplicar la regla a todos. */
+import '../styles/demo.css';
+import { factorIds, options } from '../lib/credit';
+import { calibrationPlot, clientView, factorText, policyView, sample } from '../lib/credit-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const COST = 5;
+const c = clientView(lang, sample, COST);
+const p = policyView(lang, COST);
+const t = {
+  es: {
+    title: '¿Le ampliarías el crédito?',
+    badge: 'Datos reales, anónimos',
+    client: '1. Describe al cliente',
+    why: 'Por qué',
+    rule: '2. Decide cuánto riesgo aceptas',
+    cost: 'Perder a un cliente cuesta lo que ganas con',
+    good: 'que sí pagan',
+    effect: 'Si aplicas esa regla a todos',
+    trust: '¿Se cumple lo que dice el modelo?',
+    real: 'No pagó de verdad',
+    said: 'Lo que dijo el modelo',
+    fair: '¿Trata igual a todos?',
+  },
+  en: {
+    title: 'Would you extend more credit?',
+    badge: 'Real, anonymous data',
+    client: '1. Describe the client',
+    why: 'Why',
+    rule: '2. Decide how much risk you accept',
+    cost: 'Losing one client costs what you earn from',
+    good: 'who do pay',
+    effect: 'If you apply that rule to everyone',
+    trust: 'Does what the model says come true?',
+    real: 'Actually did not pay',
+    said: 'What the model said',
+    fair: 'Does it treat everyone alike?',
+  },
+}[lang];
+---
+
+<section class="credit demo" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <form autocomplete="off">
+    <h2>{t.client}</h2>
+    <div class="small">
+      {factorIds.map((f) => (
+        <label>
+          {factorText[lang][f][0]}
+          <select name={f}>
+            {Object.entries(factorText[lang][f][1])
+              .filter(([v]) => options(f).includes(v))
+              .map(([v, label]) => (
+                <option value={v} selected={v === sample[f]}>
+                  {label}
+                </option>
+              ))}
+          </select>
+        </label>
+      ))}
+    </div>
+    <p class="insight" data-slot="verdict" aria-live="polite">
+      {c.verdict}
+    </p>
+    <section class="card" aria-label={t.why}>
+      <h3>{t.why}</h3>
+      <ul class="why" data-slot="why" set:html={c.why} />
+      <p data-slot="hint">{c.hint}</p>
+    </section>
+    <h2>{t.rule}</h2>
+    <label class="cost">
+      <span>
+        {t.cost} <output>{COST}</output> {t.good}
+      </span>
+      <input type="range" name="cost" min="1" max="9" step="1" value={COST} />
+    </label>
+    <p class="small" data-slot="limit">
+      {c.limit}
+    </p>
+  </form>
+  <h2>{t.effect}</h2>
+  <dl class="kpis" data-slot="kpis" set:html={p.kpis} />
+  <div class="cards">
+    <figure>
+      <figcaption>{t.trust}</figcaption>
+      <p class="small">
+        <span class="key"></span>
+        {t.real}
+        <span class="key two"></span>
+        {t.said}
+      </p>
+      <div class="plot" set:html={calibrationPlot(lang)} />
+    </figure>
+    <div class="card">
+      <h3>{t.fair}</h3>
+      <div class="groups-table small" data-slot="table" set:html={p.table} />
+      <p class="small" data-slot="fair">
+        {p.fair}
+      </p>
+    </div>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import type { Client } from '../lib/credit';
+  import { clientView, policyView } from '../lib/credit-view';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.credit')) {
+    const form = root.querySelector('form')!;
+    const lang = root.dataset.lang as Lang;
+    const slot = (name: string) => root.querySelector<HTMLElement>(`[data-slot=${name}]`)!;
+    form.addEventListener('input', () => {
+      const { cost, ...client } = Object.fromEntries(new FormData(form)) as Client & {
+        cost: string;
+      };
+      const c = clientView(lang, client, Number(cost));
+      const p = policyView(lang, Number(cost));
+      root.querySelector('output')!.textContent = cost;
+      slot('verdict').textContent = c.verdict;
+      slot('limit').textContent = c.limit;
+      slot('hint').textContent = c.hint;
+      slot('fair').textContent = p.fair;
+      slot('why').innerHTML = c.why;
+      slot('kpis').innerHTML = p.kpis;
+      slot('table').innerHTML = p.table;
+    });
+    followTip(root, root.querySelector<HTMLElement>('.tip')!);
+  }
+</script>
+
+<style>
+  .credit {
+    width: max(100%, min(var(--wide), calc(100vw - 2 * var(--space-6) - 1rem)));
+  }
+  .demo h2 {
+    margin: var(--space-8) 0 var(--space-3);
+  }
+  h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+  }
+  .why {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .why :global(li) {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(4rem, 1fr) 7.5rem;
+    gap: var(--space-4);
+    align-items: center;
+    margin: 0;
+    padding-block: var(--space-2);
+    border-bottom: var(--border);
+  }
+  .why :global(small) {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .why :global(.push) {
+    position: relative;
+    height: 0.75rem;
+    border-radius: 4px;
+    background: linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat;
+  }
+  .why :global(.push i) {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    background: var(--rule);
+  }
+  .why :global(.up i) {
+    left: 50%;
+    border-radius: 0 4px 4px 0;
+    background: var(--series-2);
+  }
+  .why :global(.down i) {
+    right: 50%;
+    left: auto;
+    border-radius: 4px 0 0 4px;
+    background: var(--series-1);
+  }
+  .demo .cost {
+    color: var(--text);
+  }
+  output {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+  .demo .cost input {
+    max-width: 40rem;
+    min-height: 2.75rem;
+    padding: 0;
+    accent-color: var(--accent);
+  }
+  .groups-table :global(table) {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  .groups-table :global(:is(th, td)) {
+    padding: var(--space-2) 0;
+    border-bottom: var(--border);
+    text-align: right;
+  }
+  .groups-table :global(tr > :first-child) {
+    text-align: left;
+    font-weight: 400;
+  }
+  .demo .plot :global(text) {
+    font-size: 21px;
+  }
+  .plot :global(.dot.said) {
+    fill: var(--series-2);
+  }
+  .key {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    border-radius: 3px;
+    background: var(--series-1);
+  }
+  .key.two {
+    margin-left: var(--space-3);
+    border-radius: 50%;
+    background: var(--series-2);
+  }
+  @media (max-width: 40rem) {
+    .why :global(li) {
+      grid-template-columns: minmax(0, 1fr) 7rem;
+      gap: var(--space-1) var(--space-3);
+    }
+    .why :global(.push) {
+      grid-column: span 2;
+      grid-row: 2;
+    }
+  }
+</style>

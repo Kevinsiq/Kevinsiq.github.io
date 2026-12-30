@@ -6,7 +6,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const current = Astro.url.pathname;
-const items = sections.filter((s) => s.ready);
+const items = sections.filter((s) => s.ready && !('menu' in s));
 ---
 
 {items.length > 0 && (

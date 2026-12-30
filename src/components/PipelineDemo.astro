@@ -1,0 +1,284 @@
+---
+/** Pipeline recorrible: cuatro capas y seis reglas que se pueden apagar. */
+import '../styles/demo.css';
+import { rules } from '../lib/pipeline';
+import { ruleText, stages, stageText, view } from '../lib/pipeline-view';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = view(lang, 'silver', new Set(rules));
+const t = {
+  es: {
+    title: 'Pipeline de una cafetería',
+    badge: 'Datos sintéticos',
+    path: '1. Recorre las capas',
+    rules: '2. Apaga una regla y mira qué pasa',
+    none: 'Apagar todas',
+    all: 'Encender todas',
+    chart: 'Ventas por mes',
+    right: 'Correcto',
+    yours: 'Tu reporte',
+  },
+  en: {
+    title: 'A coffee shop’s pipeline',
+    badge: 'Synthetic data',
+    path: '1. Walk through the layers',
+    rules: '2. Switch off a rule and see what happens',
+    none: 'Switch all off',
+    all: 'Switch all on',
+    chart: 'Sales per month',
+    right: 'Correct',
+    yours: 'Your report',
+  },
+}[lang];
+---
+
+<section class="pipe demo" data-lang={lang} aria-label={t.title}>
+  <header>
+    <p class="title">{t.title}</p>
+    <span class="badge">{t.badge}</span>
+  </header>
+  <h2>{t.path}</h2>
+  <ol class="stages">
+    {stages.map((s) => (
+      <li>
+        <button type="button" data-stage={s} aria-pressed={s === 'silver' ? 'true' : 'false'}>
+          <strong>{stageText[lang][s][0]}</strong>
+          <span data-count={s}>{v.counts[s]}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <div class="card">
+    <p class="about" data-slot="about" aria-live="polite">
+      {v.about}
+    </p>
+    <div
+      class="scroll"
+      data-slot="table"
+      tabindex="0"
+      role="region"
+      aria-label={t.path}
+      set:html={v.table}
+    />
+  </div>
+  <h2>{t.rules}</h2>
+  <form class="rules" autocomplete="off">
+    {rules.map((r) => (
+      <label>
+        <input type="checkbox" name={r} checked />
+        <span>
+          <strong>{ruleText[lang][r][0]}</strong>
+          <small>{ruleText[lang][r][1]}</small>
+        </span>
+      </label>
+    ))}
+  </form>
+  <p class="buttons">
+    <button type="button" class="btn" data-all={t.all} data-none={t.none}>
+      {t.none}
+    </button>
+  </p>
+  <p class="insight" data-slot="insight" aria-live="polite">
+    {v.insight}
+  </p>
+  <dl class="kpis" data-slot="kpis" set:html={v.kpis} />
+  <figure>
+    <figcaption>{t.chart}</figcaption>
+    <p class="legend small" hidden>
+      <span class="key"></span>
+      {t.right}
+      <span class="key two"></span>
+      {t.yours}
+    </p>
+    <div class="plot" data-slot="plot" set:html={v.plot} />
+  </figure>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { rules, type Rule } from '../lib/pipeline';
+  import { stages, view, type Stage } from '../lib/pipeline-view';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.pipe')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('.rules input')];
+    const toggle = q<HTMLButtonElement>('[data-all]');
+    let stage: Stage = 'silver';
+
+    function update() {
+      const on = new Set(boxes.filter((b) => b.checked).map((b) => b.name as Rule));
+      const v = view(root.dataset.lang as Lang, stage, on);
+      q<HTMLElement>('[data-slot=insight]').textContent = v.insight;
+      q<HTMLElement>('[data-slot=about]').textContent = v.about;
+      q<HTMLElement>('[data-slot=kpis]').innerHTML = v.kpis;
+      q<HTMLElement>('[data-slot=plot]').innerHTML = v.plot;
+      q<HTMLElement>('[data-slot=table]').innerHTML = v.table;
+      q<HTMLElement>('.legend').hidden = !v.off;
+      for (const s of stages) q<HTMLElement>(`[data-count=${s}]`).textContent = v.counts[s];
+      toggle.textContent = on.size === rules.length ? toggle.dataset.none! : toggle.dataset.all!;
+    }
+    q('.stages').addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-stage]');
+      if (!b) return;
+      stage = b.dataset.stage as Stage;
+      for (const x of root.querySelectorAll('[data-stage]'))
+        x.setAttribute('aria-pressed', String(x === b));
+      update();
+    });
+    q('.rules').addEventListener('change', update);
+    toggle.addEventListener('click', () => {
+      const on = boxes.some((b) => !b.checked);
+      for (const b of boxes) b.checked = on;
+      update();
+    });
+    // El navegador puede recordar casillas apagadas al volver atrás.
+    if (boxes.some((b) => !b.checked)) update();
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>
+
+<style>
+  .pipe {
+    width: max(100%, min(var(--wide), calc(100vw - 2 * var(--space-6) - 1rem)));
+  }
+  .demo h2 {
+    margin: var(--space-8) 0 var(--space-3);
+  }
+  .stages {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .stages li {
+    position: relative;
+    margin: 0;
+  }
+  .stages li + li::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--space-6);
+    border-top: 2px solid var(--accent);
+  }
+  .stages button {
+    width: 100%;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--rule);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .stages button:hover,
+  .stages [aria-pressed='true'] {
+    border-color: var(--accent);
+  }
+  .stages [aria-pressed='true'] {
+    background: var(--accent-soft);
+  }
+  .stages span {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .demo .about {
+    margin: 0 0 var(--space-3);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .scroll :global(table) {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  .scroll :global(:is(th, td)) {
+    padding: var(--space-2) var(--space-4) var(--space-2) 0;
+    border-bottom: var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .scroll :global(.num) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll :global(del) {
+    color: var(--muted);
+  }
+  .scroll :global(ins) {
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 0 var(--space-1);
+  }
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  .rules + .buttons {
+    margin-top: var(--space-4);
+  }
+  .demo .rules label {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .demo .rules input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--accent);
+  }
+  .rules small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .rules label:has(input:not(:checked)) {
+    border-color: var(--series-2);
+  }
+  .key {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    border-radius: 3px;
+    background: var(--series-1);
+  }
+  .key.two {
+    margin-left: var(--space-3);
+    background: var(--series-2);
+  }
+  @media (max-width: 40rem) {
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .stages li + li::before {
+      display: none;
+    }
+  }
+</style>

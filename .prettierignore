@@ -11,3 +11,5 @@ src/data/*.json
 src/content/
 pronostico-demanda-databricks/
 clientes-por-irse/
+pipeline-ventas/
+riesgo-credito/

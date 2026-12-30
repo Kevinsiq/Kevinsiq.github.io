@@ -9,7 +9,16 @@ import '@fontsource/playfair-display/latin-400-italic.css';
 import Base from '../layouts/Base.astro';
 import KobalyticsLogo from '../components/KobalyticsLogo.astro';
 import EntryList, { type Row } from '../components/EntryList.astro';
-import { catalog, email, priceLabel, socials, whatsapp, type SocialKind } from '../data/kobalytics';
+import {
+  catalog,
+  email,
+  priceLabel,
+  socials,
+  testimonials,
+  whatsapp,
+  type SocialKind,
+} from '../data/kobalytics';
+import { areas, professions } from '../data/explora';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
 import { projectLinks } from '../lib/project-links';
@@ -30,6 +39,12 @@ const t = {
       'Kobalytics, la consultoría de Kevin Iza: ciencia de datos, tableros, pronóstico y sistemas a medida para tomar mejores decisiones.',
     lead: 'Ciencia de datos y tecnología para tomar mejores decisiones.',
     body: 'Kobalytics es mi consultoría independiente. Ayudo a negocios y organizaciones a convertir sus datos en decisiones: desde ordenar la información y verla en un tablero, hasta pronosticar lo que viene y construir el sistema que lo sostiene. Hoy está en su etapa inicial y la llevo yo.',
+    tryTitle: '¿Qué puede hacer la ciencia de datos en tu área?',
+    tryText:
+      'Elige tu área o tu profesión y explora un proyecto. Varios funcionan con tus datos, que no salen de tu computadora.',
+    tryArea: 'Por área',
+    tryProfession: 'Por profesión',
+    voicesTitle: 'Lo que dicen',
     servicesTitle: 'Qué hago',
     services: [
       {
@@ -59,6 +74,7 @@ const t = {
       'Escríbeme contándome qué necesitas decidir y con qué datos cuentas. Te respondo con una propuesta y un precio cerrado.',
     nav: 'En esta página',
     navItems: {
+      explora: 'Explora',
       servicios: 'Servicios',
       precios: 'Precios',
       estudiantes: 'Estudiantes',
@@ -87,6 +103,12 @@ const t = {
       'Kobalytics, Kevin Iza’s consultancy: data science, dashboards, forecasting and custom systems for better decisions.',
     lead: 'Data science and technology for better decisions.',
     body: 'Kobalytics is my independent consultancy. I help businesses and organizations turn their data into decisions: from organizing information and putting it on a dashboard to forecasting what comes next and building the system behind it. It is at an early stage and I run it myself.',
+    tryTitle: 'What can data science do in your field?',
+    tryText:
+      'Pick your area or your profession and explore a project. Several work with your data, which never leaves your computer.',
+    tryArea: 'By area',
+    tryProfession: 'By profession',
+    voicesTitle: 'What people say',
     servicesTitle: 'What I do',
     services: [
       {
@@ -116,6 +138,7 @@ const t = {
       'Write to me about what you need to decide and what data you have. I will reply with a proposal and a fixed price.',
     nav: 'On this page',
     navItems: {
+      explora: 'Explore',
       servicios: 'Services',
       precios: 'Pricing',
       estudiantes: 'Students',
@@ -172,6 +195,11 @@ const mailIcon = 'M2 3.5h12v9H2v-9ZM2 4l6 4.5L14 4';
 const waIcon =
   'M3 13.5l.8-2.7A5.5 5.5 0 1 1 6 13l-3 .5ZM6.2 5.6c-.3.9.2 2.2 1.2 3.2s2.3 1.5 3.2 1.2l.3-1-1.3-.6-.6.6c-.6-.3-1.2-.9-1.5-1.5l.6-.6-.6-1.3-1.3 0Z';
 const demos = (await getEntries('lab', lang)).filter((d) => d.data.kobalytics).sort(byDateDesc);
+const explorePath = localizePath(lang === 'es' ? '/explora/' : '/explore/', lang);
+const doors = [
+  { label: t.tryArea, items: areas },
+  { label: t.tryProfession, items: professions },
+];
 const demoRows: Row[] = demos.map((d) => ({
   href: entryPath('lab', lang, entrySlug(d)),
   title: d.data.title,
@@ -224,6 +252,25 @@ const demoRows: Row[] = demos.map((d) => ({
       ))}
     </nav>
   </header>
+
+  <section id="explora" class="block" aria-labelledby="try-title">
+    <h2 id="try-title">{t.tryTitle}</h2>
+    <p>{t.tryText}</p>
+    <div class="doors">
+      {doors.map((d) => (
+        <div>
+          <h3>{d.label}</h3>
+          <ul>
+            {d.items.map((x) => (
+              <li>
+                <a href={`${explorePath}#${x.id}`}>{x.title[lang]}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
 
   <section id="servicios" class="block prose" aria-labelledby="services-title">
     <h2 id="services-title">{t.servicesTitle}</h2>
@@ -285,6 +332,22 @@ const demoRows: Row[] = demos.map((d) => ({
     <section id="casos" class="block" aria-labelledby="cases-title">
       <h2 id="cases-title">{t.casesTitle}</h2>
       <EntryList rows={caseRows} lang={lang} emptyText="" />
+    </section>
+  )}
+
+  {testimonials.length > 0 && (
+    <section class="block" aria-labelledby="voices-title">
+      <h2 id="voices-title">{t.voicesTitle}</h2>
+      <ul class="voices">
+        {testimonials.map((v) => (
+          <li>
+            <blockquote>{v.text[lang]}</blockquote>
+            <p class="small">
+              <strong>{v.name}</strong> <span class="muted">{v.detail[lang]}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
@@ -443,6 +506,66 @@ const demoRows: Row[] = demos.map((d) => ({
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
     background: var(--surface);
     border-radius: var(--radius-panel);
+  }
+  .doors {
+    display: grid;
+    gap: var(--space-6) var(--space-12);
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 56rem) {
+    .doors {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .doors h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+  }
+  .doors ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .doors li {
+    margin: 0;
+  }
+  .doors a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .doors a:hover {
+    border-color: var(--accent);
+  }
+  .voices {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-6);
+  }
+  .voices li {
+    margin: 0;
+    border-top: 2px solid var(--accent);
+    padding-top: var(--space-3);
+  }
+  .voices blockquote {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    border: 0;
+    font-size: var(--step-1);
+  }
+  .voices p {
+    margin: 0;
   }
   .contact > :last-child {
     margin-bottom: 0;

@@ -1,0 +1,34 @@
+---
+title: How wrong is a report on uncleaned data?
+summary: Walk through a layered pipeline, switch off a cleaning rule and watch total sales change.
+translationKey: pipeline-de-datos
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [data engineering, ETL, pipeline, medallion, data quality]
+---
+
+import PipelineDemo from '../../../components/PipelineDemo.astro';
+
+An invented coffee shop combines sales from its store and its website. The files carry **six common problems**. None of them raises an error: they only change the number.
+
+<PipelineDemo lang="en" />
+
+## What it teaches
+
+- **The most dangerous error is not always the biggest.** A misread comma multiplies the total and gets noticed at once. A misread date leaves the total intact and moves sales to another month.
+- **Bronze keeps everything.** If a rule changes tomorrow, you clean again from the original copy without asking for the files again.
+- **Doubtful rows are set aside, not deleted.** A sale with no quantity cannot be guessed: someone has to check it.
+- **Loading twice must not count twice.** Resending a file is normal; doubling the sales is not.
+
+## How it is built
+
+The pipeline is written in Python with pandas. It ends with five checks; if one fails, the report is not published. Four tests confirm that it recovers the correct figure, that reloading a file changes nothing, that a new product goes to review and that the process stops if a repeated sale slips in.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pipeline-ventas). This page applies the same rules in your browser.
+
+## Limits
+
+- The data is synthetic. That makes the correct answer known, but real errors are more varied.
+- There are 669 rows. With millions, the tools change, not the rules.
+- Unifying names works here because only accents, spaces and capitals change. Typos need similarity matching.

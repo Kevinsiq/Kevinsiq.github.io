@@ -1,0 +1,34 @@
+---
+title: ¿Cuánto miente un reporte sin limpiar?
+summary: Recorre un pipeline por capas, apaga una regla de limpieza y mira cómo cambia el total de ventas.
+translationKey: pipeline-de-datos
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [ingeniería de datos, ETL, pipeline, medallion, calidad de datos]
+---
+
+import PipelineDemo from '../../../components/PipelineDemo.astro';
+
+Una cafetería inventada junta las ventas de su local y de su web. Los archivos traen **seis problemas comunes**. Ninguno da error: solo cambian la cifra.
+
+<PipelineDemo lang="es" />
+
+## Qué enseña
+
+- **El error más peligroso no siempre es el más grande.** Una coma mal leída multiplica el total y se nota enseguida. Una fecha mal leída deja el total intacto y mueve ventas a otro mes.
+- **Bronze guarda todo.** Si mañana cambia una regla, se vuelve a limpiar desde la copia original, sin pedir los archivos otra vez.
+- **Lo dudoso se aparta, no se borra.** Una venta sin cantidad no se puede adivinar: alguien tiene que revisarla.
+- **Cargar dos veces no debe contar dos veces.** Reenviar un archivo es normal; duplicar las ventas, no.
+
+## Cómo está hecho
+
+El pipeline está escrito en Python con pandas. Al terminar pasa cinco controles; si uno falla, el reporte no se publica. Cuatro pruebas comprueban que recupera la cifra correcta, que recargar un archivo no cambia nada, que un producto nuevo va a revisión y que el proceso se detiene si se cuela una venta repetida.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pipeline-ventas). Esta página aplica las mismas reglas en tu navegador.
+
+## Límites
+
+- Los datos son sintéticos. Eso permite conocer la respuesta correcta, pero los errores reales son más variados.
+- Son 669 filas. Con millones cambian las herramientas, no las reglas.
+- Unificar nombres funciona aquí porque solo cambian tildes, espacios y mayúsculas. Con errores de tipeo hace falta comparar parecidos.

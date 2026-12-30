@@ -14,6 +14,7 @@ export const ui = {
     'nav.cv': 'CV',
     'nav.projects': 'Proyectos',
     'nav.research': 'Investigación',
+    'nav.explore': 'Explora',
     'nav.lab': 'Lab',
     'nav.kobalytics': 'Kobalytics',
     'nav.blog': 'Blog',
@@ -42,6 +43,7 @@ export const ui = {
     'nav.cv': 'CV',
     'nav.projects': 'Projects',
     'nav.research': 'Research',
+    'nav.explore': 'Explore',
     'nav.lab': 'Lab',
     'nav.kobalytics': 'Kobalytics',
     'nav.blog': 'Blog',
@@ -90,10 +92,17 @@ export const sections = [
   { key: 'nav.cv', slug: { es: '/cv/', en: '/cv/' }, ready: true },
   { key: 'nav.projects', slug: { es: '/proyectos/', en: '/projects/' }, ready: true },
   { key: 'nav.research', slug: { es: '/investigacion/', en: '/research/' }, ready: true },
-  { key: 'nav.lab', slug: { es: '/lab/', en: '/lab/' }, ready: true },
+  { key: 'nav.explore', slug: { es: '/explora/', en: '/explore/' }, ready: true },
+  // El Lab sigue publicado, pero se entra desde Explora: el menú ya es largo.
+  { key: 'nav.lab', slug: { es: '/lab/', en: '/lab/' }, ready: true, menu: false },
   { key: 'nav.kobalytics', slug: { es: '/kobalytics/', en: '/kobalytics/' }, ready: true },
   { key: 'nav.blog', slug: { es: '/blog/', en: '/blog/' }, ready: true },
   { key: 'nav.now', slug: { es: '/now/', en: '/now/' }, ready: true },
   { key: 'nav.contact', slug: { es: '/contacto/', en: '/contact/' }, ready: true },
   { key: 'nav.search', slug: { es: '/buscar/', en: '/search/' }, ready: true },
-] as const satisfies readonly { key: UiKey; slug: Record<Lang, string>; ready: boolean }[];
+] as const satisfies readonly {
+  key: UiKey;
+  slug: Record<Lang, string>;
+  ready: boolean;
+  menu?: false;
+}[];

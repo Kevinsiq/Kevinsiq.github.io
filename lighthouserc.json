@@ -16,7 +16,12 @@
         "/now/",
         "/buscar/",
         "/lab/tablero-proyeccion-por-lote/",
-        "/kobalytics/"
+        "/explora/",
+        "/lab/pipeline-de-datos/",
+        "/lab/riesgo-de-credito/",
+        "/kobalytics/competencia-de-pronosticos/",
+        "/kobalytics/",
+        "/kobalytics/diagnostico-ventas/"
       ],
       "numberOfRuns": 3
     },
