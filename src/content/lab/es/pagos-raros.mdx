@@ -1,0 +1,35 @@
+---
+title: ¿Qué pago es raro?
+summary: Pega tu lista de pagos y mira cuáles conviene revisar primero, con el motivo. Nada sale de tu computadora.
+translationKey: pagos-raros
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [finanzas, auditoría, anomalías]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Nadie puede revisar todos los pagos de un año. Lo normal es mirar los más grandes, pero **un pago doble de $180 no está entre los grandes**.
+
+<PasteDemo lang="es" id="raras" />
+
+## Qué encontré
+
+- **Comparar con lo habitual encuentra más.** En 300 libros inventados planté 2.400 problemas. Estas reglas encontraron el 97 %. Revisando la misma cantidad de pagos, pero los más grandes, se encuentra el 34 %.
+- **Los pagos dobles son los más difíciles.** Encontró el 91 %. Los demás se confunden con proveedores a los que se paga cada pocos días.
+- **Raro no es lo mismo que malo.** En ventas reales de una tienda marqué las cantidades muy fuera de lo habitual: se anuló el 1,6 % de ellas, frente al 1,0 % del resto. La mayoría eran pedidos grandes y correctos.
+
+## Cómo está hecho
+
+Son cuatro reglas que cualquiera puede comprobar: un mismo monto repetido antes de lo habitual, un monto lejos de lo normal para ese proveedor, un pago en fin de semana cuando casi nunca se paga, y un proveedor que aparece una sola vez con un monto alto. «Lo normal» se mide con la mediana, para que el propio error no lo mueva. El navegador y Python dan el mismo resultado.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/transacciones-raras).
+
+## Límites
+
+- Los problemas de la prueba los planté yo, a la medida de estas reglas. En libros reales el acierto será menor.
+- Con menos de ocho pagos a un proveedor, no hay un «normal» confiable y no juzga sus montos.
+- Un fraude bien hecho parece normal. Esto ordena la revisión; no reemplaza a un auditor.
+
+Prueba con ventas reales: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).
