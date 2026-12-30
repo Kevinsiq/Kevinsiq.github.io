@@ -106,6 +106,8 @@ const lab = defineCollection({
       maturity: z.enum(maturities),
       repo: z.url().optional(),
       demo: z.url().optional(),
+      /** false = no se muestra como demo de la consultoría (por ejemplo, la tesis en grupo). */
+      kobalytics: z.boolean().default(true),
     })
     .refine(exampleIsLabeled, { message: exampleMessage }),
 });

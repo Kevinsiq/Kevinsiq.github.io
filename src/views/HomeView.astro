@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import HomeFocus from '../components/HomeFocus.astro';
-import HomeForecast from '../components/HomeForecast.astro';
+import HomeMap from '../components/HomeMap.astro';
 import HomeServices from '../components/HomeServices.astro';
 import HomeTools from '../components/HomeTools.astro';
 import { summary } from '../data/cv';
@@ -135,7 +135,7 @@ const about = sections.find((s) => s.key === 'nav.about')!;
 
   <HomeFocus lang={lang} />
 
-  <HomeForecast lang={lang} />
+  <HomeMap lang={lang} />
 
   {projectRows.length > 0 && (
     <section class="block" aria-labelledby="featured-title">
