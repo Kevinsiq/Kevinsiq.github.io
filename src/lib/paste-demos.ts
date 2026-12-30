@@ -1,22 +1,24 @@
-/** Los tres demos en los que se pega una tabla: examen, cuestionario y comparar cursos. */
-import { coursesSample, coursesView, ways } from './courses';
+/** Los demos en los que se pega una tabla: examen, cuestionario, cursos y opiniones. */
+import { coursesSample, coursesView } from './courses';
 import { examSample, examView } from './exam';
+import { opinionSample, opinionView } from './opinions';
 import type { Choices, View } from './paste';
 import { scaleSample, scaleView } from './scale';
 import type { Lang } from '../i18n/ui';
 
-export type PasteId = 'examen' | 'cuestionario' | 'cursos';
-export const freshChoices = (): Choices => ({ flip: new Set(), drop: new Set(), how: ways[0] });
+export type PasteId = 'examen' | 'cuestionario' | 'cursos' | 'opiniones';
 
 export const samples: Record<PasteId, (lang: Lang) => string> = {
   examen: examSample,
   cuestionario: scaleSample,
   cursos: coursesSample,
+  opiniones: opinionSample,
 };
 export const views: Record<PasteId, (lang: Lang, text: string, c: Choices) => string | View> = {
   examen: examView,
   cuestionario: scaleView,
   cursos: coursesView,
+  opiniones: opinionView,
 };
 
 export const texts: Record<
@@ -38,6 +40,10 @@ export const texts: Record<
       how: '¿Cómo se formaron los cursos?',
       ways: ['Ya existían', 'Al azar', 'Según la nota inicial'],
     },
+    opiniones: {
+      title: 'Pega los comentarios de tus clientes',
+      list: 'Uno por línea, en español. El modelo aprendió con opiniones de ropa y calzado.',
+    },
   },
   en: {
     examen: {
@@ -53,6 +59,10 @@ export const texts: Record<
       list: 'Paste three columns from Excel: course, mark before and mark after. The first course to appear is the reference.',
       how: 'How were the courses formed?',
       ways: ['They already existed', 'At random', 'By starting mark'],
+    },
+    opiniones: {
+      title: 'Paste your customers’ comments',
+      list: 'One per line, in Spanish. The model learned from clothing and footwear reviews.',
     },
   },
 };

@@ -1,0 +1,168 @@
+---
+/** Demo con pocos controles (src/lib/form-demos.ts). El cálculo ocurre en el navegador. */
+import '../styles/demo.css';
+import { defaults, demos, titles, type FormId } from '../lib/form-demos';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  id: FormId;
+}
+const { lang, id } = Astro.props;
+const v = demos[id].view(lang, defaults(id, lang));
+if (typeof v === 'string') throw new Error(v);
+const [title, badge] = titles[lang][id];
+const fields = demos[id].fields(lang);
+---
+
+<section class="formed demo broad" data-lang={lang} data-id={id} aria-label={title}>
+  <header>
+    <p class="title">{title}</p>
+    <span class="badge">{badge}</span>
+  </header>
+  <form class="fields" autocomplete="off">
+    <div>
+      {fields
+        .filter((f) => f.kind === 'number' || f.kind === 'select')
+        .map((f) => (
+          <label class={f.kind}>
+            {f.label}
+            {f.kind === 'number' ? (
+              <input
+                type="number"
+                name={f.name}
+                value={f.value}
+                min={f.min}
+                max={f.max}
+                step="any"
+              />
+            ) : (
+              <select name={f.name}>
+                {f.options!.map(([k, name]) => (
+                  <option value={k} selected={k === f.value}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </label>
+        ))}
+    </div>
+    {fields
+      .filter((f) => f.kind === 'choice')
+      .map((f) => (
+        <fieldset>
+          <legend>{f.label}</legend>
+          <span class="choices">
+            {f.options!.map(([k, name]) => (
+              <label>
+                <input type="radio" name={f.name} value={k} checked={k === f.value} />
+                {name}
+              </label>
+            ))}
+          </span>
+        </fieldset>
+      ))}
+    {fields
+      .filter((f) => f.kind === 'range')
+      .map((f) => (
+        <label class="range">
+          <span>
+            {`${f.label} `}
+            <output>{f.value}</output>
+          </span>
+          <input type="range" name={f.name} min={f.min} max={f.max} step={f.step} value={f.value} />
+        </label>
+      ))}
+    <p class="status" role="status"></p>
+  </form>
+  <div class="results">
+    <p class="insight" aria-live="polite">
+      {v.insight}
+    </p>
+    <p class="about">{v.about}</p>
+    <dl class="kpis" set:html={v.kpis} />
+    <div class="cards">
+      {v.cards.map((c) => (
+        <div class:list={['card', { wide: c.wide }]}>
+          <h2>{c.title}</h2>
+          <div class="body" set:html={c.html} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import type { FormId, Values } from '../lib/form-demos';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  /** Cada página baja solo el cálculo que usa. */
+  const load = {
+    caja: () => import('../lib/cash'),
+    vigilar: () => import('../lib/monitor'),
+    clientes: () => import('../lib/customers'),
+    canasta: () => import('../lib/basket'),
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('.formed')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const form = q<HTMLFormElement>('form');
+    async function update() {
+      const { view } = await load[root.dataset.id as FormId]();
+      const v = view(root.dataset.lang as Lang, Object.fromEntries(new FormData(form)) as Values);
+      const ok = typeof v !== 'string';
+      q('.status').textContent = ok ? '' : v;
+      q<HTMLElement>('.results').hidden = !ok;
+      if (!ok) return;
+      q('.insight').textContent = v.insight;
+      q('.about').textContent = v.about;
+      q('.kpis').innerHTML = v.kpis;
+      root.querySelectorAll('.card').forEach((c, i) => {
+        c.querySelector('h2')!.textContent = v.cards[i]!.title;
+        c.querySelector('.body')!.innerHTML = v.cards[i]!.html;
+      });
+    }
+    let wait = 0;
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.type === 'range') el.closest('label')!.querySelector('output')!.textContent = el.value;
+      clearTimeout(wait);
+      wait = window.setTimeout(update, el.type === 'number' ? 250 : 0);
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    followTip(root, q<HTMLElement>('.tip'));
+  }
+</script>
+
+<style>
+  .demo form > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    align-items: end;
+  }
+  form > div:empty {
+    display: none;
+  }
+  .select {
+    max-width: 30rem;
+  }
+  .demo form fieldset,
+  .demo form .range {
+    margin-top: var(--space-6);
+  }
+  .choices {
+    margin-top: var(--space-3);
+  }
+  .demo fieldset label {
+    margin-top: 0;
+  }
+  .demo .range {
+    color: var(--text);
+  }
+  output {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+</style>

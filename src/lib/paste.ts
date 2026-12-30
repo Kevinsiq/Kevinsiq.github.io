@@ -9,6 +9,11 @@ export interface Choices {
   drop: Set<number>;
   how: string;
 }
+export const freshChoices = (): Choices => ({
+  flip: new Set(),
+  drop: new Set(),
+  how: 'ya_existian',
+});
 export interface View {
   insight: string;
   /** Explicación de una o dos frases bajo el resultado. */
@@ -51,6 +56,8 @@ interface Point {
   label?: string;
   tip: string;
   second?: boolean;
+  /** En gris, detrás del grupo que interesa. */
+  off?: boolean;
 }
 /** Nube de puntos con ejes propios. */
 export function scatter(o: {
@@ -82,7 +89,7 @@ export function scatter(o: {
   const marks = o.points
     .map((p) => {
       const [cx, cy] = [x(p.x).toFixed(1), y(p.y).toFixed(1)];
-      const dot = `<circle class="dot${p.second ? ' said' : ''}" cx="${cx}" cy="${cy}" r="${p.label ? 17 : 6}" data-tip="${escapeHtml(p.tip)}"/>`;
+      const dot = `<circle class="dot${p.off ? ' off' : p.second ? ' said' : ''}" cx="${cx}" cy="${cy}" r="${p.label ? 17 : 6}" data-tip="${escapeHtml(p.tip)}"/>`;
       return p.label
         ? `${dot}<text class="on" x="${cx}" y="${(Number(cy) + 6).toFixed(1)}" text-anchor="middle">${p.label}</text>`
         : dot;

@@ -447,4 +447,173 @@
     background: var(--accent-soft);
     font-weight: 600;
   }
+  /* Resultado de los demos: explicación, tablas, intervalos y comentarios. */
+  .about {
+    max-width: var(--measure);
+    margin: calc(-1 * var(--space-3)) 0 var(--space-6);
+  }
+  .body .scroll {
+    overflow-x: auto;
+  }
+  .body table {
+    width: 100%;
+    margin: 0;
+  }
+  .body tbody th {
+    font-weight: 400;
+  }
+  .body .mark :is(th, td) {
+    background: color-mix(in oklab, var(--series-2) 12%, var(--bg));
+  }
+  .body td input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .body .plot text.on {
+    fill: var(--bg);
+    font-size: 17px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    .body :is(th, td) {
+      padding-inline: var(--space-1);
+      font-size: var(--step--1);
+    }
+  }
+  .body .ranges {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .body .ranges li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: 8px;
+  }
+  .body .ranges .use {
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .body .ranges strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .body .ranges small {
+    display: block;
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+  .body .rail {
+    position: relative;
+    grid-column: span 2;
+    grid-row: 2;
+    height: 1.5rem;
+  }
+  .body .rail i {
+    position: absolute;
+    top: 0;
+  }
+  .body .rail .zero {
+    height: 100%;
+    border-left: 2px dashed var(--muted);
+  }
+  .body .rail .span {
+    top: calc(50% - 3px);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--series-1);
+  }
+  .body .rail .mid {
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--series-1);
+  }
+  .plot .off {
+    fill: var(--rule);
+  }
+  .body code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .topics .track {
+    display: flex;
+    gap: 2px;
+  }
+  .topics .track i {
+    background: var(--series-1);
+  }
+  .topics .track .t0 {
+    background: var(--series-2);
+  }
+  .topics .track .t1 {
+    background: var(--rule);
+  }
+  .said {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .said li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding-block: var(--space-2);
+    border-bottom: var(--border);
+    overflow-wrap: anywhere;
+  }
+  .said b {
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .said .bad b {
+    color: var(--series-2);
+  }
+  .said .good b {
+    color: var(--series-1);
+  }
+  .said .mixed b {
+    color: var(--muted);
+  }
+  .said mark {
+    background: var(--accent-soft);
+    color: inherit;
+    border-radius: 3px;
+    padding-inline: 0.15em;
+  }
+  .issues {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .issues li {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-3) 0 var(--space-3) var(--space-3);
+    border-bottom: var(--border);
+    border-left: 3px solid var(--rule);
+    overflow-wrap: anywhere;
+  }
+  .issues .grave {
+    border-left-color: var(--series-2);
+  }
+  .issues strong {
+    font-size: var(--step-1);
+  }
+  .issues p {
+    margin: 0;
+  }
 }
