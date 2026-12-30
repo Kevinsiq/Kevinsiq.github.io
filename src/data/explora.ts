@@ -366,6 +366,53 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'maquina',
+    href: { es: '/lab/maquina-avisa/', en: '/en/lab/machine-warning/' },
+    kind: 'demo',
+    data: 'reales',
+    title: {
+      es: '¿La máquina avisa antes de fallar?',
+      en: 'Does the machine warn before it fails?',
+    },
+    text: {
+      es: 'Un compresor real y sus cuatro averías. Decide cuándo debe sonar la alarma.',
+      en: 'A real compressor and its four faults. Decide when the alarm should go off.',
+    },
+  },
+  {
+    id: 'raros',
+    href: { es: '/lab/pagos-raros/', en: '/en/lab/odd-payments/' },
+    kind: 'demo',
+    data: 'tuyos',
+    title: { es: '¿Qué pago es raro?', en: 'Which payment is odd?' },
+    text: {
+      es: 'Pega tus pagos y mira cuáles revisar primero: dobles, montos extraños o proveedores nuevos.',
+      en: 'Paste your payments and see which to check first: doubles, strange amounts or new suppliers.',
+    },
+  },
+  {
+    id: 'canales',
+    href: { es: '/lab/canales-de-venta/', en: '/en/lab/sales-channels/' },
+    kind: 'demo',
+    data: 'sinteticos',
+    title: { es: '¿Qué canal trae ventas de verdad?', en: 'Which channel really brings sales?' },
+    text: {
+      es: 'El reporte premia al canal equivocado. Compáralo con la verdad.',
+      en: 'The report rewards the wrong channel. Compare it with the truth.',
+    },
+  },
+  {
+    id: 'aprende',
+    href: { es: '/lab/como-aprende-un-modelo/', en: '/en/lab/how-a-model-learns/' },
+    kind: 'demo',
+    data: 'sinteticos',
+    title: { es: '¿Cómo aprende un modelo?', en: 'How does a model learn?' },
+    text: {
+      es: 'Entrena una red neuronal en tu navegador y mira cuándo empieza a memorizar.',
+      en: 'Train a neural network in your browser and see when it starts to memorise.',
+    },
+  },
+  {
     id: 'granja',
     href: { es: '/proyectos/erp-granja-avicola/', en: '/en/projects/poultry-farm-erp/' },
     kind: 'sistema',
@@ -417,7 +464,7 @@ const areaList: Door[] = [
       es: ['Quién está por irse', 'A quién conviene llamar', 'Cuánto vale retener a un cliente'],
       en: ['Who is about to leave', 'Who is worth calling', 'What keeping a customer is worth'],
     },
-    works: ['tipos', 'opiniones', 'clientes', 'diagnostico'],
+    works: ['tipos', 'canales', 'opiniones', 'clientes', 'diagnostico'],
   },
   {
     id: 'operaciones',
@@ -430,7 +477,7 @@ const areaList: Door[] = [
       es: ['Cuánto saldrá cada semana', 'Cuánto comprar', 'Qué tan confiable es el plan'],
       en: ['How much comes out each week', 'How much to buy', 'How reliable the plan is'],
     },
-    works: ['lote', 'control', 'databricks', 'granja'],
+    works: ['lote', 'maquina', 'control', 'databricks', 'granja'],
   },
   {
     id: 'finanzas',
@@ -443,7 +490,7 @@ const areaList: Door[] = [
       es: ['Quién podría no pagar', 'Qué límite conviene', 'Cuánto se puede perder'],
       en: ['Who might not pay', 'Which cutoff makes sense', 'How much could be lost'],
     },
-    works: ['caja', 'credito'],
+    works: ['caja', 'raros', 'credito'],
   },
   {
     id: 'analisis',
@@ -456,7 +503,7 @@ const areaList: Door[] = [
       es: ['Dónde hay más necesidad', 'Si una diferencia es real', 'Qué método corresponde'],
       en: ['Where need is greatest', 'Whether a difference is real', 'Which method fits'],
     },
-    works: ['impuesto', 'cursos', 'cuestionario', 'quito', 'pruebas', 'guia-tesis'],
+    works: ['impuesto', 'canales', 'cursos', 'cuestionario', 'quito', 'pruebas', 'guia-tesis'],
   },
   {
     id: 'machine-learning',
@@ -475,6 +522,7 @@ const areaList: Door[] = [
       'opiniones',
       'tipos',
       'vigilar',
+      'maquina',
       'futbol',
       'pronosticos',
       'clientes',
@@ -485,14 +533,14 @@ const areaList: Door[] = [
     id: 'deep-learning',
     title: { es: 'Deep learning', en: 'Deep learning' },
     lead: {
-      es: 'Redes neuronales que aprenden de imágenes, y las pruebas para no creerles a ciegas.',
-      en: 'Neural networks that learn from images, and the tests that keep you from trusting them blindly.',
+      es: 'Redes neuronales vistas por dentro, y las pruebas para no creerles a ciegas.',
+      en: 'Neural networks seen from the inside, and the tests that keep you from trusting them blindly.',
     },
     questions: {
       es: ['Qué hay en una foto', 'En qué se fijó el modelo', 'Cuándo no debe responder'],
       en: ['What is in a photo', 'What the model looked at', 'When it should not answer'],
     },
-    works: ['hojas'],
+    works: ['hojas', 'aprende'],
   },
   {
     id: 'etl',
@@ -550,6 +598,7 @@ const professionList: Door[] = [
     works: [
       'caja',
       'diagnostico',
+      'raros',
       'archivo',
       'opiniones',
       'tipos',
@@ -647,7 +696,7 @@ const professionList: Door[] = [
       es: ['Quién podría no pagar', 'Por qué se rechaza', 'Qué límite conviene'],
       en: ['Who might not pay', 'Why someone is rejected', 'Which cutoff makes sense'],
     },
-    works: ['credito', 'caja', 'clientes'],
+    works: ['credito', 'raros', 'caja', 'clientes'],
   },
   {
     id: 'sector-publico',
@@ -673,7 +722,7 @@ const professionList: Door[] = [
       es: ['Cómo se ordena por capas', 'Cómo se prueba un modelo', 'Qué falla en producción'],
       en: ['How layers are organized', 'How a model is tested', 'What fails in production'],
     },
-    works: ['vigilar', 'pipeline', 'databricks', 'archivo', 'nombres', 'pronosticos'],
+    works: ['vigilar', 'aprende', 'pipeline', 'databricks', 'archivo', 'nombres', 'pronosticos'],
   },
   {
     id: 'investigacion',

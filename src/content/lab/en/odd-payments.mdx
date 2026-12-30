@@ -1,0 +1,35 @@
+---
+title: Which payment is odd?
+summary: Paste your list of payments and see which ones to check first, and why. Nothing leaves your computer.
+translationKey: pagos-raros
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [finance, audit, anomalies]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Nobody can check every payment of a year. The usual way is to look at the largest, but **a $180 double payment is not among the large ones**.
+
+<PasteDemo lang="en" id="raras" />
+
+## What I found
+
+- **Comparing with what is usual finds more.** In 300 invented ledgers I planted 2,400 problems. These rules found 97%. Checking the same number of payments, but the largest, finds 34%.
+- **Double payments are the hardest.** It found 91%. The rest blend in with suppliers who are paid every few days.
+- **Odd is not the same as bad.** In a shop’s real sales I flagged quantities far from the usual: 1.6% of them were cancelled, against 1.0% of the rest. Most were large, correct orders.
+
+## How it is built
+
+These are four rules anyone can verify: the same amount repeated sooner than usual, an amount far from normal for that supplier, a weekend payment when payments then are rare, and a supplier that appears only once with a large amount. “Normal” is measured with the median, so the error itself does not shift it. The browser and Python give the same result.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/transacciones-raras).
+
+## Limits
+
+- I planted the test problems myself, made to fit these rules. On real ledgers it will find fewer.
+- With fewer than eight payments to a supplier there is no reliable “normal”, so it does not judge their amounts.
+- A well-made fraud looks normal. This orders the review; it does not replace an auditor.
+
+Test on real sales: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).

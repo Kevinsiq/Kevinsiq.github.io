@@ -8,11 +8,18 @@ maturity: demostrado
 tags: [ingeniería de datos, ETL, pipeline, medallion, calidad de datos]
 ---
 
+import FormDemo from '../../../components/FormDemo.astro';
 import PipelineDemo from '../../../components/PipelineDemo.astro';
 
 Una cafetería inventada junta las ventas de su local y de su web. Los archivos traen **seis problemas comunes**. Ninguno da error: solo cambian la cifra.
 
 <PipelineDemo lang="es" />
+
+## ¿Y si un paso falla?
+
+Limpiar bien no basta. Los archivos no llegan, la luz se va y las páginas cambian sin avisar. **Lo peligroso no es que el proceso se detenga, sino que siga.**
+
+<FormDemo lang="es" id="pasos" />
 
 ## Qué enseña
 
@@ -20,10 +27,13 @@ Una cafetería inventada junta las ventas de su local y de su web. Los archivos 
 - **Bronze guarda todo.** Si mañana cambia una regla, se vuelve a limpiar desde la copia original, sin pedir los archivos otra vez.
 - **Lo dudoso se aparta, no se borra.** Una venta sin cantidad no se puede adivinar: alguien tiene que revisarla.
 - **Cargar dos veces no debe contar dos veces.** Reenviar un archivo es normal; duplicar las ventas, no.
+- **Es mejor no publicar que publicar mal.** Un reporte que falta se nota y se pregunta. Uno equivocado se usa.
 
 ## Cómo está hecho
 
 El pipeline está escrito en Python con pandas. Al terminar pasa cinco controles; si uno falla, el reporte no se publica. Cuatro pruebas comprueban que recupera la cifra correcta, que recargar un archivo no cambia nada, que un producto nuevo va a revisión y que el proceso se detiene si se cuela una venta repetida.
+
+Los tres accidentes también están escritos y probados en Python (`fallas.py`).
 
 El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pipeline-ventas). Esta página aplica las mismas reglas en tu navegador.
 

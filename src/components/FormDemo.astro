@@ -105,6 +105,9 @@ const fields = demos[id].fields(lang);
     vigilar: () => import('../lib/monitor'),
     clientes: () => import('../lib/customers'),
     canasta: () => import('../lib/basket'),
+    maquina: () => import('../lib/machine'),
+    canales: () => import('../lib/channels'),
+    pasos: () => import('../lib/steps'),
   };
 
   for (const root of document.querySelectorAll<HTMLElement>('.formed')) {

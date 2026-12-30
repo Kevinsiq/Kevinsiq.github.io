@@ -1,0 +1,37 @@
+---
+title: Does the machine warn before it fails?
+summary: A real train compressor and its four faults. Decide when the alarm should go off and see how early it comes.
+translationKey: maquina-avisa
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [maintenance, time series, anomalies]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Everyone wants a model that predicts the next breakdown. A simpler question comes first: **does the machine give any sign before it breaks?**
+
+<FormDemo lang="en" id="maquina" />
+
+## What I found
+
+- **Three of the four faults came almost out of nowhere.** With a reasonable alarm (30%), only the last one warned early: 13 hours.
+- **You can always warn, but it is useless.** With the limit at 15%, the alarm comes early for all four faults. It also goes off on another 93 days, half of the time.
+- **Detecting fast is worth something too.** The third fault lasted over 52 hours and the alarm flags it within the first.
+- **A more complex model was no earlier.** With every signal and the same number of alarm days, its best was one hour before, and it missed the first fault.
+
+## How it is built
+
+I used 1.5 million readings from a metro compressor in service, from February to August 2020. The four reported faults are air leaks. That is why the signal is the share of time the compressor works: with a leak it never rests. I average it over three hours. The model I compared it with is an isolation forest that learned from February only.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/maquina-avisa).
+
+## Limits
+
+- These are four faults of a single machine, all of the same type. That is not enough to promise anything about others.
+- Days with other alarms may include leaks nobody reported. The data does not say.
+- Before the first fault, several sensors repeat almost the same value for hours. It may be a recording failure.
+- I chose the signal knowing the faults were leaks. On a new machine you would have to discover that.
+
+Data: Davari, N., Veloso, B., Ribeiro, R. and Gama, J. (2021), [MetroPT-3 Dataset](https://doi.org/10.24432/C5VW3R), UCI Machine Learning Repository (CC BY 4.0).

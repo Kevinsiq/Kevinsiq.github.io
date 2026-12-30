@@ -1,0 +1,37 @@
+---
+title: ¿La máquina avisa antes de fallar?
+summary: El compresor real de un tren y sus cuatro averías. Decide cuándo debe sonar la alarma y mira cuánto se adelanta.
+translationKey: maquina-avisa
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [mantenimiento, series de tiempo, anomalías]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Todos quieren un modelo que prediga la próxima avería. Antes hay que hacer una pregunta más simple: **¿la máquina da alguna señal antes de romperse?**
+
+<FormDemo lang="es" id="maquina" />
+
+## Qué encontré
+
+- **Tres de las cuatro averías llegaron casi de golpe.** Con una alarma razonable (30 %), solo la última avisó antes: 13 horas.
+- **Se puede avisar siempre, pero no sirve.** Con el límite en 15 %, la alarma se adelanta en las cuatro averías. También suena otros 93 días, la mitad del tiempo.
+- **Detectar rápido también vale.** La tercera avería duró más de 52 horas y la alarma la marca en la primera.
+- **Un modelo más complejo no se adelantó más.** Con todas las señales y los mismos días de alarma, lo mejor que logró fue una hora antes, y no vio la primera avería.
+
+## Cómo está hecho
+
+Usé 1,5 millones de lecturas de un compresor de metro en servicio, de febrero a agosto de 2020. Las cuatro averías reportadas son fugas de aire. Por eso la señal es qué parte del tiempo trabaja el compresor: con una fuga no descansa. La promedio cada tres horas. El modelo con el que la comparé es un bosque de aislamiento (*isolation forest*) que aprendió solo con febrero.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/maquina-avisa).
+
+## Límites
+
+- Son cuatro averías de una sola máquina, todas del mismo tipo. No alcanza para prometer nada sobre otras.
+- Los días con otras alarmas pueden incluir fugas que nadie reportó. Los datos no lo dicen.
+- Antes de la primera avería, varios sensores repiten casi el mismo valor durante horas. Puede ser una falla de registro.
+- Elegí la señal sabiendo que las averías eran fugas. En una máquina nueva habría que descubrirlo.
+
+Datos: Davari, N., Veloso, B., Ribeiro, R. y Gama, J. (2021), [MetroPT-3 Dataset](https://doi.org/10.24432/C5VW3R), UCI Machine Learning Repository (CC BY 4.0).

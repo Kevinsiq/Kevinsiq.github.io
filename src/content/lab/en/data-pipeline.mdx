@@ -8,11 +8,18 @@ maturity: demostrado
 tags: [data engineering, ETL, pipeline, medallion, data quality]
 ---
 
+import FormDemo from '../../../components/FormDemo.astro';
 import PipelineDemo from '../../../components/PipelineDemo.astro';
 
 An invented coffee shop combines sales from its store and its website. The files carry **six common problems**. None of them raises an error: they only change the number.
 
 <PipelineDemo lang="en" />
+
+## What if a step fails?
+
+Cleaning well is not enough. Files do not arrive, the power goes out and websites change without notice. **The danger is not that the process stops, but that it carries on.**
+
+<FormDemo lang="en" id="pasos" />
 
 ## What it teaches
 
@@ -20,10 +27,13 @@ An invented coffee shop combines sales from its store and its website. The files
 - **Bronze keeps everything.** If a rule changes tomorrow, you clean again from the original copy without asking for the files again.
 - **Doubtful rows are set aside, not deleted.** A sale with no quantity cannot be guessed: someone has to check it.
 - **Loading twice must not count twice.** Resending a file is normal; doubling the sales is not.
+- **Better not to publish than to publish wrong.** A missing report gets noticed and asked about. A wrong one gets used.
 
 ## How it is built
 
 The pipeline is written in Python with pandas. It ends with five checks; if one fails, the report is not published. Four tests confirm that it recovers the correct figure, that reloading a file changes nothing, that a new product goes to review and that the process stops if a repeated sale slips in.
+
+The three accidents are also written and tested in Python (`fallas.py`).
 
 The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pipeline-ventas). This page applies the same rules in your browser.
 

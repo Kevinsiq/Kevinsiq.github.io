@@ -92,6 +92,7 @@ const ui = {
     cuestionario: () => import('../lib/scale').then((m) => m.scaleView),
     cursos: () => import('../lib/courses').then((m) => m.coursesView),
     opiniones: () => import('../lib/opinions').then((m) => m.opinionView),
+    raras: () => import('../lib/odd').then((m) => m.oddView),
   };
 
   for (const root of document.querySelectorAll<HTMLElement>('.paste')) {

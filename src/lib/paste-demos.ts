@@ -2,23 +2,26 @@
 import { coursesSample, coursesView } from './courses';
 import { examSample, examView } from './exam';
 import { opinionSample, opinionView } from './opinions';
+import { oddSample, oddView } from './odd';
 import type { Choices, View } from './paste';
 import { scaleSample, scaleView } from './scale';
 import type { Lang } from '../i18n/ui';
 
-export type PasteId = 'examen' | 'cuestionario' | 'cursos' | 'opiniones';
+export type PasteId = 'examen' | 'cuestionario' | 'cursos' | 'opiniones' | 'raras';
 
 export const samples: Record<PasteId, (lang: Lang) => string> = {
   examen: examSample,
   cuestionario: scaleSample,
   cursos: coursesSample,
   opiniones: opinionSample,
+  raras: oddSample,
 };
 export const views: Record<PasteId, (lang: Lang, text: string, c: Choices) => string | View> = {
   examen: examView,
   cuestionario: scaleView,
   cursos: coursesView,
   opiniones: opinionView,
+  raras: oddView,
 };
 
 export const texts: Record<
@@ -44,6 +47,10 @@ export const texts: Record<
       title: 'Pega los comentarios de tus clientes',
       list: 'Uno por línea, en español. El modelo aprendió con opiniones de ropa y calzado.',
     },
+    raras: {
+      title: 'Pega tu lista de pagos',
+      list: 'Una fila por pago: fecha, proveedor y monto, copiados de Excel o separados por punto y coma.',
+    },
   },
   en: {
     examen: {
@@ -63,6 +70,10 @@ export const texts: Record<
     opiniones: {
       title: 'Paste your customers’ comments',
       list: 'One per line, in Spanish. The model learned from clothing and footwear reviews.',
+    },
+    raras: {
+      title: 'Paste your list of payments',
+      list: 'One row per payment: date (day/month/year), supplier and amount, copied from Excel or separated by semicolons.',
     },
   },
 };
