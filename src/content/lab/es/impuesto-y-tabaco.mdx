@@ -1,0 +1,37 @@
+---
+title: ¿Funcionó el impuesto?
+summary: California subió el impuesto al tabaco en 1988. Tres métodos responden cuánto bajó el consumo, y solo uno compara bien.
+translationKey: impuesto-y-tabaco
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [inferencia causal, política pública, control sintético, salud]
+---
+
+import PolicyDemo from '../../../components/PolicyDemo.astro';
+
+En noviembre de 1988, California aprobó un impuesto de 25 centavos por cajetilla. El consumo bajó. Pero **ya venía bajando**: ¿cuánto se debe al impuesto?
+
+La misma pregunta aparece con una campaña, una capacitación o un cambio de precio.
+
+<PolicyDemo lang="es" />
+
+## Qué encontré
+
+- **El método cambia la respuesta casi tres veces.** Comparar antes y después dice 55,9 cajetillas. Comparar con una buena referencia dice 19,5.
+- **El efecto existe, con una duda razonable.** Entre 39 estados, California tiene el tercer cambio más brusco. Eso da una p de 0,08: es una señal, no una certeza.
+- **No depende de un solo estado.** Al quitar cada uno de los que forman la mezcla, el efecto va de −20,5 a −17,9.
+
+## Cómo está hecho
+
+El método se llama control sintético. Busca la mezcla de estados que mejor copia a California entre 1970 y 1988, y mira cuánto se separan después. Repetí el caso clásico de Abadie, Diamond y Hainmueller (2010), [descrito en su artículo](https://doi.org/10.1198/jasa.2009.ap08746), con los datos públicos del CDC y una versión más simple: solo uso las ventas de cada año. Excluí los mismos estados que ellos, porque tuvieron su propio programa o subieron mucho el impuesto.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/causa-efecto).
+
+## Límites
+
+- Mide cajetillas **vendidas**, no fumadas. Parte de la caída pudo ser gente que compró en otro estado.
+- El impuesto llegó con una campaña contra el tabaco. El efecto es de todo el paquete, no solo del precio.
+- Si algo más cambió solo en California en esos años, el método no puede separarlo.
+
+Datos: *The Tax Burden on Tobacco, 1970-2019*, Orzechowski y Walker, publicados por el [CDC](https://data.cdc.gov/d/7nwe-3aj9) (licencia ODC-BY).

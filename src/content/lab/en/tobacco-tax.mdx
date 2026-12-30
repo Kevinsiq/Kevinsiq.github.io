@@ -1,0 +1,37 @@
+---
+title: Did the tax work?
+summary: California raised its tobacco tax in 1988. Three methods say how much consumption fell, and only one compares properly.
+translationKey: impuesto-y-tabaco
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [causal inference, public policy, synthetic control, health]
+---
+
+import PolicyDemo from '../../../components/PolicyDemo.astro';
+
+In November 1988, California approved a 25-cent tax per cigarette pack. Consumption fell. But **it was already falling**: how much is due to the tax?
+
+The same question comes up with a campaign, a training programme or a price change.
+
+<PolicyDemo lang="en" />
+
+## What I found
+
+- **The method changes the answer almost threefold.** Before and after says 55.9 packs. A good comparison says 19.5.
+- **The effect is there, with reasonable doubt.** Among 39 states, California has the third sharpest change. That gives a p-value of 0.08: a signal, not a certainty.
+- **No single state drives it.** Removing each state in the blend moves the effect between −20.5 and −17.9.
+
+## How it is built
+
+The method is called synthetic control. It finds the blend of states that best copies California between 1970 and 1988, then looks at how far they split. I repeated the classic case by Abadie, Diamond and Hainmueller (2010), [described in their paper](https://doi.org/10.1198/jasa.2009.ap08746), with public CDC data and a simpler version: it only uses yearly sales. I excluded the same states they did, because they had their own programme or raised the tax sharply.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/causa-efecto).
+
+## Limits
+
+- It measures packs **sold**, not smoked. Part of the drop may be people buying in another state.
+- The tax came with an anti-smoking campaign. The effect belongs to the whole package, not only the price.
+- If something else changed only in California in those years, the method cannot separate it.
+
+Data: *The Tax Burden on Tobacco, 1970-2019*, Orzechowski and Walker, published by the [CDC](https://data.cdc.gov/d/7nwe-3aj9) (ODC-BY licence).
