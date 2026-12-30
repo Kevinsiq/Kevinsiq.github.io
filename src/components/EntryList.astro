@@ -5,6 +5,7 @@
  */
 import Maturity from './Maturity.astro';
 import ProjectLinks from './ProjectLinks.astro';
+import ProjectThumb from './ProjectThumb.astro';
 import type { ProjectLink } from '../lib/project-links';
 import type { Lang } from '../i18n/ui';
 import type { Maturity as MaturityLevel } from '../lib/taxonomy';
@@ -21,6 +22,8 @@ export interface Row {
   /** Rol en el proyecto, visible en el listado. */
   role?: string | undefined;
   links?: ProjectLink[] | undefined;
+  /** `translationKey` del proyecto: muestra su miniatura y pasa el año a los metadatos. */
+  thumb?: string | undefined;
 }
 
 interface Props {
@@ -37,10 +40,14 @@ const { rows, lang, emptyText } = Astro.props;
 ) : (
   <ol class="entries" role="list">
     {rows.map((r) => (
-      <li class:list={{ example: r.example }}>
-        <span class="when small muted num">
-          {r.datetime ? <time datetime={r.datetime}>{r.when}</time> : (r.when ?? '')}
-        </span>
+      <li class:list={{ example: r.example, visual: r.thumb }}>
+        {r.thumb ? (
+          <ProjectThumb name={r.thumb} />
+        ) : (
+          <span class="when small muted num">
+            {r.datetime ? <time datetime={r.datetime}>{r.when}</time> : (r.when ?? '')}
+          </span>
+        )}
         <span class="what">
           <a href={r.href}>{r.title}</a>
           {r.summary && <span class="summary">{r.summary}</span>}
@@ -49,7 +56,11 @@ const { rows, lang, emptyText } = Astro.props;
               <span class="muted">{lang === 'es' ? 'Rol:' : 'Role:'}</span> {r.role}
             </span>
           )}
-          {r.meta && <span class="small muted">{r.meta}</span>}
+          {r.meta && (
+            <span class="small muted">
+              {[r.thumb && r.when, r.meta].filter(Boolean).join(' · ')}
+            </span>
+          )}
           {r.links && r.links.length > 0 && <ProjectLinks links={r.links} variant="inline" />}
         </span>
         {r.maturity && (
@@ -76,6 +87,10 @@ const { rows, lang, emptyText } = Astro.props;
     padding-block: var(--space-6);
     border-bottom: var(--border);
     transition: border-color 0.2s ease;
+  }
+  li.visual {
+    grid-template-columns: 13rem 1fr auto;
+    align-items: start;
   }
   /* Líneas solo entre filas: ni arriba ni al final. */
   li:first-child {
@@ -116,10 +131,15 @@ const { rows, lang, emptyText } = Astro.props;
     border-top: var(--border);
   }
   @media (max-width: 40rem) {
-    li {
+    li,
+    li.visual {
       grid-template-columns: 1fr;
     }
-    .mat {
+    li.visual > :global(.thumb) {
+      max-width: 13rem;
+      margin-bottom: var(--space-2);
+    }
+    li:not(.visual) .mat {
       order: -1;
     }
   }

@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import banner from '../assets/kevin-banner.png';
 import EntryList, { type Row } from '../components/EntryList.astro';
 import HomeFocus from '../components/HomeFocus.astro';
+import HomeForecast from '../components/HomeForecast.astro';
 import HomeServices from '../components/HomeServices.astro';
 import HomeTools from '../components/HomeTools.astro';
 import { summary } from '../data/cv';
@@ -67,6 +68,7 @@ const projectRows: Row[] = projects.map((p) => ({
   when: p.data.year ? String(p.data.year) : '—',
   summary: p.data.summary,
   meta: domainInfo[p.data.domain][lang].label,
+  thumb: p.data.translationKey,
   maturity: p.data.maturity,
   example: p.data.example,
 }));
@@ -132,6 +134,8 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   </section>
 
   <HomeFocus lang={lang} />
+
+  <HomeForecast lang={lang} />
 
   {projectRows.length > 0 && (
     <section class="block" aria-labelledby="featured-title">
