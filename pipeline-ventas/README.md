@@ -9,6 +9,7 @@ pip install pandas
 python generar.py    # crea datos/
 python pipeline.py   # bronze, silver y gold, con sus controles
 python probar.py     # cuatro pruebas
+python fallas.py     # tres accidentes, con y sin protección
 ```
 
 - **Bronze** copia cada archivo tal como llegó, con el archivo y la fila de origen.
