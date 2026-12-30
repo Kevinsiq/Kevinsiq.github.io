@@ -55,7 +55,7 @@ const items = skills
     position: relative;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
-    padding: var(--section) calc(50vw - 50%);
+    padding: var(--section) calc(50vw - 50%) var(--space-6);
     overflow: hidden;
     /* La superficie aparece y desaparece poco a poco. */
     background: linear-gradient(
@@ -68,6 +68,7 @@ const items = skills
   }
   .wall {
     perspective: 1100px;
+    padding-inline: 3% 10%; /* la perspectiva ensancha las filas de abajo */
   }
   .plane {
     list-style: none;

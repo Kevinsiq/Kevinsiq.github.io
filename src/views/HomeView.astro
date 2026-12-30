@@ -335,6 +335,10 @@ const about = sections.find((s) => s.key === 'nav.about')!;
   .block {
     margin-top: var(--section);
   }
+  /* El desvanecido de Servicios ya separa: no hace falta más espacio. */
+  .showcase + .block {
+    margin-top: 0;
+  }
   .block h2 {
     margin-top: 0;
     font-size: var(--step-3);
