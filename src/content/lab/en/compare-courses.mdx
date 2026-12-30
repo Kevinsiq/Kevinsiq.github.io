@@ -1,0 +1,33 @@
+---
+title: Did the new way of teaching work?
+summary: Compare two courses without falling for the trap that one was already better from the start.
+translationKey: comparar-cursos
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [education, group comparison, ANCOVA, thesis]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+One course uses the new method and ends with a better average. Did it work, or was that course already better? The answer depends on **what you compare** and on **how the courses were formed**.
+
+<PasteDemo id="cursos" lang="en" />
+
+## What I found
+
+- **The final mark alone is misleading.** In the sample, the new course ends 1 point higher. But it started 0.9 points higher, and in a fair comparison nothing can be claimed. That is correct: I invented the data with no effect at all.
+- **It happens often.** If one course was already better, the final mark “sees” a false effect 77% of the time.
+- **No single way always works.** Comparing gains works when the courses already existed, but fails half of the time when the method went to those with the lowest marks: they rise a little even if nothing is done, because part of their low mark was bad luck.
+
+## How it is built
+
+I compare in three ways: the final mark and the gain with Welch’s t, and the final mark at equal starting marks with ANCOVA. The table comes from simulating 4,000 pairs of courses per row in which the method does nothing.
+
+The calculations run in your browser and match the [open Python code](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/comparar-cursos).
+
+## Limits
+
+- **With one course per method, you cannot separate the method from the teacher**, the timetable or the classroom. No formula fixes that. It is best to have several courses per method, assigned at random.
+- The simulation assumes both courses would improve equally without the method. If one was already improving faster, the gain misleads too.
+- The adjustment assumes the starting mark weighs the same in both courses.

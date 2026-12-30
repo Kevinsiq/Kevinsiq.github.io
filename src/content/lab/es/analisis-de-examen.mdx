@@ -1,0 +1,37 @@
+---
+title: ¿Mi examen está bien hecho?
+summary: Pega las respuestas de tu curso y mira qué preguntas confunden, cuáles sobran y dónde puede estar mal la clave.
+translationKey: analisis-de-examen
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [educación, evaluación, psicometría, exámenes]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Cuando casi todos fallan una pregunta, solemos culpar al estudiante. A veces el problema es la pregunta. Hay una forma sencilla de saberlo: **mirar quiénes la aciertan**.
+
+<PasteDemo id="examen" lang="es" />
+
+## Qué encontré
+
+En este examen inventado puse tres problemas a propósito, y los tres salen:
+
+- **La pregunta 4 tiene mal la clave.** Los mejores estudiantes marcaron otra opción. Corregirla cambia la nota de casi todos.
+- **La 7 es demasiado fácil.** La acierta el 98 %. Puede servir para dar confianza, pero no para distinguir.
+- **La 10 no separa.** La aciertan un poco más quienes menos saben.
+
+También hay algo que casi nunca se dice: **cada nota tiene un margen**. En este examen de 12 preguntas es de ±2,8 puntos. Dos notas cercanas pueden ser, en realidad, la misma.
+
+## Cómo está hecho
+
+Para cada pregunta calculo qué parte del curso acierta y cómo se relaciona acertarla con la nota en el resto del examen. La fiabilidad es KR-20. El margen es 1,96 veces el error estándar de medida.
+
+Los cálculos corren en tu navegador y dan lo mismo que el [código abierto en Python](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/analisis-examen).
+
+## Límites
+
+- Con menos de 30 estudiantes, los números cambian mucho de un curso a otro. Tómalos como una pista.
+- Una pregunta que separa poco puede ser importante. Decide quien conoce la materia.
+- Mide cómo funciona la pregunta, no si el tema valía la pena.

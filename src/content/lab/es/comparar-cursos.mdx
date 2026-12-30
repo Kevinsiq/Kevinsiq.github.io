@@ -1,0 +1,33 @@
+---
+title: ¿Funcionó la nueva forma de enseñar?
+summary: Compara dos cursos sin caer en la trampa de que uno ya era mejor desde el inicio.
+translationKey: comparar-cursos
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [educación, comparación de grupos, ANCOVA, tesis]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Un curso usa el método nuevo y termina con mejor promedio. ¿Funcionó, o ese curso ya era mejor? La respuesta depende de **con qué comparas** y de **cómo se formaron los cursos**.
+
+<PasteDemo id="cursos" lang="es" />
+
+## Qué encontré
+
+- **La nota final sola engaña.** En el ejemplo, el curso nuevo termina 1 punto arriba. Pero empezó 0,9 puntos arriba, y en una comparación justa no se puede afirmar nada. Es lo correcto: inventé los datos sin ningún efecto.
+- **Pasa muy seguido.** Si un curso ya era mejor, la nota final «ve» un efecto falso el 77 % de las veces.
+- **No hay una forma que sirva siempre.** Comparar el avance funciona si los cursos ya existían, pero falla la mitad de las veces si el método se dio a los de nota más baja: ellos suben un poco aunque no se haga nada, porque parte de su mala nota fue mala suerte.
+
+## Cómo está hecho
+
+Comparo de tres formas: la nota final y el avance con la t de Welch, y la nota final a igual nota inicial con ANCOVA. La tabla sale de simular 4.000 pares de cursos por fila en los que el método no hace nada.
+
+Los cálculos corren en tu navegador y dan lo mismo que el [código abierto en Python](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/comparar-cursos).
+
+## Límites
+
+- **Con un solo curso por método, no se puede separar el método del profesor**, el horario o el ambiente del aula. Ninguna fórmula lo arregla. Lo mejor es tener varios cursos por método y asignarlos al azar.
+- La simulación supone que, sin el método, los dos cursos avanzarían igual. Si uno ya venía mejorando más rápido, el avance también engaña.
+- El ajuste supone que la nota inicial pesa igual en los dos cursos.

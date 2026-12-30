@@ -1,0 +1,38 @@
+---
+title: Does my questionnaire measure what I think?
+summary: Paste your survey answers and see whether the questions go together, which one is spare and how many themes you really measure.
+translationKey: analisis-de-cuestionario
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [psychology, psychometrics, thesis, surveys, Cronbach’s alpha]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Many survey-based theses report a **Cronbach’s alpha** and move on. An acceptable alpha does not prove the questionnaire measures a single thing.
+
+<PasteDemo id="cuestionario" lang="en" />
+
+## Try this in order
+
+1. **Reverse question 3.** It is worded the opposite way to the rest, a very common slip. Alpha rises from 0.58 to 0.73.
+2. **Remove question 6.** It goes with no other. Alpha rises to 0.77.
+3. **Look at the themes.** Although 0.77 sounds fine, the questionnaire measures **two themes**. On their own, they reach 0.83 and 0.81.
+
+Adding both themes into one score would mix different things, and alpha would not have warned you.
+
+## How it is built
+
+- **Alpha**, with its confidence interval (Feldt’s method).
+- **Omega**, which does not require every question to weigh the same.
+- **Number of themes**, with parallel analysis: it counts those that weigh more than chance would give.
+- **Question grouping**, with principal components and varimax rotation.
+
+The calculations run in your browser and match the [open Python code](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/analisis-cuestionario). The sample data is invented.
+
+## Limits
+
+- It is for exploring. Validating a questionnaire also needs a confirmatory factor analysis, expert judges and a large enough sample.
+- It treats 1-to-5 answers as numbers. With few options or very lopsided answers, polychoric correlations are better.
+- Do not remove a question only because alpha rises. Read it first.

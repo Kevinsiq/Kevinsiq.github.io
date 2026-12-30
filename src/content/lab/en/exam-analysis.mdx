@@ -1,0 +1,37 @@
+---
+title: Is my exam well made?
+summary: Paste your class’s answers and see which questions confuse, which add nothing and where the key may be wrong.
+translationKey: analisis-de-examen
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [education, assessment, psychometrics, exams]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+When almost everyone fails a question, we tend to blame the student. Sometimes the question is the problem. There is a simple way to find out: **look at who gets it right**.
+
+<PasteDemo id="examen" lang="en" />
+
+## What I found
+
+I planted three problems in this invented exam, and all three show up:
+
+- **Question 4 has the wrong key.** The best students chose another option. Fixing it changes almost everyone’s mark.
+- **Question 7 is too easy.** 98% get it right. It may build confidence, but it does not tell students apart.
+- **Question 10 does not discriminate.** Those who know less do slightly better on it.
+
+There is also something rarely said: **every mark has a margin**. In this 12-question exam it is ±2.8 points. Two close marks may really be the same.
+
+## How it is built
+
+For each question I calculate what share of the class gets it right and how that relates to the mark on the rest of the exam. Reliability is KR-20. The margin is 1.96 times the standard error of measurement.
+
+The calculations run in your browser and match the [open Python code](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/analisis-examen).
+
+## Limits
+
+- With fewer than 30 students, the numbers change a lot from one class to another. Treat them as a hint.
+- A question that discriminates little may still matter. Whoever knows the subject decides.
+- It measures how the question works, not whether the topic was worth it.
