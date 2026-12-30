@@ -616,4 +616,10 @@
   .issues p {
     margin: 0;
   }
+  .issues.plain li {
+    grid-template-columns: 1fr;
+  }
+  .steps li {
+    grid-template-columns: 7rem 1fr;
+  }
 }
