@@ -1,0 +1,39 @@
+---
+title: ¿Qué tiene esta hoja?
+summary: Una red neuronal mira una hoja de fréjol y reconoce dos enfermedades. También muestra dónde miró y cuándo no debes creerle.
+translationKey: hojas-de-frejol
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [deep learning, visión por computadora, agronomía, fréjol, redes neuronales]
+---
+
+import LeafDemo from '../../../components/LeafDemo.astro';
+
+La **mancha angular** y la **roya** son dos enfermedades del fréjol que dejan manchas en las hojas. Una red neuronal puede aprender a distinguirlas con fotos de teléfono. Lo difícil es comprobar que aprendió a mirar la hoja, y no otra cosa.
+
+<LeafDemo lang="es" />
+
+## Qué encontré
+
+- **Acierta 96 % en fotos que nunca vio.** Un modelo que solo cuenta colores llega a 79 %. En esta prueba no dejó pasar ninguna hoja enferma como sana; su error más común es confundir las dos enfermedades.
+- **También mira el fondo.** Viendo solo el borde de la foto acierta 57 %, cuando el azar daría 33 %. En estas fotos, muchas hojas sanas se sostienen con la mano, y eso es una pista que no tiene que ver con la enfermedad.
+- **Eso baja su valor en otro campo.** Si pongo la misma hoja con el borde de otra foto, los aciertos caen a 90 %. En una finca distinta espero menos de 96 %.
+
+## Cómo está hecho
+
+Partí de MobileNetV3, una red pequeña que ya sabe ver formas y texturas, y la ajusté con 1.034 fotos. Otras 133 sirvieron para tomar decisiones y 128 para la prueba final. Comprobé que no hubiera fotos repetidas entre esos grupos.
+
+La red corre en tu navegador, sin enviar la foto a ningún lado. Las capas se calculan con código propio, sin librerías, y con pesos de 8 bits: pesa 1 MB y da la misma respuesta que PyTorch en las 128 fotos de prueba. El mapa de calor sale de la propia red: marca las zonas que más empujaron su respuesta.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/hojas-frejol).
+
+## Límites
+
+- Solo conoce fréjol, y solo tres respuestas: sana, mancha angular y roya. Otra enfermedad, plaga o falta de nutrientes la va a confundir.
+- Si algo no se parece a esas hojas, prefiere no responder. Lo probé con apenas 9 imágenes que no eran hojas; no lo probé con hojas de otras plantas.
+- Las fotos son de Uganda. No está probado en Ecuador.
+- La prueba usa los mismos campos que el entrenamiento, así que el 96 % es optimista.
+- **No es un diagnóstico.** Antes de aplicar un producto, consulta a un agrónomo.
+
+Datos: [ibean](https://github.com/AI-Lab-Makerere/ibean), Makerere AI Lab y NaCRRI (licencia MIT). Las hojas las clasificaron expertos en el campo.

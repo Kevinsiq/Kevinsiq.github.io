@@ -1,0 +1,39 @@
+---
+title: What is wrong with this leaf?
+summary: A neural network looks at a bean leaf and recognises two diseases. It also shows where it looked and when you should not trust it.
+translationKey: hojas-de-frejol
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [deep learning, computer vision, agronomy, beans, neural networks]
+---
+
+import LeafDemo from '../../../components/LeafDemo.astro';
+
+**Angular leaf spot** and **bean rust** are two bean diseases that leave spots on the leaves. A neural network can learn to tell them apart from phone photos. The hard part is checking that it learned to look at the leaf, and not at something else.
+
+<LeafDemo lang="en" />
+
+## What I found
+
+- **It gets 96% right on photos it never saw.** A model that only counts colours reaches 79%. In this test it passed no diseased leaf as healthy; its most common mistake is confusing the two diseases.
+- **It also looks at the background.** Seeing only the edge of the photo it gets 57%, when chance would give 33%. In these photos many healthy leaves are held by hand, a clue that has nothing to do with the disease.
+- **That lowers its value in another field.** If I place the same leaf within the edge of another photo, accuracy drops to 90%. On a different farm I expect less than 96%.
+
+## How it is built
+
+I started from MobileNetV3, a small network that already sees shapes and textures, and tuned it on 1,034 photos. Another 133 were used to make decisions and 128 for the final test. I checked that no photo was repeated across those groups.
+
+The network runs in your browser and sends the photo nowhere. The layers run on purpose-built code, without libraries, and with 8-bit weights: it takes 1 MB and gives the same answer as PyTorch on all 128 test photos. The heat map comes from the network itself: it marks the areas that pushed its answer the most.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/hojas-frejol).
+
+## Limits
+
+- It only knows beans, and only three answers: healthy, angular leaf spot and rust. Another disease, pest or nutrient deficiency will confuse it.
+- If something does not look like those leaves, it would rather not answer. I tested that with only 9 images that were not leaves; I did not test leaves from other plants.
+- The photos are from Uganda. It is not tested in Ecuador.
+- The test uses the same fields as the training, so the 96% is optimistic.
+- **It is not a diagnosis.** Before applying any product, ask an agronomist.
+
+Data: [ibean](https://github.com/AI-Lab-Makerere/ibean), Makerere AI Lab and NaCRRI (MIT licence). Experts labelled the leaves in the field.
