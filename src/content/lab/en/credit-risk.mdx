@@ -1,0 +1,39 @@
+---
+title: Would you give them credit?
+summary: Describe a client, see their risk of missing a payment and why, and decide how much risk is worth taking.
+translationKey: riesgo-de-credito
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, finance, credit risk, explainability, fairness]
+---
+
+import CreditDemo from '../../../components/CreditDemo.astro';
+
+A bank does not only need to know who might not pay. It needs to **explain why** and check that it is not wrong more often about some people than others. This model learned from real, anonymous credit card clients.
+
+<CreditDemo lang="en" />
+
+## What I found
+
+- **A simple model is almost enough.** With five habits it reaches an AUC of 0.762. A complex one, with all the payment information, reaches 0.778. It is better, but it cannot be explained on one page.
+- **With the cost at 5, both beat the usual rule.** Approving only those who were never late earns less than using the model.
+- **Removing age does not guarantee equal treatment.** The model never sees it and still rejects more young people who do pay, because their other habits resemble those of people who do not. It always has to be measured.
+
+## How it is built
+
+It is a logistic regression on five grouped habits, known as a scorecard. It learned from 60% of the clients and was tested on the rest: 11,986 people it had never seen. Margins of error come from redrawing those clients 300 times.
+
+The approval cutoff comes from the cost: if losing one client costs what you earn from five, it pays to approve when the risk is below 1 in 6.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/riesgo-credito).
+
+## Limits
+
+- These are clients in Taiwan in 2005. **It cannot be used to decide loans elsewhere**: it would have to be trained on local data.
+- They were already the bank’s clients. Nobody knows what would have happened with those rejected earlier.
+- The data covers a single moment, so I could not test whether the model holds up over time.
+- The reasons say what the model looked at, not what causes someone to stop paying.
+- The cost of losing a client is an assumption that you control.
+
+Data: *Default of Credit Card Clients*, UCI (Yeh, 2009, CC BY 4.0). [Source](https://doi.org/10.24432/C55S3H).

@@ -1,0 +1,37 @@
+{
+  "clientes": 29965,
+  "prueba": 11986,
+  "no_pagan": 0.2213,
+  "tarjeta": {
+    "auc": 0.762,
+    "ic": [
+      0.752,
+      0.773
+    ],
+    "brier": 0.1389,
+    "ganancia": 2457,
+    "aprueba": 0.629,
+    "no_pagan_aprobados": 0.112
+  },
+  "complejo": {
+    "auc": 0.778,
+    "ic": [
+      0.768,
+      0.789
+    ],
+    "brier": 0.1356,
+    "ganancia": 2629
+  },
+  "diferencia_auc": [
+    0.011,
+    0.022
+  ],
+  "regla_simple": {
+    "ganancia": 2206,
+    "aprueba": 0.664,
+    "no_pagan_aprobados": 0.12
+  },
+  "aprobar_a_todos": {
+    "ganancia": -3926
+  }
+}

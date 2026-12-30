@@ -55,6 +55,17 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'credito',
+    href: { es: '/lab/riesgo-de-credito/', en: '/en/lab/credit-risk/' },
+    kind: 'demo',
+    data: 'reales',
+    title: { es: '¿Le darías crédito?', en: 'Would you give them credit?' },
+    text: {
+      es: 'Describe a un cliente, mira su riesgo y por qué, y comprueba si el modelo trata igual a todos.',
+      en: 'Describe a client, see the risk and why, and check whether the model treats everyone alike.',
+    },
+  },
+  {
     id: 'ventas-kpi',
     href: { es: '/lab/tablero-ventas-kpi/', en: '/en/lab/sales-kpi-dashboard/' },
     kind: 'demo',

@@ -1,0 +1,39 @@
+---
+title: ¿Le darías crédito?
+summary: Describe a un cliente, mira su riesgo de no pagar y por qué, y decide cuánto riesgo conviene aceptar.
+translationKey: riesgo-de-credito
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, finanzas, riesgo de crédito, explicabilidad, equidad]
+---
+
+import CreditDemo from '../../../components/CreditDemo.astro';
+
+Un banco no solo necesita saber quién podría no pagar. Necesita **explicar por qué** y comprobar que no se equivoca más con unos que con otros. Este modelo aprendió de clientes reales y anónimos de tarjeta de crédito.
+
+<CreditDemo lang="es" />
+
+## Qué encontré
+
+- **Un modelo simple casi alcanza.** Con cinco hábitos llega a un AUC de 0,762. Uno complejo, con toda la información de pagos, llega a 0,778. Es mejor, pero no se puede explicar en una hoja.
+- **Con el costo en 5, ambos ganan a la regla de siempre.** Aprobar solo a quien nunca se atrasó deja menos ganancia que usar el modelo.
+- **Quitar la edad no garantiza un trato igual.** El modelo no la ve y aun así rechaza a más jóvenes que sí pagan, porque sus otros hábitos se parecen a los de quien no paga. Hay que medirlo siempre.
+
+## Cómo está hecho
+
+Es una regresión logística con cinco hábitos agrupados, conocida como tarjeta de puntaje. Aprendió con el 60 % de los clientes y se probó con el resto: 11.986 personas que no había visto. Los márgenes de error se calcularon volviendo a sortear a esos clientes 300 veces.
+
+El límite para aprobar sale del costo: si perder a uno cuesta lo que ganas con cinco, conviene aprobar cuando el riesgo es menor que 1 de cada 6.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/riesgo-credito).
+
+## Límites
+
+- Son clientes de Taiwán en 2005. **No sirve para decidir créditos en Ecuador**: habría que entrenarlo con datos locales.
+- Ya eran clientes del banco. No se sabe qué habría pasado con quienes fueron rechazados antes.
+- Los datos son de un solo momento, así que no se pudo probar si el modelo aguanta el paso del tiempo.
+- Las razones dicen qué miró el modelo, no qué causa que alguien deje de pagar.
+- El costo de perder a un cliente es un supuesto que tú mueves.
+
+Datos: *Default of Credit Card Clients*, UCI (Yeh, 2009, licencia CC BY 4.0). [Fuente](https://doi.org/10.24432/C55S3H).
