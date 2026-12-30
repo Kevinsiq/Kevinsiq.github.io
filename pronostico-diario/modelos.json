@@ -1,0 +1,92 @@
+{
+  "elegir": {
+    "periodo": ["2023-08-25", "2024-08-24"],
+    "igual_que_hoy": {
+      "dias": 330,
+      "error_medio": 1.776,
+      "a_un_grado": 0.515,
+      "a_dos_grados": 0.745,
+      "sesgo": -0.018,
+      "cubre": 0.876,
+      "ancho": 5.94
+    },
+    "lo_normal": {
+      "dias": 330,
+      "error_medio": 2.145,
+      "a_un_grado": 0.388,
+      "a_dos_grados": 0.624,
+      "sesgo": -1.122,
+      "cubre": 0.724,
+      "ancho": 5.72
+    },
+    "regresion": {
+      "dias": 330,
+      "error_medio": 1.578,
+      "a_un_grado": 0.536,
+      "a_dos_grados": 0.779,
+      "sesgo": -0.324,
+      "cubre": 0.764,
+      "ancho": 4.6
+    },
+    "arboles": {
+      "dias": 330,
+      "error_medio": 1.564,
+      "a_un_grado": 0.545,
+      "a_dos_grados": 0.782,
+      "sesgo": -0.275,
+      "cubre": 0.767,
+      "ancho": 4.82
+    },
+    "ganador_menos_otros": {
+      "igual_que_hoy": [-0.198, -0.333, -0.068],
+      "lo_normal": [-0.567, -0.784, -0.364],
+      "arboles": [0.014, -0.021, 0.056]
+    }
+  },
+  "menor_error": "arboles",
+  "gana": "regresion",
+  "probar": {
+    "periodo": ["2024-08-25", "2025-08-24"],
+    "igual_que_hoy": {
+      "dias": 328,
+      "error_medio": 1.518,
+      "a_un_grado": 0.57,
+      "a_dos_grados": 0.811,
+      "sesgo": 0.006,
+      "cubre": 0.924,
+      "ancho": 5.87
+    },
+    "lo_normal": {
+      "dias": 328,
+      "error_medio": 1.59,
+      "a_un_grado": 0.558,
+      "a_dos_grados": 0.805,
+      "sesgo": -0.037,
+      "cubre": 0.872,
+      "ancho": 5.81
+    },
+    "regresion": {
+      "dias": 328,
+      "error_medio": 1.272,
+      "a_un_grado": 0.668,
+      "a_dos_grados": 0.884,
+      "sesgo": 0.016,
+      "cubre": 0.851,
+      "ancho": 4.55
+    },
+    "arboles": {
+      "dias": 328,
+      "error_medio": 1.275,
+      "a_un_grado": 0.668,
+      "a_dos_grados": 0.878,
+      "sesgo": 0.019,
+      "cubre": 0.863,
+      "ancho": 4.7
+    },
+    "ganador_menos_otros": {
+      "igual_que_hoy": [-0.246, -0.357, -0.121],
+      "lo_normal": [-0.318, -0.477, -0.155],
+      "arboles": [-0.002, -0.034, 0.037]
+    }
+  }
+}
