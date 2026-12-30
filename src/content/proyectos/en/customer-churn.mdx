@@ -1,0 +1,90 @@
+---
+title: 'Customers about to leave: who to call first'
+summary: A model on real sales that estimates which customers will stop buying within 90 days and builds a short list of who to contact first.
+translationKey: clientes-por-irse
+maturity: demostrado
+domain: machine-learning
+origin: personal
+role: Author
+period: '2026'
+year: 2026
+stack: [Python, pandas, scikit-learn]
+repo: https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-por-irse
+metrics:
+  - { label: 'At-risk spend reached by the list', value: '44–49%', note: 'contacting 20% of customers' }
+  - { label: 'Best simple rule on each date', value: '39–44%', note: 'with the same contacts' }
+  - { label: 'Ability to rank customers (AUC)', value: '0.77–0.78', note: '0.5 is chance' }
+tags: [machine learning, classification, customers]
+---
+
+import Flow from '../../../components/Flow.astro';
+import CompareBars from '../../../components/CompareBars.astro';
+
+A personal project with public data and open code.
+
+## Problem
+
+A store cannot call every customer. If it can only contact 20%, who should it call to avoid losing sales?
+
+## Data
+
+Sales from a British online store between 2009 and 2011: *Online Retail II*, from the UCI repository (Chen, 2019, CC BY 4.0 license). A customer is active if they bought in the last 180 days. “Left” means they bought nothing in the following 90 days.
+
+## Method
+
+<Flow
+  title="From sales to the contact list"
+  steps={[
+    { title: 'Sales', detail: 'cleaning' },
+    { title: 'Habits', detail: 'frequency, spend and pace' },
+    { title: 'Model', detail: 'probability of leaving' },
+    { title: 'List', detail: 'probability × yearly spend' },
+  ]}
+/>
+
+- **Tested over time.** I simulated three dates. On each one, the model learned only from what had already happened.
+- **No data leakage.** Habits are computed from sales before the date, and the 90-day windows used for training end before the test.
+- **The simplest model.** Logistic regression performed about as well as gradient boosting, so I used the one that is easier to explain.
+
+## Result
+
+<CompareBars
+  lang="en"
+  title="At-risk spend reached by each list"
+  caption="Share of the yearly spend of customers who left that was on the list. Every list contacts 20% of customers."
+  groups={[
+    {
+      label: 'March 14, 2011',
+      rows: [
+        { name: 'Spend only', value: 42.3 },
+        { name: 'Days since purchase × spend', value: 44.2 },
+        { name: 'Model × spend', value: 48.5, main: true },
+      ],
+    },
+    {
+      label: 'June 12, 2011',
+      rows: [
+        { name: 'Spend only', value: 40.3 },
+        { name: 'Days since purchase × spend', value: 39.8 },
+        { name: 'Model × spend', value: 49.4, main: true },
+      ],
+    },
+    {
+      label: 'September 10, 2011',
+      rows: [
+        { name: 'Spend only', value: 34.2 },
+        { name: 'Days since purchase × spend', value: 38.6 },
+        { name: 'Model × spend', value: 44.4, main: true },
+      ],
+    },
+  ]}
+/>
+
+- The model’s list reached more at-risk spend on all three dates. In June and September the advantage is clear; in March, against the best rule, it could be due to chance.
+- To know only **who** will leave, a simple rule (who bought fewer times in the last year) already works almost as well: AUC of 0.75–0.76 versus 0.77–0.78. The model’s value lies in combining the probability with spend.
+
+## Limits
+
+- In September the model estimated that 51% would leave and 38% did. The likely cause is the Christmas season. The order of the list holds; each customer’s percentage needs recalibration.
+- Predicting who will leave does not prove that a call would keep them. That takes an experiment: call a randomly chosen part of the list and compare it with the rest.
+- The data comes from a single company with many wholesalers, more than a decade ago.
