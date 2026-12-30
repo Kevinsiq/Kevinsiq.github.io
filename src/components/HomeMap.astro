@@ -1,0 +1,196 @@
+---
+/** Portada: el mapa de prioridad de Quito (tesis en grupo, datos públicos) con lo que responde. */
+import { Picture } from 'astro:assets';
+import light from '../assets/mapa-quito-claro.png';
+import dark from '../assets/mapa-quito-noche.png';
+import { entryPath } from '../lib/routes';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    title: '¿Dónde invertir primero en Quito?',
+    lead: 'Machine learning y estadística espacial sobre datos públicos, en un problema real de mi ciudad.',
+    alt: 'Mapa de la ciudad de Quito por sectores: la prioridad alta se concentra en los bordes y la baja en el centro.',
+    levels: ['Baja', 'Media', 'Alta'],
+    legend: 'Prioridad',
+    points: [
+      ['Qué analiza', '7.175 sectores del cantón con 16 indicadores del censo y del territorio.'],
+      ['Qué encontró', '313 sectores de prioridad alta en el cantón. 9 de cada 10 son rurales.'],
+      [
+        'Se puede confiar',
+        'Correlación de 0,760 con la medida oficial de pobreza (NBI) y resultados estables al repetirlo.',
+      ],
+    ],
+    credit: 'Tesis en grupo con Esteban Guachamín y Brayan Morales, en espera de defensa.',
+    open: 'Explorar el mapa',
+    slug: 'mapa-prioridad-quito',
+  },
+  en: {
+    title: 'Where should Quito invest first?',
+    lead: 'Machine learning and spatial statistics on public data, for a real problem in my city.',
+    alt: 'Map of the city of Quito by sector: high priority concentrates on the edges and low priority in the center.',
+    levels: ['Low', 'Medium', 'High'],
+    legend: 'Priority',
+    points: [
+      [
+        'What it analyzes',
+        '7,175 sectors of the canton with 16 census and territorial indicators.',
+      ],
+      ['What it found', '313 high-priority sectors across the canton. 9 out of 10 are rural.'],
+      [
+        'Can you trust it',
+        'A 0.760 correlation with the official poverty measure (NBI) and stable results when repeated.',
+      ],
+    ],
+    credit: 'Group thesis with Esteban Guachamín and Brayan Morales, awaiting defense.',
+    open: 'Explore the map',
+    slug: 'quito-priority-map',
+  },
+}[lang];
+const href = entryPath('lab', lang, t.slug);
+const widths = [340, 520, 680, 1036];
+const sizes = '(min-width: 56rem) 26rem, 88vw';
+---
+
+<section class="home-map" aria-labelledby="map-title">
+  <figure>
+    <Picture class="map light" src={light} alt={t.alt} formats={['webp']} {widths} {sizes} />
+    <Picture class="map dark" src={dark} alt={t.alt} formats={['webp']} {widths} {sizes} />
+    <figcaption>
+      {t.legend}:
+      {t.levels.map((l, i) => (
+        <span>
+          <i class={`l${i}`} />
+          {l}
+        </span>
+      ))}
+    </figcaption>
+  </figure>
+  <div>
+    <h2 id="map-title">{t.title}</h2>
+    <p class="lead">{t.lead}</p>
+    <dl>
+      {t.points.map(([q, r]) => (
+        <div>
+          <dt>{q}</dt>
+          <dd>{r}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="open" {href}>
+      {t.open} →
+    </a>
+    <p class="credit">{t.credit}</p>
+  </div>
+</section>
+
+<style>
+  .home-map {
+    --low: #cfe0f1;
+    --mid: #5f97cf;
+    --high: #0d3565;
+    margin-top: var(--section);
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+  }
+  :global([data-theme='dark']) .home-map {
+    --low: #17395a;
+    --mid: #3d80c2;
+    --high: #dcecfb;
+  }
+  figure {
+    margin: 0;
+    max-width: 26rem;
+  }
+  .map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+  .map.dark,
+  :global([data-theme='dark']) .map.light {
+    display: none;
+  }
+  :global([data-theme='dark']) .map.dark {
+    display: block;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-3);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  figcaption span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 0.2rem;
+    border: 1px solid var(--border, currentColor);
+  }
+  .l0 {
+    background: var(--low);
+  }
+  .l1 {
+    background: var(--mid);
+  }
+  .l2 {
+    background: var(--high);
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+  }
+  .lead {
+    margin: 0 0 var(--space-8);
+    color: var(--muted);
+  }
+  dl {
+    margin: 0 0 var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-6);
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .open:hover {
+    background: var(--accent);
+  }
+  .credit {
+    margin: var(--space-4) 0 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  @media (min-width: 56rem) {
+    .home-map {
+      grid-template-columns: 26rem minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+</style>
