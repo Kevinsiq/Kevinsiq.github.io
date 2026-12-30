@@ -81,7 +81,6 @@ const channels = [
     color: var(--text);
   }
   .channels {
-    border-top: var(--border);
     margin-block: 0 var(--space-8);
   }
   .channels div {
@@ -91,6 +90,9 @@ const channels = [
     align-items: baseline;
     padding-block: var(--space-3);
     border-bottom: var(--border);
+  }
+  .channels div:last-child {
+    border-bottom: 0;
   }
   .channels dd {
     margin: 0;

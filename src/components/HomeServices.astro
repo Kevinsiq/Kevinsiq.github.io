@@ -117,9 +117,13 @@ const kobaHref = localizePath('/kobalytics/', lang);
 <style>
   /* Catálogo sobre el amanecer */
   .pricing {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    padding-inline: calc(50vw - 50%);
+    /* Panel redondeado, un poco más ancho que el texto: no corta la página en dos. */
+    --bleed: min(var(--space-16), calc(50vw - 50% - var(--space-1)));
+    margin-inline: calc(-1 * var(--bleed));
+    padding-inline: var(--bleed);
+    border: 1px solid rgb(174 189 201 / 0.22); /* define el panel también en modo oscuro */
+    border-radius: var(--radius-panel);
+    overflow: hidden;
     /* Amanecer hecho con degradados: cielo, sol, horizonte y reflejos en el agua. */
     background-color: #08131f;
     background:
@@ -157,12 +161,12 @@ const kobaHref = localizePath('/kobalytics/', lang);
     isolation: isolate;
   }
   .pricing-inner {
-    padding-block: var(--space-24);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
   }
   .pricing-title {
     margin: 0 0 var(--space-4);
     font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
-    line-height: 0.9;
+    line-height: 1.02;
     letter-spacing: -0.045em;
     text-transform: uppercase;
   }
