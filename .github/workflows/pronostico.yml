@@ -1,0 +1,70 @@
+name: Pronóstico diario
+
+on:
+  schedule:
+    # 18:17 y 20:47 en Ecuador (UTC-5). El segundo solo actúa si el primero no pudo.
+    - cron: '17 23 * * *'
+    - cron: '47 1 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['pronostico-diario/**', '.github/workflows/pronostico.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pronostico-${{ github.ref }}
+
+jobs:
+  pruebas:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r pronostico-diario/requirements.txt
+      - run: python pronostico-diario/pruebas_diario.py
+
+  pronosticar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # guarda los resultados en la rama pronostico-datos
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r pronostico-diario/requirements.txt
+      - name: Abrir la rama de resultados
+        run: |
+          estado=0
+          git ls-remote --exit-code --heads origin pronostico-datos || estado=$?
+          if [ "$estado" = 0 ]; then
+            git fetch --depth 1 origin pronostico-datos
+            git worktree add -B pronostico-datos salida FETCH_HEAD
+          elif [ "$estado" = 2 ]; then
+            git worktree add --orphan -b pronostico-datos salida
+          else
+            exit "$estado"
+          fi
+      - name: Pronosticar
+        id: pronostico
+        continue-on-error: true
+        run: python pronostico-diario/diario.py salida ${{ github.event.schedule == '47 1 * * *' && '--ultimo' || '' }}
+      - name: Guardar
+        working-directory: salida
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "datos: pronóstico del $(TZ=America/Guayaquil date +%F)"
+          git push origin pronostico-datos
+      - name: Avisar si falló
+        if: steps.pronostico.outcome == 'failure'
+        run: exit 1

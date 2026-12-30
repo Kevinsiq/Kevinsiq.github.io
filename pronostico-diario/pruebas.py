@@ -5,8 +5,8 @@
 import numpy as np
 import pandas as pd
 
-from datos import dias, grados
-from modelos import cubre, lo_que_se_sabe, pronosticar, rango
+from datos import dias, grados, lo_que_se_sabe
+from modelos import cubre, pronosticar, rango
 from reglas import igual_que_hoy, lo_normal, medir
 
 
