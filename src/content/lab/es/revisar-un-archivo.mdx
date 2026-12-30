@@ -1,0 +1,34 @@
+---
+title: ¿Puedo confiar en este archivo?
+summary: Abre tu Excel y mira qué puede arruinar un reporte. Encuentra repetidos, ceros perdidos y fechas mezcladas, y descarga una versión corregida.
+translationKey: revisar-un-archivo
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [calidad de datos, excel, limpieza]
+---
+
+import AuditDemo from '../../../components/AuditDemo.astro';
+
+Un reporte equivocado casi nunca falla en la fórmula. Falla antes, en un archivo con **filas repetidas, códigos dañados o ciudades escritas de tres formas**. Revísalo primero.
+
+<AuditDemo lang="es" />
+
+## Qué encontré
+
+- **Excel daña códigos sin avisar.** Quita los ceros del inicio, convierte «5-3» en una fecha y recorta los números largos. Lo recortado no se recupera: hay que pedir el original.
+- **No todo se debe corregir solo.** La descarga arregla espacios, formas de escribir un nombre y filas idénticas. Un vacío, una fecha dudosa o un valor extremo necesitan a alguien que conozca los datos.
+- **Las reglas encuentran lo que buscan.** Planté 12 problemas en cada una de 300 tablas inventadas y los señaló todos (3.600). En las mismas tablas limpias dio 2 falsas alarmas.
+
+## Cómo está hecho
+
+Son 13 reglas fijas, sin inteligencia artificial: por eso puedo decir por qué marca cada celda. Primero decide si una columna es de códigos, fechas, números o texto, y luego aplica las reglas de ese tipo. Las mismas reglas están en Python y en el navegador, y dan igual resultado.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/auditar-archivo).
+
+## Límites
+
+- Las tablas de prueba tienen errores puestos por mí. Un archivo real puede traer otros que estas reglas no buscan.
+- Revisa la forma, no la verdad: un precio mal digitado pero creíble pasa sin aviso.
+- Reconoce una columna de códigos por su título (código, id, SKU, factura…). Si se llama de otra manera, no revisa sus ceros.
+- De un Excel lee la hoja con más filas, y supone que los títulos están en la primera.

@@ -1,0 +1,35 @@
+---
+title: What is bought together?
+summary: Pick a product and see which ones go with it more than chance explains, checked on later purchases.
+translationKey: que-se-compra-junto
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [sales, association rules, recommendation]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Best sellers appear next to everything, so they tell you nothing. The useful question is another: **what sells more when this product is in the basket?**
+
+<FormDemo lang="en" id="canasta" />
+
+## What I found
+
+- **Looking at company hits more often.** With three suggestions per product, at least one was in the same basket 54% of the time. Suggesting best sellers, 32%.
+- **Pairs hold up.** Out of 592 strong pairs, 99% were still bought together in the following three months.
+- **Many pairs are versions of the same product.** Whoever takes the pink teacup takes the green one. That helps you build sets and decide what to place side by side.
+
+## How it is built
+
+With 10,932 baskets over nine months I counted how often each pair appears among 204 products, and compared it with what you would expect if they were unrelated (that ratio is called *lift*). I require at least 40 joint baskets before suggesting anything. Then I tested it on 5,850 later baskets. The page shows 12 products.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-y-compras).
+
+## Limits
+
+- Being bought together does not prove that suggesting it sells more. You check that by showing the suggestion to some customers and not to others.
+- It only counts products with enough sales. It knows nothing about a new one.
+- These are baskets from 2010 and 2011, from a gift shop that also sells to wholesalers.
+
+Data: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).

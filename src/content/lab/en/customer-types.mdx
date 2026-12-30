@@ -1,0 +1,36 @@
+---
+title: What kinds of customers do I have?
+summary: 3,360 customers of a real shop, split into four groups. What to do with each one and whether they bought again.
+translationKey: tipos-de-clientes
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [marketing, clustering, customers]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+Treating every customer the same means overspending on some and neglecting others. These groups come from three questions any business can answer: **when they last bought, how many times and how much they spent**.
+
+<FormDemo lang="en" id="clientes" />
+
+## What I found
+
+- **A few customers hold up the shop.** The loyal group is 13% of customers and brought 58% of sales.
+- **The groups help you look ahead.** In the following three months, 94% of the loyal came back and 38% of those gone quiet.
+- **Quiet does not mean lost.** Even so, more than one in three came back. That is why I would write to them, without spending much.
+
+## How it is built
+
+I used 522,504 sales lines from an online shop in the United Kingdom, without cancellations or charges that are not products. I built the groups on nine months (K-means on the three measures, on a log scale) and kept the next three to check. I repeated it on 20 random samples and customers almost always landed in the same group (adjusted Rand index of 0.93).
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/clientes-y-compras).
+
+## Limits
+
+- Four groups is my decision. Two separate better statistically (silhouette of 0.45 against 0.38), but say little about what to do.
+- The borders between groups are not natural: a customer near the edge could be in either.
+- The advice is my judgement. To know whether a message works, you have to try it on some customers and not on others.
+- These are sales from 2010 and 2011, and the shop also sells to wholesalers. Your numbers will differ.
+
+Data: Chen, D. (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (CC BY 4.0).

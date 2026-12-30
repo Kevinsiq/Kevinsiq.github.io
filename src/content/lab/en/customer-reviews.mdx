@@ -1,0 +1,37 @@
+---
+title: What do my customers think?
+summary: Paste comments in Spanish and see which are complaints and what they are about. Nothing leaves your computer.
+translationKey: opiniones-de-clientes
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [text, machine learning, customers]
+---
+
+import PasteDemo from '../../../components/PasteDemo.astro';
+
+Reading a hundred comments takes an afternoon. What a business needs to know is shorter: **what people complain about, and which ones to read first**. This demo works with comments in Spanish.
+
+<PasteDemo lang="en" id="opiniones" />
+
+## What I found
+
+- **A small model is enough.** On 1,278 reviews it had not seen, it got 92% right. It weighs 69 KB and runs in your browser.
+- **Saying “I am not sure” improves the result.** If it sets the doubtful ones aside (15%), it gets 96% of the rest right.
+- **Spanish changes from country to country.** Trained only on reviews from Argentina, it gets 84% right on those from Spain. With both countries, 90%.
+- **Lukewarm reviews are its weak spot.** Only 42% of neutral ones land in “Mixed”. One in three is marked as bad.
+
+## How it is built
+
+The tone comes from a logistic regression that looks at words and word pairs (TF-IDF). I chose it because you can see which word weighed in each decision. Topics are not learned: they are word lists I wrote, searched clause by clause, so that “nice design, but the size runs small” counts well for one thing and badly for the other. I removed repeated reviews before setting the test data aside.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/opiniones).
+
+## Limits
+
+- It learned from clothing and footwear. In a restaurant or a clinic it will be less accurate, and the topics will differ.
+- It does not understand sarcasm or emojis.
+- The data page does not explain how the reviews were gathered or who labelled them. That is a reason to try it on your own comments before trusting it.
+- I have not measured it on comments from Ecuador, nor measured how accurate the topics are.
+
+Data: clothing reviews from [Spain](https://huggingface.co/datasets/alttal/SA_opiniones_indumentaria_ES_Espanya) and [Argentina](https://huggingface.co/datasets/alttal/SA_opiniones_indumentaria_ES_Argentina), by alttal on Hugging Face (CC BY 2.0). I do not publish the original texts: the sample comments are invented.

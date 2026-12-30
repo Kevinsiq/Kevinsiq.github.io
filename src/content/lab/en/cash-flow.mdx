@@ -1,0 +1,33 @@
+---
+title: Will my cash last?
+summary: Enter what you sell and spend and see in how many of 10,000 possible years you run out of money, and which change helps most.
+translationKey: flujo-de-caja
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [finance, simulation, risk]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+A business can be profitable and still **have nothing to pay this month with**. The average hides that. So here we try 10,000 possible years, good and bad.
+
+<FormDemo lang="en" id="caja" />
+
+## What I found
+
+- **Earning on average is not enough.** The business in the example makes $600 in a normal month, and still runs out of cash in about 16 out of 100 scenarios.
+- **Bad streaks are what sink you.** If each month were independent of the last, the risk would look like only 4 in 100. Assuming that is fooling yourself.
+- **Spending a little less helps more than selling a little more.** In the example, cutting fixed costs by 10% brings the risk down to about 2%. Selling 10% more leaves it between 4 and 5%, because you also have to buy more stock.
+
+## How it is built
+
+It is a Monte Carlo simulation. Each month’s sales vary around the normal level (lognormal distribution) and carry part of the previous month (correlation of 0.5). Every month, cash sales and what was owed come in; stock and fixed costs go out. I compared the browser result with Python using 300,000 scenarios.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/flujo-de-caja).
+
+## Limits
+
+- The carry-over between months is my assumption. With your sales history it can be measured.
+- It leaves out seasons, loans, taxes and customers who never pay.
+- Use it to compare decisions, not as a guarantee of what will happen. The example is invented.

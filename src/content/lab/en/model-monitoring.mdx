@@ -1,0 +1,34 @@
+---
+title: Is my model still working?
+summary: A model in use starts to fail. See which alarm notices, how long it takes and which one stays silent.
+translationKey: modelo-vigilado
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [machine learning, monitoring, mlops]
+---
+
+import FormDemo from '../../../components/FormDemo.astro';
+
+A model is tested, put to work and never looked at again. Meanwhile the world changes. **Who raises the alarm, and when?**
+
+<FormDemo lang="en" id="vigilar" />
+
+## What I found
+
+- **No alarm sees everything.** If customers change their habits, the input data looks normal: the data alarm goes off in only 7% of cases and the error alarm in 97%.
+- **A change in the data is not always a problem.** If it simply gets hotter, the data alarm almost always goes off, yet the model is just as accurate. Retraining it would be wasted work.
+- **Learning the real sales late is expensive.** All that time adds to the error alarm’s delay, and the model keeps deciding badly.
+- **An oversensitive alarm stops being heard.** At high sensitivity it goes off for no reason in 41% of half-years.
+
+## How it is built
+
+I invented an ice cream shop’s daily sales, trained a regression on one year of data and simulated 180 days with a change on day 60. Each alarm looks at the average of the last 14 days. The limits come from 4,000 quiet half-years, and the percentages from another 4,000 for each situation.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/modelo-vigilado).
+
+## Limits
+
+- The data is invented and the model is very simple. The days of delay do not carry over to another business.
+- I watch two variables. With fifty, false alarms multiply and need correcting.
+- The alarm says something changed, not why. A person has to find that out.
