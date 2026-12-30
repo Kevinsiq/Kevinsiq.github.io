@@ -58,6 +58,8 @@ Editorial y sobrio: listas con fecha en vez de tarjetas, una columna de lectura 
 - `src/components/`: Header, Nav, Footer, ThemeToggle, LanguageSwitch, Maturity.
 - `scripts/check-privacy.mjs` + `scripts/privacy.config.mjs`: chequeo de privacidad.
 - `.github/workflows/deploy.yml`: formato, lint, tipos, build, privacidad, Lighthouse (95+) y despliegue a Pages desde `main`.
-- `/kobalytics/diagnostico-ventas/`: `src/lib/checkup.ts` (cálculo puro), `checkup-view.ts` (textos y dibujo) y `SalesCheckup.astro`. Lee .xlsx/.csv en el navegador, sin subir nada; los nombres del archivo se escapan siempre. El ejemplo es sintético.
+- Demos de Kobalytics (`src/data/demos.ts`: rutas, textos y servicios que ofrecen; `src/views/DemoView.astro`: la página). Todo se calcula en el navegador, sin subir nada, y los ejemplos son sintéticos.
+  - Ventas: `src/lib/checkup.ts` (cálculo), `checkup-view.ts` (textos y dibujo) y `SalesCheckup.astro`. Lee .xlsx/.csv; los nombres del archivo se escapan siempre.
+  - Inventario, promociones y tesis: `src/lib/decisions.ts` (cálculo, comprobado contra SciPy), `decisions-view.ts` y `QuickDemo.astro`. Estilos comunes en `src/styles/demo.css`.
 - Testimonios: `src/data/testimonios.json`, solo reales y con permiso marcado; la sección aparece cuando hay al menos uno.
 - `/admin/` (`src/pages/admin/`, `src/admin/config.ts`): panel Sveltia CMS para que Kevin edite CV, precios y textos. Guarda commits directos en `main` con el token de Kevin (solo en su navegador). Si agregas un campo a `src/data/cv.json` o `precios.json`, agrégalo también en `src/admin/config.ts`.

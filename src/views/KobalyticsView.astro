@@ -18,10 +18,11 @@ import {
   whatsapp,
   type SocialKind,
 } from '../data/kobalytics';
+import { demos as tools } from '../data/demos';
 import { localizePath, otherLang, type Lang } from '../i18n/ui';
 import { byDateDesc, entrySlug, formatDate, getEntries } from '../lib/content';
 import { projectLinks } from '../lib/project-links';
-import { checkupPath, entryPath } from '../lib/routes';
+import { entryPath } from '../lib/routes';
 import { domainInfo } from '../lib/taxonomy';
 
 interface Props {
@@ -38,10 +39,9 @@ const t = {
       'Kobalytics, la consultoría de Kevin Iza: ciencia de datos, tableros, pronóstico y sistemas a medida para tomar mejores decisiones.',
     lead: 'Ciencia de datos y tecnología para tomar mejores decisiones.',
     body: 'Kobalytics es mi consultoría independiente. Ayudo a negocios y organizaciones a convertir sus datos en decisiones: desde ordenar la información y verla en un tablero, hasta pronosticar lo que viene y construir el sistema que lo sostiene. Hoy está en su etapa inicial y la llevo yo.',
-    tryTitle: 'Pruébalo con tus ventas',
+    tryTitle: 'Pruébalo gratis',
     tryText:
-      'Mira qué producto cae, qué cliente no ha vuelto y qué esperar el próximo mes. Hay un ejemplo listo y puedes probar con tu Excel, que no sale de tu computadora.',
-    tryLink: 'Abrir el diagnóstico gratis',
+      'Cuatro herramientas con un ejemplo listo. Cambia los datos por los tuyos: no salen de tu computadora.',
     voicesTitle: 'Lo que dicen',
     servicesTitle: 'Qué hago',
     services: [
@@ -72,6 +72,7 @@ const t = {
       'Escríbeme contándome qué necesitas decidir y con qué datos cuentas. Te respondo con una propuesta y un precio cerrado.',
     nav: 'En esta página',
     navItems: {
+      pruebalo: 'Pruébalo',
       servicios: 'Servicios',
       precios: 'Precios',
       estudiantes: 'Estudiantes',
@@ -100,10 +101,9 @@ const t = {
       'Kobalytics, Kevin Iza’s consultancy: data science, dashboards, forecasting and custom systems for better decisions.',
     lead: 'Data science and technology for better decisions.',
     body: 'Kobalytics is my independent consultancy. I help businesses and organizations turn their data into decisions: from organizing information and putting it on a dashboard to forecasting what comes next and building the system behind it. It is at an early stage and I run it myself.',
-    tryTitle: 'Try it with your sales',
+    tryTitle: 'Try it for free',
     tryText:
-      'See which product is falling, which customer has not returned and what to expect next month. There is a ready sample, and you can use your own Excel file, which never leaves your computer.',
-    tryLink: 'Open the free checkup',
+      'Four tools with a ready sample. Swap in your own data: it never leaves your computer.',
     voicesTitle: 'What people say',
     servicesTitle: 'What I do',
     services: [
@@ -134,6 +134,7 @@ const t = {
       'Write to me about what you need to decide and what data you have. I will reply with a proposal and a fixed price.',
     nav: 'On this page',
     navItems: {
+      pruebalo: 'Try it',
       servicios: 'Services',
       precios: 'Pricing',
       estudiantes: 'Students',
@@ -243,14 +244,19 @@ const demoRows: Row[] = demos.map((d) => ({
     </nav>
   </header>
 
-  <section class="block prose contact" aria-labelledby="try-title">
+  <section id="pruebalo" class="block" aria-labelledby="try-title">
     <h2 id="try-title">{t.tryTitle}</h2>
     <p>{t.tryText}</p>
-    <p class="cta">
-      <a class="btn primary" href={checkupPath[lang]}>
-        {t.tryLink} →
-      </a>
-    </p>
+    <ul class="tries">
+      {tools.map((d) => (
+        <li>
+          <a href={d[lang].path}>
+            <strong>{d[lang].title}</strong>
+            <span>{d[lang].card}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section id="servicios" class="block prose" aria-labelledby="services-title">
@@ -487,6 +493,36 @@ const demoRows: Row[] = demos.map((d) => ({
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
     background: var(--surface);
     border-radius: var(--radius-panel);
+  }
+  .tries {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .tries li {
+    margin: 0;
+  }
+  .tries a {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    height: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .tries a:hover {
+    border-color: var(--accent);
+  }
+  .tries strong {
+    font-size: var(--step-1);
+    line-height: 1.3;
   }
   .voices {
     list-style: none;

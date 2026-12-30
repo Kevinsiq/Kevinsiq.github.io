@@ -1,0 +1,118 @@
+---
+/** Página de un demo de Kobalytics: primero el ejemplo, luego tus datos y al final cotizar. */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuickDemo from '../components/QuickDemo.astro';
+import SalesCheckup from '../components/SalesCheckup.astro';
+import { demoOf, demos, type DemoId } from '../data/demos';
+import { catalog, email, priceLabel, whatsapp } from '../data/kobalytics';
+import { localizePath, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  id: DemoId;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+const demo = demoOf(id);
+const d = demo[lang];
+const t = {
+  es: {
+    whatsapp: 'Me interesa, quiero cotizar',
+    email: 'Prefiero el correo',
+    message: `Hola Kevin, probé ${d.name} de Kobalytics y quiero cotizar.`,
+    subject: `Kobalytics: probé ${d.name} y quiero cotizar`,
+    more: 'Prueba también',
+    back: 'Ver todos los servicios',
+  },
+  en: {
+    whatsapp: 'I am interested, get a quote',
+    email: 'I prefer email',
+    message: `Hi Kevin, I tried ${d.name} from Kobalytics and would like a quote.`,
+    subject: `Kobalytics: I tried ${d.name} and would like a quote`,
+    more: 'Try these too',
+    back: 'See all services',
+  },
+}[lang];
+const offers = demo.offers.at.map((i) => catalog[lang][demo.offers.group][i]!);
+---
+
+<Base
+  lang={lang}
+  title={d.title}
+  description={d.description}
+  alternate={demo[otherLang(lang)].path}
+>
+  <PageHero title={d.title} lead={d.lead} />
+  {id === 'ventas' ? <SalesCheckup lang={lang} /> : <QuickDemo id={id} lang={lang} />}
+  <section class="quote" aria-labelledby="quote-title">
+    <h2 id="quote-title">{d.ctaTitle}</h2>
+    <p>{d.cta}</p>
+    <ul>
+      {offers.map((o) => (
+        <li>
+          {o.title}: <strong>{priceLabel(o, lang)}</strong>
+        </li>
+      ))}
+    </ul>
+    <p class="actions">
+      <a
+        class="btn primary"
+        href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(t.message)}`}
+        rel="noopener"
+      >
+        {t.whatsapp}
+      </a>
+      <a class="btn" href={`mailto:${email}?subject=${encodeURIComponent(t.subject)}`}>
+        {t.email}
+      </a>
+    </p>
+    <h2>{t.more}</h2>
+    <ul>
+      {demos
+        .filter((x) => x.id !== id)
+        .map((x) => (
+          <li>
+            <a href={x[lang].path}>{x[lang].title}</a>
+          </li>
+        ))}
+    </ul>
+    <p class="small">
+      <a href={localizePath('/kobalytics/', lang)}>{t.back} →</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .quote {
+    margin-top: var(--section);
+    max-width: var(--measure);
+  }
+  h2:first-child {
+    margin-top: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-6);
+    border: var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+</style>

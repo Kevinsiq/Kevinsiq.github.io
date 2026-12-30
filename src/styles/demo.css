@@ -1,0 +1,316 @@
+/* Panel de los demos de Kobalytics (SalesCheckup y QuickDemo). */
+.demo {
+  & {
+    position: relative;
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    border: var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  header,
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  header {
+    justify-content: space-between;
+  }
+  .title {
+    margin: 0;
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.75rem;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+  }
+  .start {
+    margin-top: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border);
+  }
+  .start p {
+    max-width: var(--measure);
+    margin: var(--space-3) 0 0;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .btn[hidden] {
+    display: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .btn:focus-within {
+    outline: var(--focus);
+    outline-offset: 2px;
+  }
+  form > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  form label {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--muted);
+  }
+  select {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .insight {
+    max-width: 52rem;
+    margin: var(--space-6) 0;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+  }
+  .kpis div,
+  figure,
+  .card {
+    min-width: 0;
+    margin: 0;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 12px;
+    padding: var(--space-4) var(--space-6);
+  }
+  .kpis dt,
+  .kpis dd.sub {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .kpis dd {
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .kpis dd.sub {
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 56rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wide {
+      grid-column: span 2;
+    }
+  }
+  figcaption,
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  figure p,
+  .card p {
+    margin: var(--space-2) 0 0;
+  }
+  .plot svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .plot text {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+  .plot .hit {
+    fill: transparent;
+  }
+  .plot .bar {
+    fill: var(--series-1);
+  }
+  .plot .partial {
+    opacity: 0.4;
+  }
+  .plot .guess {
+    fill: var(--accent-soft);
+    stroke: var(--series-1);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+  .plot .axis {
+    stroke: var(--rule);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin: 0;
+    padding-block: var(--space-2);
+    border-bottom: var(--border);
+    overflow-wrap: anywhere;
+  }
+  .rows li:last-child {
+    border-bottom: 0;
+  }
+  .rows small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .rows strong {
+    white-space: nowrap;
+  }
+  .rows .none {
+    color: var(--muted);
+  }
+  .tip {
+    position: absolute;
+    z-index: 2;
+    max-width: 20rem;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    padding: var(--space-1) var(--space-2);
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    & {
+      padding: var(--space-4);
+    }
+    .insight {
+      font-size: var(--step-1);
+    }
+    .kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .kpis div,
+    figure,
+    .card {
+      padding: var(--space-3);
+    }
+    .kpis dd {
+      font-size: var(--step-1);
+    }
+    .kpis dd.sub {
+      font-size: var(--step--1);
+    }
+    .plot text {
+      font-size: 22px;
+    }
+  }
+  .fields {
+    margin-top: var(--space-4);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border);
+  }
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fields .groups {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-6);
+  }
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+  fieldset label {
+    margin-top: var(--space-3);
+  }
+  label[hidden] {
+    display: none;
+  }
+  :is(input:not([type='file']), textarea) {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  textarea {
+    min-height: 9.5rem;
+    resize: vertical;
+  }
+  figure + .cards {
+    margin-top: var(--space-4);
+  }
+  .kpis .word {
+    font-size: var(--step-1);
+  }
+  .plot .limit {
+    stroke: var(--text);
+    stroke-width: 2;
+  }
+  .plot .over {
+    fill: var(--series-2);
+  }
+  .plot .range {
+    stroke: var(--series-1);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .plot .dot {
+    fill: var(--series-1);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  .plot .strong {
+    fill: var(--text);
+    font-weight: 600;
+  }
+}

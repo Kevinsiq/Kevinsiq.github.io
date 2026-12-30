@@ -3,6 +3,7 @@
  * Diagnóstico de ventas: abre con datos de ejemplo (sintéticos) y deja probar con
  * un Excel propio. El archivo se lee en el navegador; no hay ninguna subida.
  */
+import '../styles/demo.css';
 import { analyze, detect, fields, sampleTable, toSales } from '../lib/checkup';
 import { checkupText, render } from '../lib/checkup-view';
 import type { Lang } from '../i18n/ui';
@@ -17,7 +18,7 @@ const { header, mapping } = detect(table);
 const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
 ---
 
-<section class="checkup" data-lang={lang} aria-label={t.title}>
+<section class="checkup demo" data-lang={lang} aria-label={t.title}>
   <header>
     <p class="title">{t.title}</p>
     <span class="badge">{t.sample}</span>
@@ -93,6 +94,7 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
     type Table,
   } from '../lib/checkup';
   import { checkupText, render } from '../lib/checkup-view';
+  import { followTip } from '../lib/tip';
   import type { Lang } from '../i18n/ui';
 
   /** Los CSV de Excel en español suelen venir en Windows-1252, no en UTF-8. */
@@ -122,7 +124,6 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
     const status = q<HTMLElement>('.status');
     const results = q<HTMLElement>('.results');
     const back = q<HTMLButtonElement>('.back');
-    const tip = q<HTMLElement>('.tip');
     let table: Table = [];
     let header = 0;
 
@@ -195,267 +196,6 @@ const p = render(lang, analyze(toSales(table, header, mapping).sales), 0);
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
 
-    root.addEventListener('pointermove', (e) => {
-      const el = (e.target as Element).closest<SVGElement>('[data-tip]');
-      tip.hidden = !el;
-      if (!el) return;
-      tip.textContent = el.dataset.tip!;
-      const box = root.getBoundingClientRect();
-      const left = Math.min(box.width - tip.offsetWidth - 4, e.clientX - box.left + 14);
-      tip.style.left = `${Math.max(4, left)}px`;
-      tip.style.top = `${e.clientY - box.top + 16}px`;
-    });
-    root.addEventListener('pointerleave', () => (tip.hidden = true));
+    followTip(root, q<HTMLElement>('.tip'));
   }
 </script>
-
-<style>
-  .checkup {
-    position: relative;
-    margin: var(--space-8) 0;
-    padding: var(--space-6);
-    border: var(--border);
-    border-radius: 16px;
-    background: var(--surface);
-  }
-  header,
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  header {
-    justify-content: space-between;
-  }
-  .title {
-    margin: 0;
-    font-weight: 600;
-  }
-  .badge {
-    font-size: 0.75rem;
-    background: var(--accent-soft);
-    border-radius: 999px;
-    padding: 0.2rem 0.75rem;
-  }
-  .start {
-    margin-top: var(--space-4);
-    padding-bottom: var(--space-4);
-    border-bottom: var(--border);
-  }
-  .start p {
-    max-width: var(--measure);
-    margin: var(--space-3) 0 0;
-  }
-  .status:empty {
-    display: none;
-  }
-  .status {
-    font-weight: 600;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-4);
-    border: var(--border);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-    font-size: var(--step--1);
-    cursor: pointer;
-  }
-  .btn[hidden] {
-    display: none;
-  }
-  .btn:hover {
-    border-color: var(--accent);
-  }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-    font-weight: 600;
-  }
-  .btn:focus-within {
-    outline: var(--focus);
-    outline-offset: 2px;
-  }
-  form > div {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-  }
-  form label {
-    display: grid;
-    gap: var(--space-1);
-    color: var(--muted);
-  }
-  select {
-    width: 100%;
-    font: inherit;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
-  }
-  .insight {
-    max-width: 52rem;
-    margin: var(--space-6) 0;
-    font-size: var(--step-2);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
-  }
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
-    gap: var(--space-4);
-    margin: 0 0 var(--space-4);
-  }
-  .kpis :global(div),
-  figure,
-  .card {
-    min-width: 0;
-    margin: 0;
-    background: var(--bg);
-    border: var(--border);
-    border-radius: 12px;
-    padding: var(--space-4) var(--space-6);
-  }
-  .kpis :global(dt),
-  .kpis :global(dd.sub) {
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
-  .kpis :global(dd) {
-    margin: 0;
-    font-size: var(--step-3);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-  .kpis :global(dd.sub) {
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.5;
-  }
-  .cards {
-    display: grid;
-    gap: var(--space-4);
-  }
-  @media (min-width: 56rem) {
-    .cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .wide {
-      grid-column: span 2;
-    }
-  }
-  figcaption,
-  h2 {
-    margin: 0 0 var(--space-3);
-    font-size: var(--step-0);
-    font-weight: 600;
-  }
-  figure p,
-  .card p {
-    margin: var(--space-2) 0 0;
-  }
-  .plot :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .plot :global(text) {
-    fill: var(--muted);
-    font-size: 12px;
-  }
-  .plot :global(.hit) {
-    fill: transparent;
-  }
-  .plot :global(.bar) {
-    fill: var(--series-1);
-  }
-  .plot :global(.partial) {
-    opacity: 0.4;
-  }
-  .plot :global(.guess) {
-    fill: var(--accent-soft);
-    stroke: var(--series-1);
-    stroke-width: 2;
-    stroke-dasharray: 5 4;
-  }
-  .plot :global(.axis) {
-    stroke: var(--rule);
-  }
-  .rows {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .rows :global(li) {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin: 0;
-    padding-block: var(--space-2);
-    border-bottom: var(--border);
-    overflow-wrap: anywhere;
-  }
-  .rows :global(li:last-child) {
-    border-bottom: 0;
-  }
-  .rows :global(small) {
-    display: block;
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-  .rows :global(strong) {
-    white-space: nowrap;
-  }
-  .rows :global(.none) {
-    color: var(--muted);
-  }
-  .tip {
-    position: absolute;
-    z-index: 2;
-    max-width: 20rem;
-    background: var(--bg);
-    border: var(--border);
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
-    padding: var(--space-1) var(--space-2);
-    pointer-events: none;
-  }
-  @media (max-width: 40rem) {
-    .checkup {
-      padding: var(--space-4);
-    }
-    .insight {
-      font-size: var(--step-1);
-    }
-    .kpis {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-2);
-    }
-    .kpis :global(div),
-    figure,
-    .card {
-      padding: var(--space-3);
-    }
-    .kpis :global(dd) {
-      font-size: var(--step-1);
-    }
-    .kpis :global(dd.sub) {
-      font-size: var(--step--1);
-    }
-    .plot :global(text) {
-      font-size: 22px;
-    }
-  }
-</style>
