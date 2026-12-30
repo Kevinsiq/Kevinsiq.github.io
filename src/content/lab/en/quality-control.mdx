@@ -1,0 +1,36 @@
+---
+title: Can I release today’s results?
+summary: Quality control for a clinical laboratory. Paste your daily controls and see whether the analyser still measures well.
+translationKey: control-de-calidad
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [clinical laboratory, health, quality control, Westgard, statistics]
+---
+
+import ControlDemo from '../../../components/ControlDemo.astro';
+
+Before measuring patient samples, a laboratory measures a **control**: a sample whose value it already knows. If the control looks odd, that day’s results are not released. The question is when it is truly odd and when it is chance.
+
+<ControlDemo lang="en" />
+
+## What I found
+
+- **Checking only ±2 SD raises many false alarms.** With two controls, an analyser that works well is rejected almost 9 days in 100. That costs reagent, time and trust in the alarm.
+- **Checking only ±3 SD is late.** If the analyser shifts by 1.5 SD, it finds out within five days half of the time.
+- **The five rules together balance both.** They raise fewer than 2 false alarms per 100 days and see that shift within five days 93% of the time.
+
+I planted two problems in the sample: a single error on day 9 and a shift from day 20. The first alarm about the shift comes on day 23.
+
+## How it is built
+
+Each result becomes standard deviations from the control’s mean. That draws the Levey-Jennings chart and feeds the Westgard rules, [described by their authors](https://www.westgard.com/westgard-rules.html): 1-3s, 2-2s, R-4s, 4-1s and 10x. They are checked within each control and across both.
+
+The figures in the table come from simulating 40,000 analysers. The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/control-calidad).
+
+## Limits
+
+- The sample data is invented. It comes from no laboratory.
+- Everything depends on a well-estimated mean and standard deviation. At least 20 days is customary; if something went wrong in those days, the limits will be wrong.
+- The simulation assumes normally distributed results and independent days. A real analyser does not always comply.
+- It is a tool to learn and explore. It does not replace the laboratory’s quality system or the judgement of the person in charge.

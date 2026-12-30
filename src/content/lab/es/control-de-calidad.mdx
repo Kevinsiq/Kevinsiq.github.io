@@ -1,0 +1,36 @@
+---
+title: ¿Puedo entregar los resultados de hoy?
+summary: Control de calidad para un laboratorio clínico. Pega tus controles diarios y mira si el equipo sigue midiendo bien.
+translationKey: control-de-calidad
+date: 2026-12-30
+status: activo
+maturity: demostrado
+tags: [laboratorio clínico, salud, control de calidad, Westgard, estadística]
+---
+
+import ControlDemo from '../../../components/ControlDemo.astro';
+
+Antes de medir muestras de pacientes, un laboratorio mide un **control**: una muestra cuyo valor ya conoce. Si el control sale raro, los resultados de ese día no se entregan. La duda es cuándo es raro de verdad y cuándo es azar.
+
+<ControlDemo lang="es" />
+
+## Qué encontré
+
+- **Mirar solo ±2 DE da muchas falsas alarmas.** Con dos controles, un equipo que funciona bien se rechaza casi 9 de cada 100 días. Eso cuesta reactivo, tiempo y confianza en la alarma.
+- **Mirar solo ±3 DE llega tarde.** Si el equipo se corre 1,5 DE, en cinco días lo descubre la mitad de las veces.
+- **Las cinco reglas juntas equilibran las dos cosas.** Dan menos de 2 falsas alarmas cada 100 días y ven ese corrimiento en cinco días el 93 % de las veces.
+
+En el ejemplo puse dos problemas a propósito: un error suelto el día 9 y un corrimiento desde el día 20. La primera alarma por el corrimiento llega el día 23.
+
+## Cómo está hecho
+
+Cada resultado se convierte en desviaciones estándar desde la media del control. Con eso se dibuja la carta de Levey-Jennings y se aplican las reglas de Westgard, [descritas por sus autores](https://www.westgard.com/westgard-rules.html): 1-3s, 2-2s, R-4s, 4-1s y 10x. Se revisan en cada control y entre los dos.
+
+Las cifras de la tabla salen de simular 40.000 equipos. El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/control-calidad).
+
+## Límites
+
+- Los datos del ejemplo son inventados. No salen de ningún laboratorio.
+- Todo depende de una media y una desviación bien calculadas. Lo habitual es usar al menos 20 días; si en esos días hubo un problema, los límites salen mal.
+- La simulación supone resultados con distribución normal y días independientes. Un equipo real no siempre cumple eso.
+- Es una herramienta para aprender y explorar. No reemplaza el sistema de calidad del laboratorio ni el criterio de su responsable.
