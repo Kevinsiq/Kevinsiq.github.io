@@ -1,0 +1,48 @@
+---
+title: Un pronóstico que rinde cuentas
+summary: Cada tarde pronostica solo la temperatura máxima de mañana en el aeropuerto de Quito. Al terminar el día, publica cuánto falló.
+translationKey: pronostico-diario
+date: 2026-12-31
+status: activo
+maturity: en-desarrollo
+tags: [pronóstico, series de tiempo, automatización]
+---
+
+import LiveForecast from '../../../components/LiveForecast.astro';
+
+Es fácil mostrar un modelo que acertó en el pasado. **Este corre solo todos los días y deja sus errores a la vista.**
+
+<LiveForecast lang="es" />
+
+## Qué hay detrás
+
+1. **Baja los datos.** Reportes del aeropuerto, casi uno por hora.
+2. **Revisa que el día esté casi completo.** Si no, no inventa: anota que no hubo pronóstico y por qué.
+3. **Pronostica mañana** con lo que se sabía a las 18:10: temperatura y humedad de hoy, los días anteriores y la época del año.
+4. **Se califica.** Cuando termina el día, guarda la máxima real junto a lo que dijo.
+
+Un día perdido nunca se rellena después.
+
+## Cómo elegí el modelo
+
+Comparé cuatro formas de pronosticar con 12 años y medio de datos. Elegí con un año y probé con otro que no había usado para decidir:
+
+| En 328 días de prueba   | Falla en promedio |
+| ----------------------- | ----------------- |
+| Igual que hoy           | 1,52 °C           |
+| Lo normal para la fecha | 1,59 °C           |
+| **Regresión**           | **1,27 °C**       |
+| Árboles                 | 1,27 °C           |
+
+La regresión y los árboles empataron. Me quedé con la más simple.
+
+El [código es abierto](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-diario).
+
+## Límites
+
+- No reemplaza a un servicio meteorológico: no usa satélites ni modelos de la atmósfera.
+- Mide en Tababela, a 2.386 metros. En la ciudad la temperatura es otra.
+- El historial con el que aprendió termina en agosto de 2025.
+- La tarea corre en un servicio gratuito que a veces arranca horas tarde. Cada pronóstico guarda la hora en que se hizo.
+
+Datos: NOAA, [Aviation Weather Center](https://aviationweather.gov/) y [National Centers for Environmental Information](https://www.ncei.noaa.gov/). NOAA no respalda este proyecto.

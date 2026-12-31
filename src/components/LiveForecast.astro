@@ -1,0 +1,90 @@
+---
+/** Pronóstico diario en vivo (src/lib/live.ts). Lee los resultados que guarda la tarea de cada tarde. */
+import '../styles/demo.css';
+import { SOURCE, view } from '../lib/live';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const title = es ? 'Máxima en el aeropuerto de Quito' : 'Daily high at Quito airport';
+const { cards } = view(lang, [], 0);
+---
+
+<section class="live demo broad" data-lang={lang} aria-label={title}>
+  <header>
+    <p class="title">{title}</p>
+    <span class="badge">{es ? 'En vivo, datos públicos' : 'Live, public data'}</span>
+  </header>
+  <p class="insight" aria-live="polite">
+    {es ? 'Buscando el último pronóstico…' : 'Looking for the latest forecast…'}
+  </p>
+  <p class="about">
+    {es
+      ? 'Los resultados se guardan en GitHub y esta página los lee de ahí.'
+      : 'Results are stored on GitHub and this page reads them from there.'}{' '}
+    <a href={SOURCE}>{es ? 'Ver los archivos' : 'See the files'}</a>
+  </p>
+  <div class="results">
+    <dl class="kpis"></dl>
+    <div class="cards">
+      {cards.map((c) => (
+        <div class="card wide">
+          <h2>{c.title}</h2>
+          <div class="body" />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="tip small" hidden></div>
+</section>
+
+<script>
+  import { DATA, read, view } from '../lib/live';
+  import { followTip } from '../lib/tip';
+  import type { Lang } from '../i18n/ui';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.live')) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const lang = root.dataset.lang as Lang;
+    try {
+      const r = await fetch(DATA, { signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error(String(r.status));
+      const v = view(
+        lang,
+        read(await r.json()),
+        Date.now(),
+        matchMedia('(max-width: 40rem)').matches,
+      );
+      q('.insight').textContent = v.insight;
+      q('.about').textContent = v.about;
+      q('.kpis').innerHTML = v.kpis;
+      root.querySelectorAll('.card').forEach((c, i) => {
+        c.querySelector('.body')!.innerHTML = v.cards[i]!.html;
+      });
+      root.classList.add('ready');
+      followTip(root, q<HTMLElement>('.tip'));
+    } catch {
+      q('.insight').textContent =
+        lang === 'es'
+          ? 'No pude leer el pronóstico en este momento.'
+          : 'The forecast could not be read right now.';
+      q<HTMLElement>('.results').hidden = true;
+    }
+  }
+</script>
+
+<style>
+  /* Reserva el espacio para que nada salte cuando llegan los datos. */
+  .live:not(.ready) .insight {
+    min-height: 2.6em;
+  }
+  .live:not(.ready) .kpis {
+    min-height: 8rem;
+  }
+  .live:not(.ready) .body {
+    min-height: 20rem;
+  }
+</style>

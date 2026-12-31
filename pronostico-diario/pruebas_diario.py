@@ -44,11 +44,11 @@ with tempfile.TemporaryDirectory() as c:
 
     # Segundo intento el mismo día: no cambia ni una letra.
     antes = (Path(c) / "pronosticos.json").read_bytes()
-    correr(c, tarde(10, 20, 47), ultimo=True, traer=noaa)
+    correr(c, tarde(10, 20, 47), traer=noaa)
     assert (Path(c) / "pronosticos.json").read_bytes() == antes
 
-    # Si GitHub se atrasa hasta la madrugada, no pronostica con un día que apenas empieza.
-    correr(c, tarde(11, 1, 5), ultimo=True, traer=noaa)
+    # De día no hace nada: el resultado ya casi se conoce.
+    assert not correr(c, tarde(11, 6, 0), traer=noaa)[1] and not correr(c, tarde(11, 17, 59), traer=noaa)[1]
     assert (Path(c) / "pronosticos.json").read_bytes() == antes
 
     # Al día siguiente todavía no se califica; al otro sí.
@@ -64,16 +64,22 @@ with tempfile.TemporaryDirectory() as c:
     antes = (Path(c) / "pronosticos.json").read_bytes()
     assert not correr(c, tarde(13), traer=sin_red)[1]
     assert (Path(c) / "pronosticos.json").read_bytes() == antes
-    mensaje, mal = correr(c, tarde(13, 20, 47), ultimo=True, traer=sin_red)
+    mensaje, mal = correr(c, tarde(13, 20, 47), traer=sin_red)
     d = ver(c)["dias"]
     assert mal and d[-1] == {"fecha": "2027-01-14", "pronostico": None, "real": None, "motivo": "NOAA no respondió"}
 
+    # Un intento posterior de la misma noche sí lo logra: reemplaza el fallo, con un solo renglón por fecha.
+    assert not correr(c, tarde(13, 22, 0), traer=sin_red)[1]  # ya se avisó una vez
+    correr(c, tarde(14, 1, 30), traer=noaa)
+    d = ver(c)["dias"]
+    assert [p["fecha"] for p in d][-2:] == ["2027-01-13", "2027-01-14"] and d[-1]["pronostico"] is not None
+
     # Faltan las horas del mediodía: no pronostica.
-    _, mal = correr(c, tarde(14, 20, 47), ultimo=True, traer=lambda a: noaa(a, lambda h: h.day == 14 and 11 <= h.hour <= 14))
+    _, mal = correr(c, tarde(14, 20, 47), traer=lambda a: noaa(a, lambda h: h.day == 14 and 11 <= h.hour <= 14))
     assert mal and ver(c)["dias"][-1]["motivo"] == "Faltan reportes de hoy"
 
     # Temperaturas imposibles: se descartan y el día queda incompleto.
-    _, mal = correr(c, tarde(15, 20, 47), ultimo=True, traer=lambda a: noaa(a, temp=lambda h: 90 if h.day == 15 else 20))
+    _, mal = correr(c, tarde(15, 20, 47), traer=lambda a: noaa(a, temp=lambda h: 90 if h.day == 15 else 20))
     assert mal and ver(c)["dias"][-1]["motivo"] == "Faltan reportes de hoy"
 
     # El programa no corre dos días: quedan como huecos, con su temperatura real, y no se rellenan.
@@ -85,6 +91,14 @@ with tempfile.TemporaryDirectory() as c:
     f = pd.to_datetime(list(d))
     assert (f[1:] - f[:-1] == pd.Timedelta(days=1)).all()  # una fila por fecha, sin saltos
     assert ver(c)["resumen"]["publicados"] + ver(c)["resumen"]["sin_pronostico"] == len(d)
+
+# Con atraso hasta la madrugada, el pronóstico es idéntico al de las 18:17: no usa nada posterior.
+with tempfile.TemporaryDirectory() as c, tempfile.TemporaryDirectory() as e:
+    raro = lambda a: noaa(a, temp=lambda h: 34 if h >= tarde(10, 18, 30) else 22 - abs(h.hour - 13) * 0.75)
+    correr(c, tarde(10), traer=raro)
+    correr(e, tarde(11, 3, 39), traer=raro)
+    a, b = ver(c)["dias"][0], ver(e)["dias"][0]
+    assert a.pop("hecho") != b.pop("hecho") and a == b and a["fecha"] == "2027-01-11"
 
 # Un campo que falta usa el valor habitual, y la hora de NOAA (UTC) pasa a la de Ecuador.
 fila = {n: v["media"] for n, v in MODELO["variables"].items()}

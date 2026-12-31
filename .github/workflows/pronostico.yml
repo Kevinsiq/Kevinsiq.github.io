@@ -2,9 +2,12 @@ name: Pronóstico diario
 
 on:
   schedule:
-    # 18:17 y 20:47 en Ecuador (UTC-5). El segundo solo actúa si el primero no pudo.
+    # 18:17, 19:47, 21:17 y 23:17 en Ecuador (UTC-5). Publica el primero que lo logra.
+    # Son varios porque GitHub puede arrancar horas tarde: el 30 de diciembre de 2026 tardó más de cuatro.
     - cron: '17 23 * * *'
-    - cron: '47 1 * * *'
+    - cron: '47 0 * * *'
+    - cron: '17 2 * * *'
+    - cron: '17 4 * * *'
   workflow_dispatch:
   pull_request:
     paths: ['pronostico-diario/**', '.github/workflows/pronostico.yml']
@@ -55,7 +58,7 @@ jobs:
       - name: Pronosticar
         id: pronostico
         continue-on-error: true
-        run: python pronostico-diario/diario.py salida ${{ github.event.schedule == '47 1 * * *' && '--ultimo' || '' }}
+        run: python pronostico-diario/diario.py salida
       - name: Guardar
         working-directory: salida
         run: |
