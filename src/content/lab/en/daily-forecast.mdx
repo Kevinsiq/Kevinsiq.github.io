@@ -1,0 +1,48 @@
+---
+title: A forecast that answers for itself
+summary: Every evening it forecasts tomorrow’s high at Quito airport on its own. When the day is over, it publishes how far off it was.
+translationKey: pronostico-diario
+date: 2026-12-31
+status: activo
+maturity: en-desarrollo
+tags: [forecasting, time series, automation]
+---
+
+import LiveForecast from '../../../components/LiveForecast.astro';
+
+It is easy to show a model that was right about the past. **This one runs by itself every day and leaves its mistakes in plain sight.**
+
+<LiveForecast lang="en" />
+
+## What is behind it
+
+1. **It downloads the data.** Airport reports, almost one per hour.
+2. **It checks that the day is nearly complete.** If not, it does not make anything up: it records that there was no forecast, and why.
+3. **It forecasts tomorrow** with what was known at 18:10: today’s temperature and humidity, the previous days and the time of year.
+4. **It is scored.** When the day ends, it stores the actual high next to what it said.
+
+A missed day is never filled in later.
+
+## How I chose the model
+
+I compared four ways of forecasting with twelve and a half years of data. I chose with one year and tested on another that played no part in the choice:
+
+| Over 328 test days     | Misses by, on average |
+| ---------------------- | --------------------- |
+| Same as today          | 1.52 °C               |
+| The usual for the date | 1.59 °C               |
+| **Regression**         | **1.27 °C**           |
+| Trees                  | 1.27 °C               |
+
+Regression and trees tied, so I kept the simpler one.
+
+The [code is open](https://github.com/Kevinsiq/Kevinsiq.github.io/tree/main/pronostico-diario).
+
+## Limits
+
+- It does not replace a weather service: it uses no satellites or atmospheric models.
+- It measures in Tababela, at 2,386 metres. The city has a different temperature.
+- The history it learned from ends in August 2025.
+- The task runs on a free service that sometimes starts hours late. Each forecast stores the time it was made.
+
+Data: NOAA, [Aviation Weather Center](https://aviationweather.gov/) and [National Centers for Environmental Information](https://www.ncei.noaa.gov/). NOAA does not endorse this project.

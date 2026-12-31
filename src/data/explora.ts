@@ -103,6 +103,20 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'diario',
+    href: { es: '/lab/pronostico-diario/', en: '/en/lab/daily-forecast/' },
+    kind: 'sistema',
+    data: 'reales',
+    title: {
+      es: '¿Cuánto falló el pronóstico de ayer?',
+      en: 'How far off was yesterday’s forecast?',
+    },
+    text: {
+      es: 'Un modelo que corre solo cada tarde, pronostica la temperatura de mañana y publica sus errores.',
+      en: 'A model that runs by itself every evening, forecasts tomorrow’s high and publishes its errors.',
+    },
+  },
+  {
     id: 'clientes',
     href: { es: '/proyectos/clientes-por-irse/', en: '/en/projects/customer-churn/' },
     kind: 'caso',
@@ -524,6 +538,7 @@ const areaList: Door[] = [
       'vigilar',
       'maquina',
       'futbol',
+      'diario',
       'pronosticos',
       'clientes',
       'quito',
@@ -566,7 +581,7 @@ const areaList: Door[] = [
       es: ['De dónde sale cada número', 'Qué pasa si algo falla', 'Cómo crecer a más datos'],
       en: ['Where each number comes from', 'What happens when a step fails', 'How to scale up'],
     },
-    works: ['pipeline', 'databricks'],
+    works: ['diario', 'pipeline', 'databricks'],
   },
   {
     id: 'sistemas',
@@ -579,7 +594,7 @@ const areaList: Door[] = [
       es: ['Cómo dejar el papel', 'Qué guardar y cómo', 'Cómo mostrarlo al público'],
       en: ['How to move off paper', 'What to store and how', 'How to show it to the public'],
     },
-    works: ['granja', 'vigilar', 'club'],
+    works: ['diario', 'granja', 'vigilar', 'club'],
   },
 ];
 
@@ -722,7 +737,16 @@ const professionList: Door[] = [
       es: ['Cómo se ordena por capas', 'Cómo se prueba un modelo', 'Qué falla en producción'],
       en: ['How layers are organized', 'How a model is tested', 'What fails in production'],
     },
-    works: ['vigilar', 'aprende', 'pipeline', 'databricks', 'archivo', 'nombres', 'pronosticos'],
+    works: [
+      'diario',
+      'vigilar',
+      'aprende',
+      'pipeline',
+      'databricks',
+      'archivo',
+      'nombres',
+      'pronosticos',
+    ],
   },
   {
     id: 'investigacion',

@@ -1,12 +1,14 @@
 """Lo que corre solo cada tarde: baja los reportes, califica lo anterior y pronostica la máxima de mañana.
 
-    python diario.py CARPETA            primer intento, a las 18:17
-    python diario.py CARPETA --ultimo   segundo intento, a las 20:47: si falla, lo anota y da error
+    python diario.py CARPETA
+
+GitHub la programa varias veces por tarde y a veces la arranca horas después. Vale cualquier intento entre
+las 18:00 y las 6:00: siempre usa lo que se sabía a las 18:10, y la máxima llega cerca del mediodía.
+El primer intento que lo logra, publica; los demás no hacen nada.
 
 En CARPETA guarda pronosticos.json (lo que muestra la web) y observaciones.csv (los reportes).
 Un día sin pronóstico se queda así: nunca se rellena después.
 """
-import argparse
 import json
 import sys
 import time
@@ -18,6 +20,8 @@ import pandas as pd
 
 from datos import AQUI, MAXIMO, MINIMO, dias, lo_que_se_sabe
 
+ABRE, CIERRA = 18, 6  # horas de Ecuador entre las que se puede pronosticar
+PACIENCIA = 20  # desde esta hora, un fallo se anota y avisa
 QUITO = timezone(timedelta(hours=-5))
 URL = "https://aviationweather.gov/api/data/metar?ids=SEQM&format=json&hours=360&date={:%Y-%m-%dT%H:%M:%SZ}"
 MODELO = json.loads((AQUI / "modelo.json").read_text(encoding="utf-8")) if (AQUI / "modelo.json").exists() else None
@@ -119,20 +123,22 @@ def resumir(lista):
     return sale
 
 
-def correr(carpeta, ahora, ultimo=False, modelo=None, traer=bajar):
+def correr(carpeta, ahora, modelo=None, traer=bajar):
     """Devuelve un mensaje y si hay que avisar que falló."""
     modelo = modelo or MODELO
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta, obs = carpeta / "pronosticos.json", carpeta / "observaciones.csv"
     lista = json.loads(ruta.read_text(encoding="utf-8"))["dias"] if ruta.exists() else []
-    hoy = pd.Timestamp(ahora.date())
+    madrugada = ahora.hour < CIERRA
+    hoy = pd.Timestamp(ahora.date()) - pd.Timedelta(days=int(madrugada))  # la tarde de la que se parte
     manana = hoy + pd.Timedelta(days=1)
 
-    if ahora.hour < 18:
-        return "Todavía no son las 18:00 en Quito: no se hace nada", False
-    if lista and pd.Timestamp(lista[-1]["fecha"]) >= manana:
-        return "El pronóstico de mañana ya estaba: no se hace nada", False
+    if CIERRA <= ahora.hour < ABRE:
+        return "Solo se pronostica entre las 18:00 y las 6:00 de Quito: no se hace nada", False
+    anotado = bool(lista) and pd.Timestamp(lista[-1]["fecha"]) >= manana
+    if anotado and lista[-1]["pronostico"] is not None:
+        return "El pronóstico ya estaba: no se hace nada", False
 
     try:
         r = leer(traer(ahora))
@@ -141,12 +147,14 @@ def correr(carpeta, ahora, ultimo=False, modelo=None, traer=bajar):
         r = r.drop_duplicates("hora", keep="last").sort_values("hora", ignore_index=True)
         p = nuevo(modelo, r, hoy, ahora)
         calificar(lista, dias(r).maxima, hoy)
-        mensaje, mal = f"Mañana: {p['pronostico']} grados", False
+        mensaje, mal = f"Para el {p['fecha']}: {p['pronostico']} grados", False
+        if anotado:
+            lista.pop()  # un intento anterior de esta misma noche había fallado
         r.to_csv(obs, index=False, lineterminator="\n", date_format="%Y-%m-%d %H:%M:%S")
     except NoSePuede as e:
-        if not ultimo:
-            return f"Primer intento sin suerte ({e}). Se intenta otra vez a las 20:47", False
-        p, mensaje, mal = sin_pronostico(manana, str(e)), f"Hoy no hubo pronóstico: {e}", True
+        if anotado or ABRE <= ahora.hour < PACIENCIA:
+            return f"Sin suerte por ahora: {e}", False
+        p, mensaje, mal = sin_pronostico(manana, str(e)), f"No hay pronóstico: {e}", True
 
     anotar_huecos(lista, hoy)
     lista.append(p)
@@ -156,10 +164,6 @@ def correr(carpeta, ahora, ultimo=False, modelo=None, traer=bajar):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser()
-    a.add_argument("carpeta")
-    a.add_argument("--ultimo", action="store_true")
-    o = a.parse_args()
-    mensaje, mal = correr(o.carpeta, datetime.now(QUITO), o.ultimo)
+    mensaje, mal = correr(sys.argv[1], datetime.now(QUITO))
     print(mensaje)
     sys.exit(mal)

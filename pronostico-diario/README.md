@@ -44,14 +44,14 @@ A las 18:00 se conocen la máxima y la mínima de hoy, la temperatura y la humed
 
 ## Cada tarde
 
-`.github/workflows/pronostico.yml` corre `diario.py` a las 18:17 y otra vez a las 20:47, hora de Ecuador.
+`.github/workflows/pronostico.yml` corre `diario.py` a las 18:17, 19:47, 21:17 y 23:17, hora de Ecuador. Son varios intentos porque GitHub puede arrancar horas tarde. Vale cualquiera antes de las 6:00: siempre usa lo que se sabía a las 18:10, y cada pronóstico guarda la hora en que se hizo.
 
 1. Baja los últimos 30 días del Aviation Weather Center de NOAA.
 2. Revisa que el día esté casi completo. Si no, no pronostica.
 3. Pone la temperatura real a los días que ya terminaron.
 4. Pronostica mañana y guarda todo en la rama `pronostico-datos`. No toca `main` ni la web.
 
-Si el primer intento sirvió, el segundo no hace nada. Si los dos fallan, el día queda anotado sin pronóstico, con su motivo, y la tarea sale en rojo. **Un día perdido nunca se rellena después.**
+Publica el primer intento que lo logra y los demás no hacen nada. Si ninguno puede, el día queda anotado sin pronóstico, con su motivo, y la tarea sale en rojo. **Un día perdido nunca se rellena después.**
 
 El modelo no se cambia hasta tener 60 días en vivo. Entonces se entrena otro y solo entra si falla menos en esos días.
 
