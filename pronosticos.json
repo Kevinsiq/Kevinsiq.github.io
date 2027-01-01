@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-30T22:43-05:00",
+ "actualizado": "2026-12-31T22:49-05:00",
  "resumen": {
-  "publicados": 1,
+  "publicados": 2,
   "sin_pronostico": 0,
   "7": {
    "dias": 0
@@ -22,6 +22,17 @@
    "igual_que_hoy": 26.0,
    "lo_normal": 22.2,
    "hecho": "2026-12-30T22:43-05:00",
+   "modelo": "2025-08",
+   "real": null
+  },
+  {
+   "fecha": "2027-01-01",
+   "pronostico": 23.2,
+   "bajo": 21.0,
+   "alto": 25.3,
+   "igual_que_hoy": 22.0,
+   "lo_normal": 22.2,
+   "hecho": "2026-12-31T22:49-05:00",
    "modelo": "2025-08",
    "real": null
   }
