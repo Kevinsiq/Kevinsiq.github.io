@@ -1,16 +1,28 @@
 {
- "actualizado": "2026-12-31T22:49-05:00",
+ "actualizado": "2027-01-01T22:31-05:00",
  "resumen": {
-  "publicados": 2,
+  "publicados": 3,
   "sin_pronostico": 0,
   "7": {
-   "dias": 0
+   "dias": 1,
+   "pronostico": 1.8,
+   "igual_que_hoy": 4.0,
+   "lo_normal": 0.2,
+   "en_el_rango": 1
   },
   "30": {
-   "dias": 0
+   "dias": 1,
+   "pronostico": 1.8,
+   "igual_que_hoy": 4.0,
+   "lo_normal": 0.2,
+   "en_el_rango": 1
   },
   "todo": {
-   "dias": 0
+   "dias": 1,
+   "pronostico": 1.8,
+   "igual_que_hoy": 4.0,
+   "lo_normal": 0.2,
+   "en_el_rango": 1
   }
  },
  "dias": [
@@ -23,7 +35,7 @@
    "lo_normal": 22.2,
    "hecho": "2026-12-30T22:43-05:00",
    "modelo": "2025-08",
-   "real": null
+   "real": 22.0
   },
   {
    "fecha": "2027-01-01",
@@ -33,6 +45,17 @@
    "igual_que_hoy": 22.0,
    "lo_normal": 22.2,
    "hecho": "2026-12-31T22:49-05:00",
+   "modelo": "2025-08",
+   "real": null
+  },
+  {
+   "fecha": "2027-01-02",
+   "pronostico": 22.6,
+   "bajo": 20.4,
+   "alto": 24.8,
+   "igual_que_hoy": 22.0,
+   "lo_normal": 22.23,
+   "hecho": "2027-01-01T22:31-05:00",
    "modelo": "2025-08",
    "real": null
   }
